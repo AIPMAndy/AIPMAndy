@@ -95,6 +95,7 @@ AI酋长Andy（Andy Liu，GitHub / X：@AIPMAndy），流量 AI 联合创始人�
 - [FreeGEO](https://github.com/AIPMAndy/FreeGEO) · [在线用](https://aipmandy.github.io/FreeGEO/)：开源 AI 搜索增长工作台，页面体检、引用采样与固定面板复测
 - [FreeMacOn](https://github.com/AIPMAndy/FreeMacOn) · [官网](https://aipmandy.github.io/FreeMacOn/)：让 AI 在合盖后继续工作的 macOS 原生工具
 - [FreeBody](https://github.com/AIPMAndy/FreeBody) · [在线看](https://aipmandy.github.io/FreeBody/)：向人体生理系统学做更可靠的 AI Agent（图谱 + 稳态调度实验）
+- [FreeNAS](https://github.com/AIPMAndy/FreeNAS) · [在线看](https://aipmandy.github.io/FreeNAS/)：AI 时代的 NAS 私有数据中心实战手册（29 章 + 8 大平台 + 100 种玩法 + AI Agent 接入）
 - 中文攻略（非官方）：[Google Antigravity](https://aipmandy.github.io/antigravity-guide/) · [Gemini](https://aipmandy.github.io/gemini-handbook/) · [豆包工作](https://aipmandy.github.io/doubao-work-handbook/) · [WorkBuddy](https://aipmandy.github.io/workbuddy-handbook/) · [Grok Bot](https://aipmandy.github.io/grok-bot-handbook/) · [Meta Muse](https://aipmandy.github.io/muse-guide/) · [REA 逆向工程](https://aipmandy.github.io/rea-guide-cn/)
 
 **副业与增收**
