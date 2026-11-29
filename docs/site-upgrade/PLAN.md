@@ -1,6 +1,6 @@
 # 星觉科技 · GitHub 知识网站升级作战计划
 
-> 版本 v1.79 · 2026-11-30（Asia/Shanghai）· 负责人：AI 酋长 Andy · 本计划即执行进度账本。
+> 版本 v1.80 · 2026-11-30（Asia/Shanghai）· 负责人：AI 酋长 Andy · 本计划即执行进度账本。
 
 ## 一、唯一目标
 
@@ -1354,6 +1354,20 @@ GPT 二审实际 README 文案、许可证对应关系、CI 源码差异和已�
 | [AI 中国内容电商手册](https://github.com/AIPMAndy/ai-china-content-commerce-handbook) | 精确 main 31a98dc544f2d2788780d4be56b669af6e096fc4，实际读取树、Python 构建器、源/产物索引、首页/about、MIT LICENSE、30章及29条来源台账；根 llms 7469 bytes 与 site/llms 1079 bytes 不同，根索引有损坏徽章及含糊案例口径。首页 alternate 和 about OG/JSON-LD/alternate 使用错误 /site/ 公网路径。创建 [PR #4](https://github.com/AIPMAndy/ai-china-content-commerce-handbook/pull/4)，候选 [30741d70](https://github.com/AIPMAndy/ai-china-content-commerce-handbook/commit/30741d701a68d3749ba6c06e87f082c0263ffc53)，7文件、7提交、187新增/70删除，PR 读回 mergeable=true。 | 统一根索引为权威源，保留30章及37个第三方披露案例链接、补全部实操入口、PDF、服务和双官网/微信，明确历史日期及案例/测算边界；构建复制索引、修正首页/about路径、生成页 alternate 与 about sitemap；CI 先删旧索引再构建，测试索引字节、链接、锚点、canonical/sitemap，公网校验增加 about、contact.js、data.js、llms（原8项+PDF→12项+PDF）。[CI #46283810231](https://github.com/AIPMAndy/ai-china-content-commerce-handbook/actions/runs/46283810231) in_progress，未合并上线。原 PDF 两路径同 blob 221bb589c64bb500f83807963a0f811616d098be，未修改PDF或业务逻辑。About 简介仍用「37个真实案例」，需待元数据写入能力后精确改为第三方披露案例；homepage、topics 已有。 |
 
 本轮 GPT 已二审 PR diff、源文档、CI 日志及链接规则；Gemini 独立审查未执行。FreePhoto 部署已成功但公网哈希、llms 构建链、新版浏览器回归尚未补齐；FreeLaunch 尚无候选 CI，内容电商新 CI 未完成。PDF存在性按主计划33/33，Stage 6 最终签收仍0/33，真实设备、辅助技术、人工高倍率PDF、FPS/INP/CLS 无新增证据。下一轮优先收敛内容电商 CI/部署及 FreePhoto 线上索引和字节验收，再核查 FreeLaunch 与近期新建仓库；不重复修改已验版本，继续循环。
+
+
+
+### 2026-11-30 · 内容电商 Sitemap 测试纠错与合并、FreePhoto 单源 GEO 发布门禁、FreeNAS 门面抽查（v1.80）
+
+本轮读取 v1.79 blob `e9aad718ef2c316feb51a5ff789a8b88226beb0b`，主表33行未见逐站 Stage 6 DONE 或用户明确排除。逐仓通过 GitHub main ref 实际读回33/33 SHA；8个P0轮初与 v1.79 一致，内容电商随后合并。公开非归档非 fork 候选分页100/35/0，去重135；范围仅为本搜索，不等同全量维护 fork 或逐仓验收。
+
+| 对象 | 实际动作及证据 | 状态/下一步 |
+|---|---|---|
+| 内容电商 | 上轮 [PR #4](https://github.com/AIPMAndy/ai-china-content-commerce-handbook/pull/4) 的 [CI #46283810231](https://github.com/AIPMAndy/ai-china-content-commerce-handbook/actions/runs/46283810231) verify job 141411745486 实际失败：69页生成成功，15项测试中1项失败，ElementTree.iter("{*}loc") 无法匹配 namespace，错误获得空集合。原PR分支提交 [af6c5de](https://github.com/AIPMAndy/ai-china-content-commerce-handbook/commit/af6c5de933303d58ac9a0b5444bbf5e363e33518)，显式 Sitemap namespace + 全部HTML路径集合严格相等 + 重复项校验，保持链接/锚点/索引字节门禁，内容读回一致。新版 [CI #46317423982](https://github.com/AIPMAndy/ai-china-content-commerce-handbook/actions/runs/46317423982) verify job 141517411605 success，日志精确合成 checkout 7902f98 对应 head af6c5de/base 31a98dc，69页生成、15项单测 OK、360/390/1280px Chromium PASS（29来源、缺失数据/非整数订单拦截、CSV）。按 expected head squash 合并 [bc8986cf](https://github.com/AIPMAndy/ai-china-content-commerce-handbook/commit/bc8986cf0d42c47118e9e8d91a27bc78febd73ef)，main 读回一致。 | PR 发布 job 按条件 skipped；main workflow 初次查询未返回 run，未确认主线发布及13项公网哈希。原PDF未改，不宣称新版上线；[目标站点](https://aipmandy.github.io/ai-china-content-commerce-handbook/) 外部读取未成功，不据此判定站点下线。仍 Stage 5。 |
+| FreePhoto | main 6dc20f95；实际读取 build.py、marketing.py、quality/pages workflows、test_website.py、根 llms。发现 marketing.py 硬编码另一份 llms，构建丢失GPL/双官网信息，网站缺公司与服务入口；创建 [PR #4](https://github.com/AIPMAndy/FreePhoto/pull/4) 候选 [3f0b2cb](https://github.com/AIPMAndy/FreePhoto/commit/3f0b2cb0b9a86b138dfb5c422e13dbfe06bc8292)，4文件逐次提交读回一致：权威根 llms 精确复制、alternate 发现入口、公司/服务链接、隐私和格式边界；新增生成字节与GPL/联系入口单测、Pages 构建7项 SHA-256 清单与上线有界比对。原图像引擎、测试、许可证不改。 | [PR CI #46317570260](https://github.com/AIPMAndy/FreePhoto/actions/runs/46317570260) in_progress，PR mergeable=true；未合并。 [目标 llms](https://aipmandy.github.io/FreePhoto/llms.txt) 外部工具未取得内容，未验证当前线上版本及哈希。后续需检查PR完整浏览器测试、主线发布与线上7项哈希、主线浏览器、真实设备。 |
+| FreeNAS | main `c03f9d27d63351fdb7eab7657d2d5041ddc39789`；真实 REST About 有准确中英定位、homepage、12 topics、MIT元数据，README blob `45699ed4ec2a62e4b7b54684669ae5a7ef5a47c9` 有29章、100玩法、双语README、双官网、微信、构建/测试命令、安全边界、贡献/安全指南，实际树确认相应文档、脚本、工作流及LICENSE路径存在。 | 未发现需要立即重复改写的README/简介缺陷，未修改。 [目标主页](https://aipmandy.github.io/FreeNAS/) 外部读取未成功，未验证实际部署、命令运行与全部链接、许可证全文及案例实测证据，不能标门禁全部通过。 |
+
+另读取 FreeLaunch PR #1 仍 open/mergeable，head 4c756d5，未重复修改。About 元数据写入能力仍未取得。GPT 本轮复核真实源码/PR差异与内容电商 CI 日志；Gemini 独立审查未执行。PDF存在性沿用主计划33/33，Stage 6 最终签收0/33；真机、辅助技术、PDF人工高倍率、FPS/INP/CLS 无新增证据。本轮不暂停。下一轮优先收敛内容电商主线发布与 FreePhoto PR CI、线上哈希；再轮巡新项目文档。无实质变更的项目跳过。
 
 
 ## 七、迭代管理原则
