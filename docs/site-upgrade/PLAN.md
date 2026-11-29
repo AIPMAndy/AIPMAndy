@@ -1,6 +1,6 @@
 # 星觉科技 · GitHub 知识网站升级作战计划
 
-> 版本 v1.77 · 2026-11-29（Asia/Shanghai）· 负责人：AI 酋长 Andy · 本计划即执行进度账本。
+> 版本 v1.78 · 2026-11-29（Asia/Shanghai）· 负责人：AI 酋长 Andy · 本计划即执行进度账本。
 
 ## 一、唯一目标
 
@@ -1329,6 +1329,19 @@ GPT 二审实际 PR diff 与三站 CI 日志；Gemini 独立审查未执行。�
 | [geo-handbook](https://github.com/AIPMAndy/geo-handbook) | 已读取 README blob `17a3eb6f3098d3f840d1a97e8632a3c232fe8d03`，已有资源、实操、测试和上游来源说明。首屏61页与正文60页口径不一致；同时有在线链接和旧部署未验证说明。 | 需从生成器、最新部署日志与实际站点核验页数及发布状态后统一文档；公司官网及许可一致性待验。本轮未修改。 |
 
 本次为新增文档专项，不替代原33站实时核验；原 Stage 6 状态不改，不暂停。后续先按缺陷严重度处理 FreePhoto 许可证误标与模板来源，核查其他项目是否出现同类 MIT 错标；再补 FreeLaunch 和 geo-handbook 真实介绍、链接与状态。Gemini 独立审查未执行，未取得新 Pages/真机/PDF 验收证据。
+
+#### 2026-11-29 · 仓库门面补齐、FreePhoto CI 环境修复、本地生意发布闭环（v1.78）
+
+本轮逐仓实时读取原主表33/33 main SHA，33行未见 Stage 6 最终签收或用户明确排除；不暂停。仓库连接器 list_repositories 首页返回100条（含非适用仓库），offset=100/200 均返回空，但历史总量及新项目未能与分页结果可靠对齐，故不得认定全量清查完成。单仓 REST 元数据已可读，未发现 About 写入接口。只处理以下三个项目。
+
+| 对象 | 实际证据及动作 | 状态/下一步 |
+|---|---|---|
+| 本地生意 AI 获客 | main `215c242f9c707288ca4549ec6832d8471590b974` 实时读回；[main Chromium](https://github.com/AIPMAndy/local-business-ai-growth-handbook/actions/runs/46224567956) job 141226598795 completed/success，实际日志确认利润计算器（含零分母、负贡献等）、360/390/1280px PASS；[Pages](https://github.com/AIPMAndy/local-business-ai-growth-handbook/actions/runs/46224567985) job 141226645048 completed/success，部署 SHA 一致，日志明确 PASS: 13 actual Pages resources match SHA-256; PDF matches reviewed edition。 | [网站](https://aipmandy.github.io/local-business-ai-growth-handbook/)、[llms](https://aipmandy.github.io/local-business-ai-growth-handbook/llms.txt) 新版工程发布闭环，原71页 PDF 保留；仍 Stage 5，真人设备及人工 PDF 待验。 |
+| FreeLaunch | main `73e3b00286862acefab92dc8b41e07689e5c51cc`；真实 REST About description=null、homepage=null、topics=[]，has_pages=true、fork=false。读取 README、根 MIT LICENSE、docs/LICENSE.md（CC BY 4.0）、目录和上轮已有源码证据；[公司官网](https://www.a6no1.cn/) 实际访问确认个人 AI+IP 陪跑、企业获客。创建 [PR #1](https://github.com/AIPMAndy/FreeLaunch/pull/1)，[commit 4c756d5](https://github.com/AIPMAndy/FreeLaunch/commit/4c756d5288d19404e5b324a6aa0e67c75927b45c)，仅 README：双语定位、准确公司服务入口、MIT/CC BY 相对链接；分支内容读回一致，PR 可合并。 | 未合并，未运行应用测试；外部访问 Pages 失败（不判定站点不存在），不宣称已上线。About 三项待具备元数据写入权限后完善；不得假称成功。 |
+| FreePhoto | [PR #3](https://github.com/AIPMAndy/FreePhoto/pull/3) 原 head 75f51df/base 308acac，可合并但 check test failure；[真实失败 job](https://github.com/AIPMAndy/FreePhoto/actions/runs/46226140599/job/141231537536) 日志：Playwright does not support chromium on ubuntu26.04-x64。读取 PR 工作流确认锁定 Playwright 1.56.0，runs-on ubuntu-latest。沿原 PR 分支提交 [7d7a75e](https://github.com/AIPMAndy/FreePhoto/commit/7d7a75ec2981d9307734e035dff3aea3bac34e76)，将 runner 固定 ubuntu-24.04，未移除或放松任何浏览器测试；源码读回一致。 | 新 CI 尚未验证，不合并、不宣称部署；后续检查精确候选 CI、许可证及 llms 生成链。 |
+
+GPT 二审实际 README 文案、许可证对应关系、CI 源码差异和已读取日志；Gemini 独立审查未执行。此次没有修改 PDF 源或产物；33/33 PDF 存在性沿用主计划，非最终验收。真机、辅助技术、人工高倍率 PDF、FPS/INP/CLS 无新增证据，Stage 6 仍 0/33。下一轮优先收敛 FreePhoto/FreeLaunch PR 与文档元数据权限，再查内容电商 GEO 单源构建及 geo-handbook 文档页数；持续枚举其他适用仓库，不重复改合格版本。原定时继续启用。
+
 
 ## 七、迭代管理原则
 
