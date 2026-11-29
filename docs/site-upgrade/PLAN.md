@@ -1,6 +1,6 @@
 # 星觉科技 · GitHub 知识网站升级作战计划
 
-> 版本 v1.78 · 2026-11-29（Asia/Shanghai）· 负责人：AI 酋长 Andy · 本计划即执行进度账本。
+> 版本 v1.79 · 2026-11-30（Asia/Shanghai）· 负责人：AI 酋长 Andy · 本计划即执行进度账本。
 
 ## 一、唯一目标
 
@@ -1341,6 +1341,19 @@ GPT 二审实际 PR diff 与三站 CI 日志；Gemini 独立审查未执行。�
 | FreePhoto | [PR #3](https://github.com/AIPMAndy/FreePhoto/pull/3) 原 head 75f51df/base 308acac，可合并但 check test failure；[真实失败 job](https://github.com/AIPMAndy/FreePhoto/actions/runs/46226140599/job/141231537536) 日志：Playwright does not support chromium on ubuntu26.04-x64。读取 PR 工作流确认锁定 Playwright 1.56.0，runs-on ubuntu-latest。沿原 PR 分支提交 [7d7a75e](https://github.com/AIPMAndy/FreePhoto/commit/7d7a75ec2981d9307734e035dff3aea3bac34e76)，将 runner 固定 ubuntu-24.04，未移除或放松任何浏览器测试；源码读回一致。 | 新 CI 尚未验证，不合并、不宣称部署；后续检查精确候选 CI、许可证及 llms 生成链。 |
 
 GPT 二审实际 README 文案、许可证对应关系、CI 源码差异和已读取日志；Gemini 独立审查未执行。此次没有修改 PDF 源或产物；33/33 PDF 存在性沿用主计划，非最终验收。真机、辅助技术、人工高倍率 PDF、FPS/INP/CLS 无新增证据，Stage 6 仍 0/33。下一轮优先收敛 FreePhoto/FreeLaunch PR 与文档元数据权限，再查内容电商 GEO 单源构建及 geo-handbook 文档页数；持续枚举其他适用仓库，不重复改合格版本。原定时继续启用。
+
+
+### 2026-11-30 · 分页公开仓库盘点、FreePhoto 许可修复合并、内容电商发布路径修复（v1.79）
+
+从 v1.78 blob `a2bfd6c87e23b561df925785bd1dd7b0b7c2f778` 读取主表33行、分批真实读取33/33 main SHA；没有取得新增 Stage 6 最终签收或明确排除证据，不暂停。此次 GitHub search 分页 `user:AIPMAndy is:public archived:false fork:false sort:updated-desc` 返回100、35、0条，共135个去重公开非归档候选；已解决先前仅取100条的分页覆盖问题（限本查询，不能断定包含 GitHub 未索引或实际维护的 fork，也不等同135个逐仓质量验收）。近期候选含 FreeNAS、FreeCloud、FreeToken；后续继续轮巡，不凭仓库名字推断用途。单仓 REST About 可读，当前无元数据写入接口。
+
+| 对象 | 实际证据与动作 | 状态/下一步 |
+|---|---|---|
+| [FreePhoto](https://github.com/AIPMAndy/FreePhoto) | [PR #3](https://github.com/AIPMAndy/FreePhoto/pull/3) 精确候选 7d7a75ec2981d9307734e035dff3aea3bac34e76/base 308acac8ec15e8892ecd036a26d28785e9715bfc；[CI #46252442434](https://github.com/AIPMAndy/FreePhoto/actions/runs/46252442434) job 141313518062 success，日志确认 Ubuntu 24.04、实际合成 checkout、15项单元测试、锁定 GPL 上游构建、Chromium 桌面/移动视口、格式/隐私/部分 ZIP、合成 HEIC 与30图批量回归通过。按 expected head squash 合并 [6dc20f95](https://github.com/AIPMAndy/FreePhoto/commit/6dc20f95e4f7111d28275e270dc91ed7de46a5eb)，main 与 README GPL/双官网读回一致。 | [Pages #46283612076](https://github.com/AIPMAndy/FreePhoto/actions/runs/46283612076) build/deploy success，部署 job 141411195405 实际日志确认精确 main 与网站地址。[首页](https://aipmandy.github.io/FreePhoto/) 外部读取取得页面、含 GPL 上游声明，但爬取日期非本次部署后，llms.txt 外部未取得内容，未核线上 SHA/新版浏览器回归，不宣称新版工程发布完整验收。About 有真实简介、homepage、12个 topics；待核根 llms 发布链、公开 SHA 与移动设备。 |
+| [FreeLaunch](https://github.com/AIPMAndy/FreeLaunch) | [PR #1](https://github.com/AIPMAndy/FreeLaunch/pull/1) head 4c756d5288d19404e5b324a6aa0e67c75927b45c/base 73e3b00286862acefab92dc8b41e07689e5c51cc，仍 open、mergeable=true；未见该候选 workflow/status。真实 REST 读回 description 已有准确项目用途（非本轮写入），homepage=null、topics=[]。 | README 仍待合并/测试，未擅自合并。目标 Pages 外部未能取得响应，不据此断言不存在。About 缺项仍需授权写入及有效主页验证。 |
+| [AI 中国内容电商手册](https://github.com/AIPMAndy/ai-china-content-commerce-handbook) | 精确 main 31a98dc544f2d2788780d4be56b669af6e096fc4，实际读取树、Python 构建器、源/产物索引、首页/about、MIT LICENSE、30章及29条来源台账；根 llms 7469 bytes 与 site/llms 1079 bytes 不同，根索引有损坏徽章及含糊案例口径。首页 alternate 和 about OG/JSON-LD/alternate 使用错误 /site/ 公网路径。创建 [PR #4](https://github.com/AIPMAndy/ai-china-content-commerce-handbook/pull/4)，候选 [30741d70](https://github.com/AIPMAndy/ai-china-content-commerce-handbook/commit/30741d701a68d3749ba6c06e87f082c0263ffc53)，7文件、7提交、187新增/70删除，PR 读回 mergeable=true。 | 统一根索引为权威源，保留30章及37个第三方披露案例链接、补全部实操入口、PDF、服务和双官网/微信，明确历史日期及案例/测算边界；构建复制索引、修正首页/about路径、生成页 alternate 与 about sitemap；CI 先删旧索引再构建，测试索引字节、链接、锚点、canonical/sitemap，公网校验增加 about、contact.js、data.js、llms（原8项+PDF→12项+PDF）。[CI #46283810231](https://github.com/AIPMAndy/ai-china-content-commerce-handbook/actions/runs/46283810231) in_progress，未合并上线。原 PDF 两路径同 blob 221bb589c64bb500f83807963a0f811616d098be，未修改PDF或业务逻辑。About 简介仍用「37个真实案例」，需待元数据写入能力后精确改为第三方披露案例；homepage、topics 已有。 |
+
+本轮 GPT 已二审 PR diff、源文档、CI 日志及链接规则；Gemini 独立审查未执行。FreePhoto 部署已成功但公网哈希、llms 构建链、新版浏览器回归尚未补齐；FreeLaunch 尚无候选 CI，内容电商新 CI 未完成。PDF存在性按主计划33/33，Stage 6 最终签收仍0/33，真实设备、辅助技术、人工高倍率PDF、FPS/INP/CLS 无新增证据。下一轮优先收敛内容电商 CI/部署及 FreePhoto 线上索引和字节验收，再核查 FreeLaunch 与近期新建仓库；不重复修改已验版本，继续循环。
 
 
 ## 七、迭代管理原则
