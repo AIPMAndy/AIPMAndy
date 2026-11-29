@@ -1,6 +1,6 @@
 # 星觉科技 · GitHub 知识网站升级作战计划
 
-> 版本 v1.76 · 2026-11-29（Asia/Shanghai）· 负责人：AI 酋长 Andy · 本计划即执行进度账本。
+> 版本 v1.77 · 2026-11-29（Asia/Shanghai）· 负责人：AI 酋长 Andy · 本计划即执行进度账本。
 
 ## 一、唯一目标
 
@@ -1307,6 +1307,28 @@ GPT 二审实际三站差异、生成链与CI日志，Gemini 独立审查未执�
 
 GPT 二审实际 PR diff 与三站 CI 日志；Gemini 独立审查未执行。本轮线上证据来自实际部署后 CI HTTP/SHA，不等同独立真机。真实设备、辅助技术、PDF人工高倍率、FPS/INP/CLS 无新增证据；PDF存在性按既有计划33/33，Stage 6 最终签收0/33，不暂停。下一轮优先收敛本地生意 main CI 与13项公网验收，再审计内容电商 GEO 生成链（未在本轮修改），不重复修改已验版本。
 
+
+
+### 新增仓库门面与文档质量门禁（2026-11-29）
+
+用户明确要求不只检查原33个重点网站，也检查新项目与其他存量项目的 GitHub 简介和 README，不完善则实际修复。沿用本计划作为唯一总账，原33站 Stage 6 验收条件不降低。每轮实时分页枚举公开、非归档的原创/实际维护仓库，优先新建、近期实质更新、待推广和文档缺失项目；私有不公开，第三方 fork 默认只记录，不擅改归属或许可证。每轮1–3个有明确缺陷的对象，避免重复修改合格项目。
+
+- GitHub About：真实 description、有效 homepage、适当 topics；须读回实测，权限不足记为阻塞。
+- README：首屏定位与用户价值、真实功能和使用场景、可复现快速开始与例子、真实演示/截图/PDF（确实存在才写）、依赖、限制、维护状态、证据来源/日期、准确 LICENSE 和上游归属、贡献方式；适用时提供简洁英文介绍。
+- 品牌：AI 酋长 Andy、微信 AIPMAndy、个人官网 https://metaver.vip/、公司官网 https://www.a6no1.cn/、实际可核验服务入口；避免广告堆砌。README、llms.txt、LICENSE 与实际功能必须一致；禁止统一模板误写为 MIT、假徽章、假客户或收益。无许可证不称开源，不随意补许可证。
+- 修改前读取最新 SHA，采用安全提交/PR，验证链接、命令和实际内容后读回。网站与 PDF 仍遵守原发布门禁。33站全部 Stage 6 DONE/用户明确排除后，且截至该轮发现的适用仓库文档门禁也通过/用户明确排除，才暂停；不因维护文档反复制造提交。
+
+#### 2026-11-29 · 首轮新增仓库文档专项核验
+
+已更新原定时任务 `Automation_19ed458d8ef0819185576574a5fb625e` 指令并收到 success，仍启用，每6小时原频率不变。实时 GitHub 仓库搜索返回30个候选；本轮实际读取3个仓库 README，并对 FreePhoto、FreeLaunch 补充读取许可证及部分真实源码。仓库列表与搜索连接器返回字段未含 description/homepage/topics/创建日期，列表分页覆盖未能可靠确认，故不宣称全量清查或修改 About 成功。未来需取得可靠元数据读写能力及完整分页证据。
+
+| 仓库 | 实际检查/变更 | 状态与后续 |
+|---|---|---|
+| [FreePhoto](https://github.com/AIPMAndy/FreePhoto) | main `308acac8ec15e8892ecd036a26d28785e9715bfc`；LICENSE blob `3b2213b331643f35fd31953b9e6c84d102ece84a` 明确 GNU GPL v3；README GEO 段错误写成 MIT 两处。已提交 [acfac91](https://github.com/AIPMAndy/FreePhoto/commit/acfac91d6c47a79614324a9e8e3db9f8321df165) 修 README、[75f51df](https://github.com/AIPMAndy/FreePhoto/commit/75f51dfe8800f08e15e01160fdd708a44a4cd9b4) 修 llms.txt，补准确上游 MAZANOKE、双官网与快速开始指向。分支逐文件读回完全一致，LICENSE SHA 不变。 | [PR #3](https://github.com/AIPMAndy/FreePhoto/pull/3) 已创建，未合并，初始 mergeable=false（原因未核验）；须查实际冲突/CI，避免覆盖并行修改。仅根 README/llms.txt 文档，不宣称 Pages 更新；build.py 与 Pages workflow 未见根 llms 明确复制，后续核验生成链。 |
+| [FreeLaunch](https://github.com/AIPMAndy/FreeLaunch) | 已读取 README blob `ffa3e8c9e9d92e7a95715d1b3a8a299572888844`，已有五分钟使用路线、研究/模板/合规、测试命令及教学情景声明；读取 index.html、tests/core.test.cjs、MIT LICENSE。 | README 缺公司官网和直接可核验的公开体验入口；文档 CC BY 4.0 声明须进一步核验对应权威文件（LICENSE-DOCS 路径未找到，不据此断定不存在）。未修改、未实际跑测试，后续补齐。 |
+| [geo-handbook](https://github.com/AIPMAndy/geo-handbook) | 已读取 README blob `17a3eb6f3098d3f840d1a97e8632a3c232fe8d03`，已有资源、实操、测试和上游来源说明。首屏61页与正文60页口径不一致；同时有在线链接和旧部署未验证说明。 | 需从生成器、最新部署日志与实际站点核验页数及发布状态后统一文档；公司官网及许可一致性待验。本轮未修改。 |
+
+本次为新增文档专项，不替代原33站实时核验；原 Stage 6 状态不改，不暂停。后续先按缺陷严重度处理 FreePhoto 许可证误标与模板来源，核查其他项目是否出现同类 MIT 错标；再补 FreeLaunch 和 geo-handbook 真实介绍、链接与状态。Gemini 独立审查未执行，未取得新 Pages/真机/PDF 验收证据。
 
 ## 七、迭代管理原则
 
