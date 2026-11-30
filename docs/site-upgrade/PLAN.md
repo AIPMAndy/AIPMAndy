@@ -1,6 +1,6 @@
 # 星觉科技 · GitHub 知识网站升级作战计划
 
-> 版本 v1.81 · 2026-11-30（Asia/Shanghai）· 负责人：AI 酋长 Andy · 本计划即执行进度账本。
+> 版本 v1.82 · 2026-11-30（Asia/Shanghai）· 负责人：AI 酋长 Andy · 本计划即执行进度账本。
 
 ## 一、唯一目标
 
@@ -1382,6 +1382,20 @@ GPT 二审实际 README 文案、许可证对应关系、CI 源码差异和已�
 | FreeCloud | main b928eac1f776a918e172e2b7914d6c30f2a2387d；About 实际已有中英文简介、homepage、6 topics，根 MIT LICENSE 读回。读取 README、生成器、采集器、index、robots/sitemap、llms、测试和发布 workflow，发现干净构建不复制 robots/sitemap/llms，发布仅临时复制 llms，README 易将免费工具误解为云资源免费，推广佣金未明确。创建 [PR #3](https://github.com/AIPMAndy/FreeCloud/pull/3)，六文件修复：权威三索引生成、HTML alternate、佣金及第三方费用披露、双官网/微信/服务、无须网络刷新即可预览、可读来源直链、字节回归与8项部署 SHA 检查；保留采集逻辑、原推广目的地与价格。原候选 7c2373988773c985621dee9e2b8dcd6005f0b13a 的 [CI #46353481243](https://github.com/AIPMAndy/FreeCloud/actions/runs/46353481243) job 141632086386 实际9项单测、JS语法和构建通过；二审发现可选刷新说明重复克隆，补 [c569fa77](https://github.com/AIPMAndy/FreeCloud/commit/c569fa77dd4aea7faa8fdd256b53ee2943f30d04) 纠正。 | 最终候选 c569fa77 的 CI 尚待核验，PR未合并；[目标网站](https://aipmandy.github.io/FreeCloud/) 新版未上线验收。没有真实三视口浏览器回归，需补；About不重复修改，PDF无新增需求/未改。 |
 
 GPT 本轮二审实际 PR diff、生成链与 CI 日志；Gemini 独立审查未执行。About 元数据写入接口仍未取得；真实手机、辅助技术、人工高倍率PDF、FPS/INP/CLS 无新增证据；PDF存在性按主计划33/33，Stage 6 最终签收仍0/33。不暂停。下一轮优先 FreeCloud 最终候选 CI/三视口回归与发布8项验证，FreePhoto独立主线浏览器证据；继续查 FreeLaunch、geo-handbook 与其他新项目，不重复修改已验证版本。
+
+
+
+### 2026-11-30 · FreeCloud 价格可信度与浏览器门禁、FreeDanKoe / FreeRiemann 门面完善（v1.82）
+
+轮初读取 v1.81 blob 656e231650df0e1e70a391d06d11f8a308a42fa5，逐仓真实 GitHub main ref 33/33，原主表33行仍无逐站 Stage 6 DONE 或用户明确排除的新证据。8个P0实时 SHA 分别为 how-to-get-offer b44a496、留学生全局 0ef86679、AI岗位 11d85578、产品岗位 780a7d6、商科 5c47cdc、本地生意 215c242、餐饮 7371b1f、内容电商 d9bb1ff。公开非归档非 fork 候选查询分页100/37/0，以仓库名去重137（较上轮135增加2；不是137个逐仓验收）。本轮只推进3个项目。
+
+| 对象 | 实际动作及证据 | 状态/下一步 |
+|---|---|---|
+| FreeCloud | [PR #3](https://github.com/AIPMAndy/FreeCloud/pull/3) 上轮最终候选 c569fa77 的 [CI](https://github.com/AIPMAndy/FreeCloud/actions/runs/46353581390) 9项单测、JS语法、构建通过；main 从 b928eac1 到 ab5f4df6 的 compare 实际仅 data/offers.json 自动刷新，不覆盖。源码发现未来 verifiedAt 被误判为已核对，非法日期可使格式化异常；空结果重置未恢复排序且焦点随按钮消失。原分支 [f937b1d](https://github.com/AIPMAndy/FreeCloud/commit/f937b1d25b8382ab95fd36166d9bb098442fc83a) 拒绝未来/无效时间戳、恢复排序与搜索焦点；[80cb0d0](https://github.com/AIPMAndy/FreeCloud/commit/80cb0d0dce3c6576f34ae665f5817e5e5ab569e6) 新增独立本地 HTTP Chromium smoke（合成价格数据不写入真实数据集）；[84ebf46](https://github.com/AIPMAndy/FreeCloud/commit/84ebf46ff3ed4684672436c5df244b866718eed7) 固定 Ubuntu24.04、Playwright1.56.0，PR及main触发测试。候选 [CI #46399773502](https://github.com/AIPMAndy/FreeCloud/actions/runs/46399773502) job141782909536 success，日志实际 checkout b11a8d4 合成 84ebf46 into ab5f4df6，9项单测、三视口360/390/1280px通过（未来价格隐藏、有效价格显示、详情Escape/焦点恢复、筛选/排序重置、减少动态、无横向溢出）、加载失败官方会场备用入口通过。二审PR差异、核对当前main仍ab5f4df6，按expected head squash合并 [51ac6041](https://github.com/AIPMAndy/FreeCloud/commit/51ac60410b5023c1e25cf328215c14f81fbf4237)，main及JS和测试读回一致。 | [main Check #46400013017](https://github.com/AIPMAndy/FreeCloud/actions/runs/46400013017) 与 [Refresh/Pages #46400013008](https://github.com/AIPMAndy/FreeCloud/actions/runs/46400013008) 初次读取 in_progress，尚未取得8项线上SHA或最终主线浏览器证据，不宣称新版已上线。[目标网站](https://aipmandy.github.io/FreeCloud/)；真实推广目的地未修改。后续验证新主线及自动刷新后的部署SHA，核实真实设备、深浅色与性能。 |
+| FreeDanKoe | 实时 main 0cf54bca7b63ee0f9da56afad2d5ee6217fa6dd6，REST description=null/homepage=null/topics=[]/has_pages=false；实际读取 README、目录、index、DEPLOY、CI、MIT源码许可及CC BY 4.0文档许可。README 将仓库相对 index 链接标为在线工作台，缺命令行克隆/测试、英文定位及准确双官网/公开微信。仅README以当前blob SHA安全提交 [2db5b67](https://github.com/AIPMAndy/FreeDanKoe/commit/2db5b67b3292caad2ad244d859b25ef8723b521c)，改为源码/本地入口，补已存在的运行测试命令、明确未启用Pages和端到端未验，保留独立研究及第三方版权/收益边界，补微信、双官网、服务链接。README blob 24ac8669daf5591d9de37dce80fa69b5ea56fcb3 完整读回一致；[CI #46399917999](https://github.com/AIPMAndy/FreeDanKoe/actions/runs/46399917999) job141783400862 实际日志10/10测试通过。 | [仓库](https://github.com/AIPMAndy/FreeDanKoe)；About三项为空且无写入接口，Pages未启用，无实际公网URL，不制造官网体验链接。真实三视口、全链接/服务公网访问与PDF需求另验。 |
+| FreeRiemann | 实时 main 4485e42aa7c643879a79de337802eb59b974e64c，REST description=null/homepage=null/topics=[]/has_pages=false；真实读取README、目录、MIT LICENSE、贡献指南、Python生成器与JS引擎。README缺具体克隆命令、公司官网/微信/服务与许可证/贡献直链。仅README以当前blob SHA安全提交 [2872a3e](https://github.com/AIPMAndy/FreeRiemann/commit/2872a3e57a45c03fcb9c5543d48e7db4f90424b0)，明确本地使用与未启用Pages，保留稳健统计、单位经济、模拟数据与不声称证明黎曼猜想/保证收益的边界。README blob 45b05eaac8140d2270c9e4bf8beb9af97bff0954 完整读回一致；[CI #46399926363](https://github.com/AIPMAndy/FreeRiemann/actions/runs/46399926363) job141783430540 实际日志11/11测试通过，Python重新构建 index.html 后 git diff --exit-code 通过。 | [仓库](https://github.com/AIPMAndy/FreeRiemann)；About三项为空且无写入接口，Pages未启用；真实浏览器、全链接及部署未验。 |
+
+另核实 FreeLaunch PR #1 仍 open/mergeable（head 4c756d5），未重复改动；FreePhoto 当前精确 main 5391c155 的 workflow 查询仅返回既有成功Pages run 46353290170，未取得独立主线浏览器证据。GPT二审实际 FreeCloud 新增PR差异及三站CI日志；Gemini独立审查未执行。无PDF源/产物修改，PDF存在性33/33沿用主计划，Stage 6 最终签收仍0/33；无真机、辅助技术、人工高倍率PDF、FPS/INP/CLS新增证据，不暂停。下一轮优先FreeCloud主线浏览器与8项公网校验，随后新项目 About/Pages/README轮巡及其他P0 GEO与UX缺陷；无实质缺陷不重复修改。
 
 
 ## 七、迭代管理原则
