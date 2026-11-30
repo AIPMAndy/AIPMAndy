@@ -1,6 +1,6 @@
 # 星觉科技 · GitHub 知识网站升级作战计划
 
-> 版本 v1.80 · 2026-11-30（Asia/Shanghai）· 负责人：AI 酋长 Andy · 本计划即执行进度账本。
+> 版本 v1.81 · 2026-11-30（Asia/Shanghai）· 负责人：AI 酋长 Andy · 本计划即执行进度账本。
 
 ## 一、唯一目标
 
@@ -1368,6 +1368,20 @@ GPT 二审实际 README 文案、许可证对应关系、CI 源码差异和已�
 | FreeNAS | main `c03f9d27d63351fdb7eab7657d2d5041ddc39789`；真实 REST About 有准确中英定位、homepage、12 topics、MIT元数据，README blob `45699ed4ec2a62e4b7b54684669ae5a7ef5a47c9` 有29章、100玩法、双语README、双官网、微信、构建/测试命令、安全边界、贡献/安全指南，实际树确认相应文档、脚本、工作流及LICENSE路径存在。 | 未发现需要立即重复改写的README/简介缺陷，未修改。 [目标主页](https://aipmandy.github.io/FreeNAS/) 外部读取未成功，未验证实际部署、命令运行与全部链接、许可证全文及案例实测证据，不能标门禁全部通过。 |
 
 另读取 FreeLaunch PR #1 仍 open/mergeable，head 4c756d5，未重复修改。About 元数据写入能力仍未取得。GPT 本轮复核真实源码/PR差异与内容电商 CI 日志；Gemini 独立审查未执行。PDF存在性沿用主计划33/33，Stage 6 最终签收0/33；真机、辅助技术、PDF人工高倍率、FPS/INP/CLS 无新增证据。本轮不暂停。下一轮优先收敛内容电商主线发布与 FreePhoto PR CI、线上哈希；再轮巡新项目文档。无实质变更的项目跳过。
+
+
+
+### 2026-11-30 · 内容电商发布闭环、FreePhoto GEO 正式发布、FreeCloud 透明度与索引修复（v1.81）
+
+轮初读取 v1.80 blob e78d0422e0bcc69818f2446b2bbfd00369139001，主表33行未见 Stage 6 DONE/用户明确排除；分批读取33/33 main ref。公开非归档非 fork 查询分页100/35/0（该查询135条返回记录，未重新完整去重审查，不等于逐仓验收）。本轮仅推进三个项目。
+
+| 对象 | 实际动作及证据 | 状态/下一步 |
+|---|---|---|
+| 内容电商 | [main run #46317615202](https://github.com/AIPMAndy/ai-china-content-commerce-handbook/actions/runs/46317615202) 对合并 SHA bc8986cf0d42c47118e9e8d91a27bc78febd73ef 完成 verify/deploy/live verification。verify job 141518024333 日志15项单测 OK、360/390/1280px Chromium PASS、29来源、缺失数据与非整数订单拦截、CSV验证；部署 job 141518367003 success；live job 141518436291 明确12项线上字节一致、首页及原PDF SHA256 42f50cfe334b1e6c07f00fc6dd1cdc28309503f79334c48ecdae378e6bc586d9。当前 main d9bb1fff5ba1e2c4657f1dce8bdb53ca903f24ef 为该发布流程生成文件同步提交，compare 显示67个章节/案例 HTML 与 sitemap，共68个产物变动，无源文件/PDF改变。 | [正式站点](https://aipmandy.github.io/ai-china-content-commerce-handbook/)、[llms](https://aipmandy.github.io/ai-china-content-commerce-handbook/llms.txt) 工程发布闭环按上述日志；同步提交未找到独立 workflow run，保留该限制。仍 Stage 5。 |
+| FreePhoto | [PR #4](https://github.com/AIPMAndy/FreePhoto/pull/4) 精确候选 3f0b2cb0b9a86b138dfb5c422e13dbfe06bc8292、base 6dc20f95e4f7111d28275e270dc91ed7de46a5eb；[PR CI #46317570260](https://github.com/AIPMAndy/FreePhoto/actions/runs/46317570260) job 141517878864 完成15项单测、锁定上游 GPL 构建、桌面/移动 Chromium、格式/隐私/部分 ZIP、HEIC 与30图测试。二审四文件差异后 expected head squash 合并 [5391c155](https://github.com/AIPMAndy/FreePhoto/commit/5391c155c2f7925130da16e699d7b7b72bb6dadf)，main读回一致。[Pages #46353290170](https://github.com/AIPMAndy/FreePhoto/actions/runs/46353290170) build 141631479198、deploy 141631524791 success，实际日志7/7线上 SHA-256一致（index、llms、robots、sitemap、CSS、联系JS、compression.js；llms SHA e0332d88fad87990c5e2eff300ee8fac09e1c1f1ec9647a4f505197f820b5a15）。 | [网站](https://aipmandy.github.io/FreePhoto/)、[llms](https://aipmandy.github.io/FreePhoto/llms.txt) 已实际部署并验证7项资源；浏览器证据来自PR候选，未见独立 main 浏览器 run，360/390/1280px 全部、真机和性能等不能宣称完整通过。 |
+| FreeCloud | main b928eac1f776a918e172e2b7914d6c30f2a2387d；About 实际已有中英文简介、homepage、6 topics，根 MIT LICENSE 读回。读取 README、生成器、采集器、index、robots/sitemap、llms、测试和发布 workflow，发现干净构建不复制 robots/sitemap/llms，发布仅临时复制 llms，README 易将免费工具误解为云资源免费，推广佣金未明确。创建 [PR #3](https://github.com/AIPMAndy/FreeCloud/pull/3)，六文件修复：权威三索引生成、HTML alternate、佣金及第三方费用披露、双官网/微信/服务、无须网络刷新即可预览、可读来源直链、字节回归与8项部署 SHA 检查；保留采集逻辑、原推广目的地与价格。原候选 7c2373988773c985621dee9e2b8dcd6005f0b13a 的 [CI #46353481243](https://github.com/AIPMAndy/FreeCloud/actions/runs/46353481243) job 141632086386 实际9项单测、JS语法和构建通过；二审发现可选刷新说明重复克隆，补 [c569fa77](https://github.com/AIPMAndy/FreeCloud/commit/c569fa77dd4aea7faa8fdd256b53ee2943f30d04) 纠正。 | 最终候选 c569fa77 的 CI 尚待核验，PR未合并；[目标网站](https://aipmandy.github.io/FreeCloud/) 新版未上线验收。没有真实三视口浏览器回归，需补；About不重复修改，PDF无新增需求/未改。 |
+
+GPT 本轮二审实际 PR diff、生成链与 CI 日志；Gemini 独立审查未执行。About 元数据写入接口仍未取得；真实手机、辅助技术、人工高倍率PDF、FPS/INP/CLS 无新增证据；PDF存在性按主计划33/33，Stage 6 最终签收仍0/33。不暂停。下一轮优先 FreeCloud 最终候选 CI/三视口回归与发布8项验证，FreePhoto独立主线浏览器证据；继续查 FreeLaunch、geo-handbook 与其他新项目，不重复修改已验证版本。
 
 
 ## 七、迭代管理原则
