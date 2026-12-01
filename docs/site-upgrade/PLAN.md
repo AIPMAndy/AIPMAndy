@@ -1,6 +1,6 @@
 # 星觉科技 · GitHub 知识网站升级作战计划
 
-> 版本 v1.87 · 2026-12-02（Asia/Shanghai）· 负责人：AI 酋长 Andy · 本计划即执行进度账本。
+> 版本 v1.88 · 2026-12-02（Asia/Shanghai）· 负责人：AI 酋长 Andy · 本计划即执行进度账本。
 
 ## 一、唯一目标
 
@@ -1451,6 +1451,16 @@ GPT已复核失败堆栈、真实DOM及修改后的测试逻辑；Gemini独立�
 | FreeESP32 | [PR #1](https://github.com/AIPMAndy/FreeESP32/pull/1) 精确候选 5a47dca8791f793532c854e1b68e0a4ff153bee4 的 [浏览器CI #46626251832](https://github.com/AIPMAndy/FreeESP32/actions/runs/46626251832) success；job142568638421实际日志：360/390/1280px 全部 PASS（搜索、键盘、进度持久化、拒绝存储、减少动态、无横向溢出及发现文件）；干净构建、23代码映射、34指南、HTML链接及MicroPython语法通过。[编译CI #46626251093](https://github.com/AIPMAndy/FreeESP32/actions/runs/46626251093) Arduino、ESP-IDF、static 三job success。GPT二审候选PR差异、首页源代码与真实日志；Codex PR评论显示精确head代码审查完成、无发现。重新读PR head、base与最新main一致且mergeable，使用expected head SHA squash合并至 [9399995b](https://github.com/AIPMAndy/FreeESP32/commit/9399995bd343fc6137abc34c16f0438c7486cfce)，main及PR merged状态读回一致；site目录实际包含index、catalog、AGENTS、llms、robots、sitemap与.nojekyll。 | 新main [编译CI #46690780931](https://github.com/AIPMAndy/FreeESP32/actions/runs/46690780931) queued、[浏览器CI #46690780894](https://github.com/AIPMAndy/FreeESP32/actions/runs/46690780894) in_progress、[Pages #46690777697](https://github.com/AIPMAndy/FreeESP32/actions/runs/46690777697) in_progress；未宣称正式上线。外部网页访问[首页](https://aipmandy.github.io/FreeESP32/)及llms均未取得内容，不能推断站点宕机；缺独立HTTP及公网字节校验。REST重新读回公开仓库description为字面 ESP32%20零基础入门与AI硬件实战指南、homepage=null、topics=[]、has_pages=true，元数据无写接口，仍待修。当前没有自定义Pages工作流（候选目录只有validate与website-browser），下一轮优先在不改变已有部署配置的前提下增加可复现线上资源SHA门禁；深浅色、物理烧录、真机、辅助技术及性能未验。 |
 
 本轮没有新增源码修改，实际完成上一轮候选的质量验收与正式合并；未改PDF，33/33 PDF存在性沿用主计划历史记录；Stage 6仍0/33（按主表），无新增真人高倍率PDF、真机、辅助技术或FPS/INP/CLS证据。Gemini独立审查未执行。循环不暂停。下一轮核实新main三项运行结果、公网资源及门面缺口，再推进其他未签收项目。
+
+### 2026-12-02 · FreeESP32 正式主线浏览器/Pages 证据与公网字节门禁（v1.88）
+
+轮初读 v1.87 blob c20dad497a43bcf8a5e6f6bc73c066b2e6cff616，33行主表未见 Stage 6 DONE 或明确排除记录。分批实时核对33/33 main SHA；8个P0依次 b44a496、0ef86679、11d85578、780a7d6、5c47cdc、215c242、7371b1f、d9bb1ff，与上一轮一致，未重复改已有发布闭环的P0。公开非归档非fork搜索分页100/38/0，按全名去重138；另查 fork:only 返回3条候选 chinese-independent-developer、Awesome-MCP-ZH、awesome-chatgpt-zh，尚未核实是否为实际维护项目，不擅改其许可及归属；逐仓门面验收尚未完成。
+
+| 对象 | 实际动作及证据 | 状态/下一步 |
+|---|---|---|
+| FreeESP32 | 精确 main [9399995b](https://github.com/AIPMAndy/FreeESP32/commit/9399995bd343fc6137abc34c16f0438c7486cfce) 读回一致；[主线浏览器 #46690780894](https://github.com/AIPMAndy/FreeESP32/actions/runs/46690780894) job142797274482 completed/success，真实日志确认360/390/1280px均PASS（搜索、键盘、持久化、拒绝存储、减少动态、横向溢出、发现文件），静态23映射/34指南通过。[Pages #46690777697](https://github.com/AIPMAndy/FreeESP32/actions/runs/46690777697) build/deploy/report三job completed/success，job142797493535 日志部署版本精确9399995b及环境URL https://aipmandy.github.io/FreeESP32/；[主线硬件CI #46690780931](https://github.com/AIPMAndy/FreeESP32/actions/runs/46690780931) Arduino/ESP-IDF completed/success，static job142797275378所有步骤及日志通过，但接口状态仍in_progress，暂不声称整run已完成。外部网页工具访问首页/llms仍未取到内容。基于最新main新建非强推分支，实际新增 .github/workflows/website-integrity.yml [6e580d99](https://github.com/AIPMAndy/FreeESP32/commit/6e580d9978db3cb5059d4eb75830bd4e201d442a)，[PR #2](https://github.com/AIPMAndy/FreeESP32/pull/2) open；blob 7feb89fc2716c4076acbe62f42a32319b411471c 全文读回一致。工作流先干净重建/静态验证，PR只本地正反向哈希测试，main针对6项真实资源执行HTTP 200及完整SHA-256比较（首页、catalog、AGENTS、llms、robots、sitemap），有界重试等待异步Pages；不改变既有部署配置及原浏览器/硬件工作流。 | PR初次mergeable=false，精确候选workflow查询尚为空，未合并/未实跑新门禁。已取得既有main的正式Pages部署和浏览器证据，但未取得公网字节一致性，不宣称完整发布闭环。About元数据写入仍无接口，当前连接仓库元数据结构不含description/homepage/topics，不能声称已重新核实三项。系统深浅色、物理烧录、真实手机、辅助技术、性能未验。 |
+
+GPT二审真实浏览器及部署日志、生成器和新工作流：只读HTTPS、明确区分PR本地和main公网、错误摘要及非200失败，无覆盖部署/密钥访问；并行更新可能造成旧SHA公网不匹配，此时明确失败而非假通过。Gemini独立审查未执行。未改PDF，33/33 PDF存在性沿用主计划历史记录；Stage 6仍0/33（按主表），无新增真人高倍率PDF、真机、辅助技术及FPS/INP/CLS证据，不暂停。下一轮优先检查PR #2真实CI与当前main，验收后再合并及公网6项校验；随后转入其他未签收项目，避免重复改动已通过版本。
 
 ## 七、迭代管理原则
 
