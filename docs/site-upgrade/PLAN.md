@@ -1,6 +1,6 @@
 # 星觉科技 · GitHub 知识网站升级作战计划
 
-> 版本 v1.91 · 2026-12-03（Asia/Shanghai）· 负责人：AI 酋长 Andy · 本计划即执行进度账本。
+> 版本 v1.92 · 2026-12-03（Asia/Shanghai）· 负责人：AI 酋长 Andy · 本计划即执行进度账本。
 
 ## 一、唯一目标
 
@@ -1500,6 +1500,17 @@ GPT二审真实日志与两份工作流：保留严格字节校验、正反测�
 
 本轮实际合并两个已验收候选，不额外修改已通过的源码、数据或PDF。GPT二审两个候选diff、生成链路、验收工作流及真实日志；未独立调用Gemini。33/33 PDF存在性仅为主计划历史记录；Stage 6 仍0/33（按33行主表），无新增真人高倍率PDF、真机、辅助技术、FPS/INP/CLS证据，循环不暂停。下一轮优先检查两站新main CI及FreeESP32真实公网门禁，若已闭环则转向尚有实质缺陷的项目。
 
+
+### 2026-12-03 · FreeESP32 正式发布闭环与 FreeAcademia 发现/联系质量改造（v1.92）
+
+轮初读取 v1.91 blob `01f68cf59f621c81f37b3c47d4c2f7dde77e31b2`，33行主表无逐站 Stage 6 DONE 或明确排除；三批实时读取33/33 main SHA，8个P0仍为 b44a496、0ef86679、11d85578、780a7d6、5c47cdc、215c242、7371b1f、d9bb1ff，避免重复改造。公开非归档非fork搜索分页100/39/0，139候选；另3个fork（chinese-independent-developer、Awesome-MCP-ZH、awesome-chatgpt-zh），实际维护范围和逐仓文档门禁未全部签收。
+
+| 对象 | 本轮实际动作及证据 | 状态/下一步 |
+|---|---|---|
+| FreeESP32 | 精确main [4d00ac2](https://github.com/AIPMAndy/FreeESP32/commit/4d00ac2dcc5af5d9edfeaed5687d26ce2dd05981) 的 [Pages](https://github.com/AIPMAndy/FreeESP32/actions/runs/46925704219)、[公网资源CI](https://github.com/AIPMAndy/FreeESP32/actions/runs/46925706006)、[浏览器CI](https://github.com/AIPMAndy/FreeESP32/actions/runs/46925705934)、[编译CI](https://github.com/AIPMAndy/FreeESP32/actions/runs/46925706022) completed/success。实际deploy job143619820468日志记录精确SHA及环境URL；job143619759715 于12月3日北京时间00:27:47实证12/12公网HTTP 200/SHA-256与构建同版，根首页196c2b318074d693624acea5cb17ffd908cc28e0f2ac337dd1225dcc03c4e33f、site镜像ce48235af77a5c985f108bf1847414dca21cebd7fd8ead0af4166c17d4eb5d91，含catalog、AGENTS、llms、robots、sitemap，错误摘要拒绝也通过。job143619759600三视口PASS，编译及静态job均success。REST仓库元数据读回简介已正常、homepage=https://aipmandy.github.io/FreeESP32/、8个topics、has_pages=true；不是本轮写入。 | [正式网站](https://aipmandy.github.io/FreeESP32/) 工程发布闭环，停止重复修改本版；外部网页工具仍未取得内容，公网证据来自真实Actions runner日志。真机、物理烧录、辅助技术、深浅色、性能仍待验，不签Stage 6。 |
+| FreeAcademia | 并行任务已将main推进至 [194fe24](https://github.com/AIPMAndy/FreeAcademia/commit/194fe24caabb636ef30f2c8f9529e340002680a0)，40条记录（28条独立研究者可探索），保留每条来源核对日；REST读回简介、homepage、7个topics、MIT、has_pages=true。实际 [main CI](https://github.com/AIPMAndy/FreeAcademia/actions/runs/46932874536) job143646403521三视口筛选、CSV逐行、零结果、键盘、减少动效、无溢出和无JS备用均PASS；[Pages](https://github.com/AIPMAndy/FreeAcademia/actions/runs/46932873021) deploy job143646538187记录精确SHA及 https://aipmandy.github.io/FreeAcademia/ 。基于最新main，非强推新分支实际提交7文件 [43b89b9](https://github.com/AIPMAndy/FreeAcademia/commit/43b89b95a9495c3b1dc1a6011b902a8c3efe674f)，[PR #2](https://github.com/AIPMAndy/FreeAcademia/pull/2) open：模板及生成HTML增加canonical/OG/合法WebSite JSON-LD、作者与双官网、已核验可访问的服务入口、微信复制真实成功/失败反馈、每条日期常显、地区资格不由身份筛选保证的提示；新增项目路径robots/sitemap；README补Pages入口；校验器及原浏览器工作流新增发现和剪贴板正反测试。7文件blob读回；模板按权威JSON及日期重建与HTML一致，JSON-LD可解析，40条数据保留，未改实验或重置核验日期。 | [候选CI](https://github.com/AIPMAndy/FreeAcademia/actions/runs/46985210085) 最后in_progress，未合并。旧main已部署且主线浏览器通过，但尚缺公网字节独立核验；外部网页工具未取得网页内容。新候选测试中的clipboard是模拟成功/拒绝路径，不等于真实系统剪贴板验收。项目路径robots非域名根爬虫政策；来源逐条时效、完整公网哈希、深浅色、真机、辅助技术及PDF（未见根目录产物）待核。 |
+
+GPT二审：基于实际模板、生成器和校验器，候选HTML与数据源一致，未改资助金额、日期或资格事实；不声称第三方条款本轮重新核实。Gemini独立审查未执行。无PDF修改；33/33 PDF存在性沿用历史主表，Stage 6仍0/33，无新增真人高倍率PDF、真机、辅助技术和FPS/INP/CLS证据，不暂停。下一轮检查FreeAcademia精确候选CI、当前main及冲突后合并，补公网HTTP/SHA门禁；继续轮巡其余未签收项目。
 
 ## 七、迭代管理原则
 
