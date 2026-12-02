@@ -1,6 +1,6 @@
 # 星觉科技 · GitHub 知识网站升级作战计划
 
-> 版本 v1.88 · 2026-12-02（Asia/Shanghai）· 负责人：AI 酋长 Andy · 本计划即执行进度账本。
+> 版本 v1.89 · 2026-12-02（Asia/Shanghai）· 负责人：AI 酋长 Andy · 本计划即执行进度账本。
 
 ## 一、唯一目标
 
@@ -1461,6 +1461,19 @@ GPT已复核失败堆栈、真实DOM及修改后的测试逻辑；Gemini独立�
 | FreeESP32 | 精确 main [9399995b](https://github.com/AIPMAndy/FreeESP32/commit/9399995bd343fc6137abc34c16f0438c7486cfce) 读回一致；[主线浏览器 #46690780894](https://github.com/AIPMAndy/FreeESP32/actions/runs/46690780894) job142797274482 completed/success，真实日志确认360/390/1280px均PASS（搜索、键盘、持久化、拒绝存储、减少动态、横向溢出、发现文件），静态23映射/34指南通过。[Pages #46690777697](https://github.com/AIPMAndy/FreeESP32/actions/runs/46690777697) build/deploy/report三job completed/success，job142797493535 日志部署版本精确9399995b及环境URL https://aipmandy.github.io/FreeESP32/；[主线硬件CI #46690780931](https://github.com/AIPMAndy/FreeESP32/actions/runs/46690780931) Arduino/ESP-IDF completed/success，static job142797275378所有步骤及日志通过，但接口状态仍in_progress，暂不声称整run已完成。外部网页工具访问首页/llms仍未取到内容。基于最新main新建非强推分支，实际新增 .github/workflows/website-integrity.yml [6e580d99](https://github.com/AIPMAndy/FreeESP32/commit/6e580d9978db3cb5059d4eb75830bd4e201d442a)，[PR #2](https://github.com/AIPMAndy/FreeESP32/pull/2) open；blob 7feb89fc2716c4076acbe62f42a32319b411471c 全文读回一致。工作流先干净重建/静态验证，PR只本地正反向哈希测试，main针对6项真实资源执行HTTP 200及完整SHA-256比较（首页、catalog、AGENTS、llms、robots、sitemap），有界重试等待异步Pages；不改变既有部署配置及原浏览器/硬件工作流。 | PR初次mergeable=false，精确候选workflow查询尚为空，未合并/未实跑新门禁。已取得既有main的正式Pages部署和浏览器证据，但未取得公网字节一致性，不宣称完整发布闭环。About元数据写入仍无接口，当前连接仓库元数据结构不含description/homepage/topics，不能声称已重新核实三项。系统深浅色、物理烧录、真实手机、辅助技术、性能未验。 |
 
 GPT二审真实浏览器及部署日志、生成器和新工作流：只读HTTPS、明确区分PR本地和main公网、错误摘要及非200失败，无覆盖部署/密钥访问；并行更新可能造成旧SHA公网不匹配，此时明确失败而非假通过。Gemini独立审查未执行。未改PDF，33/33 PDF存在性沿用主计划历史记录；Stage 6仍0/33（按主表），无新增真人高倍率PDF、真机、辅助技术及FPS/INP/CLS证据，不暂停。下一轮优先检查PR #2真实CI与当前main，验收后再合并及公网6项校验；随后转入其他未签收项目，避免重复改动已通过版本。
+
+
+### 2026-12-02 · FreeESP32 公网门禁合并与 FreeAcademia 首轮真实改进（v1.89）
+
+轮初读 v1.88 blob `3eae18582dd9cbc646222bc2b1f2dfca500d139a`，主表33行未见 Stage 6 DONE 或明确排除。分三批实时读33/33 main SHA；8个P0依次 b44a496、0ef86679、11d85578、780a7d6、5c47cdc、215c242、7371b1f、d9bb1ff，均与上轮一致，不重复改已有工程闭环的P0。公开非归档非fork查询100/39/0，按全名去重139候选（+1），按updated排序首项 FreeAcademia；实际维护fork范围及逐仓门面签收仍未完成。
+
+| 对象 | 实际动作及证据 | 状态/下一步 |
+|---|---|---|
+| FreeESP32 | [PR #2](https://github.com/AIPMAndy/FreeESP32/pull/2) 精确 head 6e580d9978db3cb5059d4eb75830bd4e201d442a 的 [浏览器 CI](https://github.com/AIPMAndy/FreeESP32/actions/runs/46759704108)、[资源门禁 CI](https://github.com/AIPMAndy/FreeESP32/actions/runs/46759704150)、[编译 CI](https://github.com/AIPMAndy/FreeESP32/actions/runs/46759704019) 均 completed/success；真实日志 job143044735813 三视口 PASS；job143044735745 本地 HTTP 200 + SHA-256 六项匹配并拒绝错误哈希，明确 LOCAL only，非公网；static job143044737353 23映射/34指南通过，Arduino/ESP-IDF job success。GPT二审93行工作流；重新读main、PR base/head、mergeable，按 expected head SHA squash 合并 [ba85a5f](https://github.com/AIPMAndy/FreeESP32/commit/ba85a5f56878816a96958ae2bf1886c30ed2540c)，PR merged、main SHA、工作流blob 7feb89fc2716c4076acbe62f42a32319b411471c 读回一致。 | [目标网站](https://aipmandy.github.io/FreeESP32/) 新main公网6项门禁尚未取得日志，不能宣称完整发布闭环。此前 main 9399995b 的Pages与浏览器已验，尚需新main部署、HTTP/SHA与浏览器证据；About写入接口仍缺，真机、辅助技术、深浅色及性能未验。 |
+| FreeAcademia | 新公开项目 main 169041d1a7d9f550c30a761a962714e9cff1a93a；读取 README/英文README、MIT LICENSE、构建器、校验器、模板、生成HTML、贡献与Iris教学示例。真实缺陷：0条匹配仍可下载空CSV、无JS备用路径仅纯文字、README缺克隆/依赖与公司/微信/服务。新安全分支3次提交 [32b4c09](https://github.com/AIPMAndy/FreeAcademia/commit/32b4c0919c74c7cfe3f763e1e729875aef100983)、[9bc1429](https://github.com/AIPMAndy/FreeAcademia/commit/9bc1429f3988874a1000b558baa9d137f60da619)、[dc052a8](https://github.com/AIPMAndy/FreeAcademia/commit/dc052a8497c563b1d086a0bd066cd830c4fd53d2)，[PR #1](https://github.com/AIPMAndy/FreeAcademia/pull/1)。禁用空结果导出并加事件防护、清楚空态、无JS直接链接；补 README 克隆/标准库构建验证/实验依赖说明、MIT入口、作者双官网微信与咨询边界。读回3个blob，验证模板替换嵌入JSON及日期后与HTML完全一致、嵌入数据与权威JSON一致；不改30条机会及研究结论。 | PR open、初次mergeable=false、候选workflow查询为空，未实际运行Python/浏览器、未合并或上线；未取得 Pages 配置/公网证据（常见 pages.yml 路径404不等于未启用）；About元数据接口不返回简介/主页/topics且无写接口；仍需官网网页品牌、SEO/GEO、三视口和导出回归、核查研究机会来源时效。PDF未发现验收证据，不擅宣称存在。 |
+
+本轮无PDF改动，33/33 PDF存在性沿用主计划历史记录；Stage 6仍0/33（按主表），真实手机、辅助技术、人工高倍率PDF及FPS/INP/CLS没有新增证据。GPT二审工作流和FreeAcademia源/产物一致性及零结果防护；Gemini独立审查未执行。循环不暂停。下一轮先读FreeESP32新main公网门禁与部署日志；FreeAcademia补真实CI及三视口交互，检查并行main变化后再合并；继续轮巡未签收项目。
+
 
 ## 七、迭代管理原则
 
