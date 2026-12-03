@@ -1,6 +1,6 @@
 # 星觉科技 · GitHub 知识网站升级作战计划
 
-> 版本 v1.92 · 2026-12-03（Asia/Shanghai）· 负责人：AI 酋长 Andy · 本计划即执行进度账本。
+> 版本 v1.93 · 2026-12-03（Asia/Shanghai）· 负责人：AI 酋长 Andy · 本计划即执行进度账本。
 
 ## 一、唯一目标
 
@@ -1511,6 +1511,16 @@ GPT二审真实日志与两份工作流：保留严格字节校验、正反测�
 | FreeAcademia | 并行任务已将main推进至 [194fe24](https://github.com/AIPMAndy/FreeAcademia/commit/194fe24caabb636ef30f2c8f9529e340002680a0)，40条记录（28条独立研究者可探索），保留每条来源核对日；REST读回简介、homepage、7个topics、MIT、has_pages=true。实际 [main CI](https://github.com/AIPMAndy/FreeAcademia/actions/runs/46932874536) job143646403521三视口筛选、CSV逐行、零结果、键盘、减少动效、无溢出和无JS备用均PASS；[Pages](https://github.com/AIPMAndy/FreeAcademia/actions/runs/46932873021) deploy job143646538187记录精确SHA及 https://aipmandy.github.io/FreeAcademia/ 。基于最新main，非强推新分支实际提交7文件 [43b89b9](https://github.com/AIPMAndy/FreeAcademia/commit/43b89b95a9495c3b1dc1a6011b902a8c3efe674f)，[PR #2](https://github.com/AIPMAndy/FreeAcademia/pull/2) open：模板及生成HTML增加canonical/OG/合法WebSite JSON-LD、作者与双官网、已核验可访问的服务入口、微信复制真实成功/失败反馈、每条日期常显、地区资格不由身份筛选保证的提示；新增项目路径robots/sitemap；README补Pages入口；校验器及原浏览器工作流新增发现和剪贴板正反测试。7文件blob读回；模板按权威JSON及日期重建与HTML一致，JSON-LD可解析，40条数据保留，未改实验或重置核验日期。 | [候选CI](https://github.com/AIPMAndy/FreeAcademia/actions/runs/46985210085) 最后in_progress，未合并。旧main已部署且主线浏览器通过，但尚缺公网字节独立核验；外部网页工具未取得网页内容。新候选测试中的clipboard是模拟成功/拒绝路径，不等于真实系统剪贴板验收。项目路径robots非域名根爬虫政策；来源逐条时效、完整公网哈希、深浅色、真机、辅助技术及PDF（未见根目录产物）待核。 |
 
 GPT二审：基于实际模板、生成器和校验器，候选HTML与数据源一致，未改资助金额、日期或资格事实；不声称第三方条款本轮重新核实。Gemini独立审查未执行。无PDF修改；33/33 PDF存在性沿用历史主表，Stage 6仍0/33，无新增真人高倍率PDF、真机、辅助技术和FPS/INP/CLS证据，不暂停。下一轮检查FreeAcademia精确候选CI、当前main及冲突后合并，补公网HTTP/SHA门禁；继续轮巡其余未签收项目。
+
+### 2026-12-03 · FreeAcademia 剪贴板拒绝路径测试修复（v1.93）
+
+轮初读取 v1.92 blob `00961a44d264583689fcb841f994a8acff1ea1e2`，33行主表无逐站 Stage 6 DONE 或明确排除记录；分批实时读取33个重点仓库最新提交 SHA，8个P0仍为 b44a496、0ef86679、11d85578、780a7d6、5c47cdc、215c242、7371b1f、d9bb1ff，未改已有工程发布闭环版本。公开非归档非fork搜索分页100/39/0，共139候选，另3个fork（chinese-independent-developer、Awesome-MCP-ZH、awesome-chatgpt-zh）。搜索结果不返回About完整字段，逐仓实际门面验收及fork维护范围尚未全部签收。
+
+| 对象 | 实际动作及证据 | 状态/下一步 |
+|---|---|---|
+| FreeAcademia | main仍为194fe24caabb636ef30f2c8f9529e340002680a0；[PR #2](https://github.com/AIPMAndy/FreeAcademia/pull/2) 原候选43b89b95a9495c3b1dc1a6011b902a8c3efe674f 的 [真实CI](https://github.com/AIPMAndy/FreeAcademia/actions/runs/46985210085) completed/failure。job143836934768日志显示干净生成、静态JSON/CSV/HTML、canonical/JSON-LD/robots/sitemap/品牌检查已通过；浏览器阶段在安装拒绝剪贴板的模拟函数时出现 Page.evaluate: Error: denied，而非用户点击后反馈断言失败。实际源码证实应用点击处理器已有 try/catch。对现有安全分支做最小修复：将赋值表达式包入不返回函数的外层箭头函数，避免 Playwright 执行赋值所返回的拒绝函数；保留真实按钮点击、成功和失败提示、无pageerror及原三视口断言，不更改应用源码、资源数据、核对日期或PDF。[修复commit 23c9e8c](https://github.com/AIPMAndy/FreeAcademia/commit/23c9e8c94d16ccad40cf4df5f8f7eec6c53015bd)，工作流blob 82fe7387576d29d01de377565358ea72d5101f23 完整读回一致，PR head同步。 | [修复候选CI](https://github.com/AIPMAndy/FreeAcademia/actions/runs/47035406813) 最后读取 in_progress，静态重建检查已success，浏览器尚待结果；PR仍open，未合并。既有[Pages部署](https://github.com/AIPMAndy/FreeAcademia/actions/runs/46932873021) 为旧main，实际使用Jekyll构建；本轮独立网页工具尝试[首页](https://aipmandy.github.io/FreeAcademia/)和[CSV](https://aipmandy.github.io/FreeAcademia/data/opportunities.csv)未取得内容，不等于网站故障。新候选仍需三视口CI、精确head合并、主线构建部署及公网HTTP/SHA；不可将本地原始Markdown字节直接视为Jekyll发布产物。真实系统剪贴板、深浅色、来源逐条时效、真机、辅助技术、性能及PDF状态仍待验。 |
+
+GPT二审实际失败日志、应用剪贴板try/catch与候选工作流，修复仅涉及测试模拟安装行为，未删断言；运行结果尚待证实。Gemini独立审查未执行。无PDF修改，33/33 PDF存在性沿用历史主表，Stage 6仍0/33，无新增真人高倍率PDF、真机、辅助技术或FPS/INP/CLS证据；循环不暂停。下一轮先核对修复候选真实CI、当前main与head，再合并并建立适配实际Jekyll部署的公网字节门禁；FreeESP32不重复改造。
 
 ## 七、迭代管理原则
 
