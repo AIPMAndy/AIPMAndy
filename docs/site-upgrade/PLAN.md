@@ -1,6 +1,6 @@
 # 星觉科技 · GitHub 知识网站升级作战计划
 
-> 版本 v1.95 · 2026-12-04（Asia/Shanghai）· 负责人：AI 酋长 Andy · 本计划即执行进度账本。
+> 版本 v1.96 · 2026-12-04（Asia/Shanghai）· 负责人：AI 酋长 Andy · 本计划即执行进度账本。
 
 ## 一、唯一目标
 
@@ -1543,6 +1543,19 @@ GPT二审PR #2的实际差异/日志以及新门禁代码：采用真实部署�
 | FreeAcademia | 为保护并行工作，没有直接合并旧候选。核对精确 main/head 后，以最新main树加原候选两blob构建双亲merge commit [e896b04](https://github.com/AIPMAndy/FreeAcademia/commit/e896b0403180c51a2bbe9ec927524f9f62aad895)，使用 expected_sha 且 force=false 更新现有 [PR #3](https://github.com/AIPMAndy/FreeAcademia/pull/3) 分支。读回 PR base=41e88fd、head=e896b04、open/mergeable=true；[精确差异](https://github.com/AIPMAndy/FreeAcademia/compare/41e88fd7d428087053271979dedbb2b417eaf2e1...e896b0403180c51a2bbe9ec927524f9f62aad895) 仅新增原 .github/workflows/pages-integrity.yml 与 tools/verify_pages.py（52+126行），保留最新10文件及原门禁，不覆盖主线。新 [资源CI](https://github.com/AIPMAndy/FreeAcademia/actions/runs/47150971503) completed/success，[浏览器CI](https://github.com/AIPMAndy/FreeAcademia/actions/runs/47150971303) 最后读取 in_progress。 | 未合并新候选；先等精确候选浏览器CI，再核对最新main/head，合并后核查真实Pages产物下载、公网7项HTTP/SHA和浏览器。若下载权限或Jekyll实际字节有差异，保留错误并修复，不降低门禁。 |
 
 GPT二审：实际对比并行diff、原候选两文件、更新后的精确差异和真实日志，未更改业务数据、资格、来源日期及PDF；没有把旧候选CI当成新候选全部通过。Gemini独立审查未执行。33/33 PDF存在性沿用主表历史记录，Stage 6仍0/33；真人高倍率PDF、真实手机、辅助技术、系统深浅色、实际剪贴板及FPS/INP/CLS无新增证据。循环不暂停。FreeESP32不重复改造。
+
+### 2026-12-04 · FreeAcademia 真实部署归档与公网七项字节验收（v1.96）
+
+轮初读取 v1.95 blob `2f14889093264ebe17ebd9c5f81e8390a37a029a`，主表33行未见逐站 Stage 6 DONE 或用户明确排除；实际读取33/33 main SHA（以下按主表顺序列短 SHA）：P0 b44a496、0ef86679、11d85578、780a7d6、5c47cdc、215c242、7371b1f、d9bb1ff；P1 796f72f、71ab635、d610e7e、29ec96b、952db98、b5edc80、0966a0e、fb4a46c、c48115d、a102fc6、bc2c4f3、1209296、75da1e4、f3c9ba6、0cbeb26；P2 1c758b8、93a4ee9、e7ea60e、9329538、0f316b8、b67667c、469ce63、929c614、c4753c3、3e86460。P0 与上一轮相同，不重复修改。公开非归档非fork查询分页100/40/0，140个候选，100+40 ID 去重为140；fork:true 查询返回混杂结果，本轮未能独立确认 fork 数量，不能宣称全集已签收。逐仓文档门禁仍未全部验收。
+
+| 对象 | 本轮实际动作及证据 | 状态/下一步 |
+|---|---|---|
+| FreeAcademia | 精确候选 e896b0403180c51a2bbe9ec927524f9f62aad895 的 [浏览器CI](https://github.com/AIPMAndy/FreeAcademia/actions/runs/47150971303) 与 [资源CI](https://github.com/AIPMAndy/FreeAcademia/actions/runs/47150971503) 均 completed/success。job144412010668 实际日志三视口、CSV原行、零结果、键盘、减少动效、无溢出、无JS备用 PASS；job144412011611 本地7/7及错误哈希/404拒绝 PASS。审查 PR #3 两文件实际差异（52+126行）、空review/thread，核对 base 与当前 main 均41e88fd7d428087053271979dedbb2b417eaf2e1，按 expected head SHA squash 合并 [PR #3](https://github.com/AIPMAndy/FreeAcademia/pull/3) 至 [4f5fa53](https://github.com/AIPMAndy/FreeAcademia/commit/4f5fa530cf4911c16cd96e84b84915a92070b26e)，main、PR merged 与两文件 blob 9eb2f710bf4909226c0b805d3b62f4975619464f / fc49cc15c1da13e3e12bec27985a6406d33e9928 已读回一致。 | 合并安全，无 force push，无重复改造原有功能。 |
+| FreeAcademia | 精确主线 [Pages](https://github.com/AIPMAndy/FreeAcademia/actions/runs/47216936527)、[质量CI](https://github.com/AIPMAndy/FreeAcademia/actions/runs/47216938611)、[公网归档验收](https://github.com/AIPMAndy/FreeAcademia/actions/runs/47216938874) 均 completed/success。deploy job144649035044 日志实证发布URL；quality job144648819860 三视口 PASS，JSON/CSV/HTML/Markdown、SEO、无JS备用 PASS；integrity job144648820736 实际选中精确 Pages run 47216936527，下载真实部署 artifact，5静态文件与源码相同（门禁未报错），7/7公网 HTTP 200 + SHA-256 匹配归档。实际 [首页](https://aipmandy.github.io/FreeAcademia/) SHA-256 `377963e525e482a201d05050fafa0150d62d7f7d940d585d067f74e2893d8e6e`，[CSV](https://aipmandy.github.io/FreeAcademia/data/opportunities.csv) `3678baa9cd02564c16451b60393b072f9b92a8b93e0cf0506701089b8e1323ac`，另 robots、sitemap、JSON、OPPORTUNITIES.md、Jekyll OPPORTUNITIES.html 均通过。 | 已取得真实部署与公网字节一致性证据；浏览器测试针对精确版本本地构建，不冒充在线浏览器交互；独立网页工具仍未取得页面内容。无需反复改公网门禁。 |
+| FreeAcademia PDF | 读取精确 main 递归树（未截断）、README、docs/RESEARCH_PLAYBOOK.md、FUNDING_PLAYBOOK.md、APPLICATION.md、PROMPTS.md、tools/build.py：无PDF/生成器，已有权威 Markdown、JSON及真实教学实验；REST About/主页/7 topics/MIT/has_pages 已读回。 | PDF 待办：以当前 Markdown 手册与 JSON 数据为源，开发可复现 PDF 生成器和 CI；生成可检索中文 PDF、目录/页码/链接、来源日期及作者品牌，保留第三方规则与教学边界；先做文本及逐页渲染 QA，再独立 PR、发布与公网 PDF SHA 验收。未生成 PDF，未计入原33站。 |
+| FreeRiemann | 复核 v1.82 已修 README 项目：实际 main [2872a3e](https://github.com/AIPMAndy/FreeRiemann/commit/2872a3e57a45c03fcb9c5543d48e7db4f90424b0)，README blob 45b05eaac8140d2270c9e4bf8beb9af97bff0954 未变；REST About 已由其他任务完善（中文简介、6 topics、MIT），homepage=null/has_pages=false，README 如实说明仅本地运行及构建步骤。 | 不为补字段伪造主页，不重复改 README；本轮仅读回，未复测完整功能与链接，未签收。 |
+
+GPT二审实际源码差异、并行版本保护、PR及主线日志，确认公网7/7是实际部署归档而非fixture；未更新科研来源日期或捏造资助资格。Gemini独立审查未执行。33/33 PDF存在性沿用历史主表，Stage 6仍0/33；无新增真机、辅助技术、系统深浅色、线上浏览器交互、真人高倍率PDF或FPS/INP/CLS证据。循环不暂停。后续优先推进实际缺失PDF和其他有真实缺陷的项目，FreeESP32及FreeAcademia已通过的公网门禁不重复改造。
 
 ## 七、迭代管理原则
 
