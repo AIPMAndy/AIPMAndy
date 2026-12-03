@@ -1,6 +1,6 @@
 # 星觉科技 · GitHub 知识网站升级作战计划
 
-> 版本 v1.93 · 2026-12-03（Asia/Shanghai）· 负责人：AI 酋长 Andy · 本计划即执行进度账本。
+> 版本 v1.94 · 2026-12-03（Asia/Shanghai）· 负责人：AI 酋长 Andy · 本计划即执行进度账本。
 
 ## 一、唯一目标
 
@@ -1521,6 +1521,17 @@ GPT二审：基于实际模板、生成器和校验器，候选HTML与数据源�
 | FreeAcademia | main仍为194fe24caabb636ef30f2c8f9529e340002680a0；[PR #2](https://github.com/AIPMAndy/FreeAcademia/pull/2) 原候选43b89b95a9495c3b1dc1a6011b902a8c3efe674f 的 [真实CI](https://github.com/AIPMAndy/FreeAcademia/actions/runs/46985210085) completed/failure。job143836934768日志显示干净生成、静态JSON/CSV/HTML、canonical/JSON-LD/robots/sitemap/品牌检查已通过；浏览器阶段在安装拒绝剪贴板的模拟函数时出现 Page.evaluate: Error: denied，而非用户点击后反馈断言失败。实际源码证实应用点击处理器已有 try/catch。对现有安全分支做最小修复：将赋值表达式包入不返回函数的外层箭头函数，避免 Playwright 执行赋值所返回的拒绝函数；保留真实按钮点击、成功和失败提示、无pageerror及原三视口断言，不更改应用源码、资源数据、核对日期或PDF。[修复commit 23c9e8c](https://github.com/AIPMAndy/FreeAcademia/commit/23c9e8c94d16ccad40cf4df5f8f7eec6c53015bd)，工作流blob 82fe7387576d29d01de377565358ea72d5101f23 完整读回一致，PR head同步。 | [修复候选CI](https://github.com/AIPMAndy/FreeAcademia/actions/runs/47035406813) 最后读取 in_progress，静态重建检查已success，浏览器尚待结果；PR仍open，未合并。既有[Pages部署](https://github.com/AIPMAndy/FreeAcademia/actions/runs/46932873021) 为旧main，实际使用Jekyll构建；本轮独立网页工具尝试[首页](https://aipmandy.github.io/FreeAcademia/)和[CSV](https://aipmandy.github.io/FreeAcademia/data/opportunities.csv)未取得内容，不等于网站故障。新候选仍需三视口CI、精确head合并、主线构建部署及公网HTTP/SHA；不可将本地原始Markdown字节直接视为Jekyll发布产物。真实系统剪贴板、深浅色、来源逐条时效、真机、辅助技术、性能及PDF状态仍待验。 |
 
 GPT二审实际失败日志、应用剪贴板try/catch与候选工作流，修复仅涉及测试模拟安装行为，未删断言；运行结果尚待证实。Gemini独立审查未执行。无PDF修改，33/33 PDF存在性沿用历史主表，Stage 6仍0/33，无新增真人高倍率PDF、真机、辅助技术或FPS/INP/CLS证据；循环不暂停。下一轮先核对修复候选真实CI、当前main与head，再合并并建立适配实际Jekyll部署的公网字节门禁；FreeESP32不重复改造。
+
+### 2026-12-03 · FreeAcademia 正式合并、主线验收与真实部署产物门禁（v1.94）
+
+轮初读取 v1.93 blob `d8b7eda410010acd3cf34cfecd6b05241bd572b5`，主表33行无逐站 Stage 6 DONE 或明确排除记录；三批实际读取33/33 main SHA，8个P0依次 b44a496、0ef86679、11d85578、780a7d6、5c47cdc、215c242、7371b1f、d9bb1ff，与上轮相同，未重复改已工程闭环版本。公开非归档非fork搜索分页100/40/0，共140个候选（较上轮+1）；另3个fork（chinese-independent-developer、Awesome-MCP-ZH、awesome-chatgpt-zh）。逐仓文档门禁未全部签收；搜索结果缺完整About字段，不能判定缺失。
+
+| 对象 | 本轮实际动作及证据 | 状态/下一步 |
+|---|---|---|
+| FreeAcademia | [PR #2](https://github.com/AIPMAndy/FreeAcademia/pull/2) 精确候选 23c9e8c94d16ccad40cf4df5f8f7eec6c53015bd [质量CI](https://github.com/AIPMAndy/FreeAcademia/actions/runs/47035406813) completed/success，job144010228933实际日志确认三视口、CSV逐行、零结果、键盘、减少动效、无溢出、SEO与模拟剪贴板成功/失败反馈均通过；审查7文件差异，review/thread为空，base与当前main均194fe24caabb636ef30f2c8f9529e340002680a0，按expected head SHA squash合并至 [136d44ce](https://github.com/AIPMAndy/FreeAcademia/commit/136d44ce59fc7a7bd5973e6378a7887a3f40ac70)，main/PR merged及quality工作流blob 82fe7387576d29d01de377565358ea72d5101f23读回一致。[main质量CI](https://github.com/AIPMAndy/FreeAcademia/actions/runs/47085421211) job144180053878日志三视口全部PASS、40记录/28独立路线、canonical/JSON-LD/robots/sitemap/brand通过；[main Pages](https://github.com/AIPMAndy/FreeAcademia/actions/runs/47085418095) completed/success，deploy job144180285225实证精确SHA、18:23北京时间成功、环境URL；build job144180054023日志显示Jekyll发布归档包括首页、robots、sitemap、JSON、CSV、目录HTML与Markdown，artifact ID 15709055231。 | [目标网站](https://aipmandy.github.io/FreeAcademia/) 与[CSV](https://aipmandy.github.io/FreeAcademia/data/opportunities.csv) 独立访问工具未取得内容，未宣称已完成公网字节或线上交互闭环。保留40条数据，不更新未复核来源日期。 |
+| FreeAcademia | 新安全分支新增 tools/verify_pages.py 与 .github/workflows/pages-integrity.yml，[PR #3](https://github.com/AIPMAndy/FreeAcademia/pull/3)，候选 [c0f2809](https://github.com/AIPMAndy/FreeAcademia/commit/c0f28093916ae5fdda281de0e48d7ad514280341)，两个文件blob 9eb2f710bf4909226c0b805d3b62f4975619464f、fc49cc15c1da13e3e12bec27985a6406d33e9928 已读回。main门禁按精确SHA查找成功的真实Pages run、下载实际github-pages归档，仅读取7个允许的普通文件（不解压到文件系统）；先比较5项静态资源与检出源码，再对7个公网URL严格HTTP 200与SHA-256比对，目录HTML使用实际Jekyll归档，避免错误把源Markdown当发布HTML。只读contents/actions权限，有界等待及重试，不改部署配置。[候选资源CI](https://github.com/AIPMAndy/FreeAcademia/actions/runs/47085723940) completed/success，job144181115875真实日志7/7本地fixture HTTP/SHA、错误摘要与404拒绝均PASS；干净构建及静态检查也通过。 | PR #3 open/mergeable，[候选原浏览器CI](https://github.com/AIPMAndy/FreeAcademia/actions/runs/47085723458) 最后读取 in_progress；新门禁仅本地fixture通过，真实main artifact下载与公网7项比对尚未执行，未合并。下一轮检查精确候选CI与当前main后再合并，读新main实际部署、公网门禁和浏览器日志；若平台artifact权限/格式或Jekyll字节变化导致失败，保留失败证据并修复，不降低标准。 |
+
+GPT二审PR #2的实际差异/日志以及新门禁代码：采用真实部署产物、限定归档成员、精确SHA过滤、有界重试及正反测试；PR #3真实下载路径尚未验。Gemini独立审查未执行。无PDF修改，FreeAcademia未见PDF验收证据；33/33 PDF存在性沿用历史主表，Stage 6仍0/33；真实系统剪贴板、来源逐条复核、真机、辅助技术、深浅色、人工高倍率PDF及FPS/INP/CLS无新增证据。循环不暂停，FreeESP32已闭环工程版本不重复改造。
 
 ## 七、迭代管理原则
 
