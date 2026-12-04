@@ -16,3 +16,12 @@ Verified provider references (2026-12-04):
 
 ## Triggers and cost controls
 Existing ChatGPT hourly automation reads the project and registry, checks deployment health, selects one bottleneck and commits a tested improvement. It skips if an earlier run is active or no meaningful change is justified. Community users may use free local cron/CI within quotas; no mandatory ChatGPT subscription. No secrets in source, paid runners or usage-based billing. Remote deployment remains opt-in after free-tier access and permissions are confirmed. Never deploy from untrusted PRs.
+
+## Reproducible deployment handoff
+After a successful preflight, use Python 3.11+ (standard library only) to fingerprint the exact build:
+```sh
+python3 artifact.py test
+python3 artifact.py snapshot dist/<slug> > release.json
+python3 artifact.py check dist/<slug> release.json
+```
+Replace <slug> with the real directory name. Keep release.json outside the build directory and under trusted version control or transfer it with the handoff separately. Check immediately before upload in an authorized environment; a changed, missing or extra file or configuration blocks the handoff. Re-run preflight and generate a new manifest for intentional changes. The manifest covers file paths and SHA-256 bytes, not empty directories; it is neither a signature nor a security scan. Use trusted, unchanged directories with no concurrent writers. This is not an atomic upload lock, provider billing verification, or live-site verification; the anonymous browser and HTTP checks remain mandatory.
