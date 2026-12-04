@@ -1582,6 +1582,8 @@ GPT二审：检查现有源码、候选生成逻辑和4文件读回，未改第�
 GPT二审失败日志、归档PDF实际URI、源文件、修复差异与本地正反样例；Gemini独立审查未执行。原33站PDF存在性沿用历史33/33，Stage 6仍0/33；无新增真机、辅助技术、在线交互、人工高倍率PDF或FPS/INP/CLS证据。本轮未重复修改已闭环的网站，未重新实测生产站；循环不暂停。
 
 
+**v1.98 同轮补充验收（最终状态覆盖上表 in_progress）：** 修复候选 b5b75f537f4461569c2dc70818946e8102687304 的 [PDF QA](https://github.com/AIPMAndy/FreeAcademia/actions/runs/47315690258) completed/success，job144982015706 日志实证32页/40记录/56个唯一外链、最近记录日期2026-12-03，全部机器断言通过。实际下载[通过QA的候选归档](https://github.com/AIPMAndy/FreeAcademia/actions/runs/47315690258/artifacts/15829789326)，6924158字节、ZIP SHA-256 e6c9ad21ea076756a3ffeb7711f75bf50bf0e4f88262fe2547dd1625f9b2fda3 与GitHub一致；PDF SHA-256 3139ded135bb3aea1bae122726d4bbcb5ef3a156eb0d0e6d4905ed6568f64e37 与manifest一致；独立PyMuPDF核验32页/76书签/56唯一URI、日期污染URI=0、替换字符页=0。32张2倍渲染逐图像素比较，前14页完全一致，后18页为目录链接排版变化，已看变化区缩略拼图，章末留白问题仍待优化，高倍率人工逐页待签；PR #6未合并，PDF未发布至Pages，未做公网PDF SHA。原始40条数据与并行PR #5保持不变。
+
 ## 七、迭代管理原则
 
 1. 只把**核实过的结果**标成已完成；不能用「代码已写」代替「网站已上线」。
