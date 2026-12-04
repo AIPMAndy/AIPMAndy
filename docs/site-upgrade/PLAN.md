@@ -1,6 +1,6 @@
 # 星觉科技 · GitHub 知识网站升级作战计划
 
-> 版本 v1.96 · 2026-12-04（Asia/Shanghai）· 负责人：AI 酋长 Andy · 本计划即执行进度账本。
+> 版本 v1.97 · 2026-12-04（Asia/Shanghai）· 负责人：AI 酋长 Andy · 本计划即执行进度账本。
 
 ## 一、唯一目标
 
@@ -1556,6 +1556,18 @@ GPT二审：实际对比并行diff、原候选两文件、更新后的精确差�
 | FreeRiemann | 复核 v1.82 已修 README 项目：实际 main [2872a3e](https://github.com/AIPMAndy/FreeRiemann/commit/2872a3e57a45c03fcb9c5543d48e7db4f90424b0)，README blob 45b05eaac8140d2270c9e4bf8beb9af97bff0954 未变；REST About 已由其他任务完善（中文简介、6 topics、MIT），homepage=null/has_pages=false，README 如实说明仅本地运行及构建步骤。 | 不为补字段伪造主页，不重复改 README；本轮仅读回，未复测完整功能与链接，未签收。 |
 
 GPT二审实际源码差异、并行版本保护、PR及主线日志，确认公网7/7是实际部署归档而非fixture；未更新科研来源日期或捏造资助资格。Gemini独立审查未执行。33/33 PDF存在性沿用历史主表，Stage 6仍0/33；无新增真机、辅助技术、系统深浅色、线上浏览器交互、真人高倍率PDF或FPS/INP/CLS证据。循环不暂停。后续优先推进实际缺失PDF和其他有真实缺陷的项目，FreeESP32及FreeAcademia已通过的公网门禁不重复改造。
+
+
+### 2026-12-04 · FreeAcademia 同源 PDF 构建候选及逐页机器 QA（v1.97）
+
+轮初读取 v1.96 blob `bf222af93628c9508fa0040cb6cb5b88ab7f4f39`，主表33行无逐站 Stage 6 DONE 或明确排除；实际分批读取33/33 main SHA，按主表顺序 P0 b44a496、0ef86679、11d85578、780a7d6、5c47cdc、215c242、7371b1f、d9bb1ff；P1 796f72f、71ab635、d610e7e、29ec96b、952db98、b5edc80、0966a0e、fb4a46c、c48115d、a102fc6、bc2c4f3、1209296、75da1e4、f3c9ba6、0cbeb26；P2 1c758b8、93a4ee9、e7ea60e、9329538、0f316b8、b67667c、469ce63、929c614、c4753c3、3e86460。与 v1.96 一致，未重复修改原33站既有工程闭环版本。公开非归档非fork查询分页100/40/0，140候选；结果缺完整About及fork字段，不能签收全量文档门禁。
+
+| 对象 | 本轮实际动作及证据 | 状态/下一步 |
+|---|---|---|
+| FreeAcademia | 精确 main `4f5fa530cf4911c16cd96e84b84915a92070b26e` 递归树未截断，无PDF/生成器；阅读 README、四篇科研手册、生成器、现有质量工作流与公网验收脚本，实际 JSON 40条，官方链接及核对日期保持原样（2026-12-02/03）。REST 读回中文 About、真实 Pages Homepage、7 topics、MIT、has_pages=true；发现并行 [PR #5](https://github.com/AIPMAndy/FreeAcademia/pull/5) 研究资助条目更新仍 open，未触碰。 | 既有[在线目录](https://aipmandy.github.io/FreeAcademia/) 仍为上轮已验版本，本轮未重新独立访问，未声称新版部署。 |
+| FreeAcademia PDF | 从精确 main 创建独立分支 qa/freeacademia-pdf-20261204，非强推提交 [1472582](https://github.com/AIPMAndy/FreeAcademia/commit/14725829c9b6ebda098067aea14bd9974044bf88)，[PR #6](https://github.com/AIPMAndy/FreeAcademia/pull/6) open。4文件实际读回：tools/build_pdf.py blob 1ec1456900ee57431ae39566f2ce78b1b82cf388、tools/pdf.css ed644be98eeb0b4a72c44f28190ba724a69e92b0、.github/workflows/pdf-quality.yml 65c1c861a5e51b9fb4943d4c0bcf26c5d88918d3、README.md 8fd9266dbf1cea862490d045edfac1306c4df7df。设计：Pandoc + WeasyPrint + Noto CJK，由6篇已有Markdown（含JSON同源机会目录）生成A4 PDF，目录、书签、页码、作者、微信、双官网、服务、可点击原始来源；PyMuPDF检查每页文本、边界、记录ID、官方URL、品牌链接及书签，2倍渲染逐页PNG，输出PDF与源文件SHA清单；CI仅上传候选产物，不写生产分支。 | 精确候选 [PDF QA](https://github.com/AIPMAndy/FreeAcademia/actions/runs/47266316099) 最后 in_progress，[浏览器质量](https://github.com/AIPMAndy/FreeAcademia/actions/runs/47266316027) in_progress，[资源fixture CI](https://github.com/AIPMAndy/FreeAcademia/actions/runs/47266315958) completed/success。尚未获得实际PDF、页数、文本或视觉QA产物，不宣称生成通过。下一轮核对真实CI日志、下载产物、逐页视觉审查，检查并行PR #5与最新main后安全同步；必要时修复Pandoc默认样式或URL解析/中文提取等边界，不能删断言规避失败；之后再安排可复现发布及PDF公网哈希，README暂不放正式下载链接。 |
+
+GPT二审：检查现有源码、候选生成逻辑和4文件读回，未改第三方事实、来源日期、应用源码、旧测试或生产部署。容器无法解析 GitHub 域名，无法在本地取得真实源文件完整副本，未完成PDF人工视觉检查；候选依赖CI，实际生成尚未证实。Gemini独立审查未执行。原33站PDF存在性沿用历史记录33/33，Stage 6仍0/33；无新增真机、辅助技术、在线浏览器、真人高倍率PDF、FPS/INP/CLS证据。循环不暂停，不重复改 FreeESP32/FreeAcademia 已验证的公网门禁。
 
 ## 七、迭代管理原则
 
