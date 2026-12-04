@@ -1,0 +1,18 @@
+# Zero-incremental-cost deployment
+Verified provider references (2026-12-04):
+- Cloudflare static assets: https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/ — static requests free and unlimited under current terms, dynamic Worker execution subject to quotas/pricing. Prefer assets-only configuration, no Worker script, bindings or paid features.
+- Cloudflare limits: https://developers.cloudflare.com/workers/platform/limits/
+- ChatGPT Sites: https://help.openai.com/en/articles/20001339-creating-and-using-chatgpt-sites — eligible existing plans, shared hosting/storage limits, Codex usage and separate public permissions. Use Work/Sites only when eligible and permitted.
+- GitHub Pages: https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits — eligible open-source/documentation/noncommercial uses only, not hosting an online business or commercial SaaS. No sensitive transactions.
+- Search guidelines: https://developers.google.com/search/docs/essentials/spam-policies — create unique functional value, not scaled low-value pages.
+
+## Cloudflare path
+1. Confirm account is on free tier and existing access is authorized. If setup requests payment, stop. Choose a free provider subdomain; no custom domain required. Set manifest canonical to the final intended HTTPS URL including trailing slash.
+2. Build locally. Inspect output. Build contains public/ and wrangler.json; no runtime server, database or secret required.
+3. In an authorized environment with Wrangler installed, run `wrangler deploy --config dist/<slug>/wrangler.json` **only after confirming the selected account/free resources**. Alternatively upload public/ to a free static Pages project if available. Never invoke paid build services. The factory cannot certify billing or provision accounts.
+4. Record actual returned URL; if different, update manifest, build into a clean directory and redeploy.
+5. Open with a fresh unauthenticated browser. Test valid, invalid and edge inputs; mobile viewport, no unexpected network calls, no uncaught errors, canonical/title/description, sitemap. Only then mark LIVE. Submit sitemap and inspect index coverage through authorized Search Console when available.
+6. Use free provider analytics or Search Console when accessible. Track dates and actual source. No analytics access = UNKNOWN.
+
+## Triggers and cost controls
+Existing ChatGPT hourly automation reads the project and registry, checks deployment health, selects one bottleneck and commits a tested improvement. It skips if an earlier run is active or no meaningful change is justified. Community users may use free local cron/CI within quotas; no mandatory ChatGPT subscription. No secrets in source, paid runners or usage-based billing. Remote deployment remains opt-in after free-tier access and permissions are confirmed. Never deploy from untrusted PRs.
