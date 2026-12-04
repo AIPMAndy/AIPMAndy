@@ -16,6 +16,16 @@ function checkConfig(c) {
 function checkName(name) {
   if (name.startsWith('.') || /^(?:_worker\.js|_routes\.json|_headers|_redirects|functions|node_modules|wrangler\.jsonc?|package(?:-lock)?\.json)$/i.test(name) || /\.(?:pem|key|p12|pfx)$/i.test(name)) throw Error('Unexpected or potentially sensitive entry: '+name);
 }
+// The factory emits a root index for a standalone Worker, not a subpath mount.
+// This checks the factory's canonical markup convention, not arbitrary HTML.
+function checkCanonical(html) {
+  const matches = [...html.matchAll(/<link rel="canonical" href="([^"<>]+)">/g)];
+  if (matches.length !== 1) throw Error('Expected exactly one factory canonical link');
+  const raw = matches[0][1];
+  if (!/^https:\/\/(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\/$/.test(raw)) throw Error('Standalone static deployment requires a root HTTPS canonical (no subpath)');
+  const host = new URL(raw).hostname;
+  if (/(^|\.)(example\.(com|org|net)|localhost|test|invalid|example)$/.test(host) || /^\d+(?:\.\d+){3}$/.test(host)) throw Error('Placeholder or IP canonical is not a deployment target');
+}
 async function inspect(root) {
   root = resolve(root);
   if (!(await lstat(root)).isDirectory()) throw Error('Build root must be a real directory');
@@ -29,6 +39,8 @@ async function inspect(root) {
   if (!(await lstat(dir)).isDirectory()) throw Error('public must be a real directory');
   const index = await lstat(join(dir,'index.html'));
   if (!index.isFile() || index.size === 0) throw Error('Missing usable index.html');
+  if (index.size > MAX_FILE_BYTES) throw Error('Cloudflare Free static asset limit exceeded');
+  checkCanonical(await readFile(join(dir,'index.html'),'utf8'));
   let count=0, bytes=0;
   async function walk(path) {
     for (const name of await readdir(path)) {
@@ -49,17 +61,22 @@ async function test() {
   const dir=join(root,'public'), cfg=join(root,'wrangler.json');
   const good={name:'test-tool',compatibility_date:'2026-12-04',assets:{directory:'./public'}};
   try {
-    await mkdir(dir); await writeFile(join(dir,'index.html'),'<h1>Test</h1>');
+    const validHTML='<link rel="canonical" href="https://fixture.account.workers.dev/"><h1>Test</h1>';
+    await mkdir(dir); await writeFile(join(dir,'index.html'),validHTML);
     await writeFile(cfg,JSON.stringify(good)); assert.equal((await inspect(root)).files,1);
     for (const c of [{...good,main:'worker.js'},{...good,kv_namespaces:[]},{...good,routes:[]},{...good,assets:{directory:'../public'}},{...good,assets:{directory:'./public',run_worker_first:true}},{...good,compatibility_date:'2026-02-30'}]) {
       await writeFile(cfg,JSON.stringify(c)); await assert.rejects(inspect(root));
     }
     await writeFile(cfg,JSON.stringify(good));
+    for (const html of ['<h1>Missing</h1>', validHTML.replace('workers.dev/','workers.dev/tool/'), validHTML.replace('fixture.account.workers.dev','example.com'), validHTML.replace('https:','http:'), validHTML+validHTML]) {
+      await writeFile(join(dir,'index.html'),html); await assert.rejects(inspect(root));
+    }
+    await writeFile(join(dir,'index.html'),validHTML);
     for (const name of ['.env','_worker.js','private.pem']) { const p=join(dir,name);await writeFile(p,'fixture');await assert.rejects(inspect(root));await rm(p); }
     const link=join(dir,'link.html'); await symlink(join(dir,'index.html'),link); await assert.rejects(inspect(root)); await rm(link);
     const big=join(dir,'big.txt'); await writeFile(big,Buffer.alloc(MAX_FILE_BYTES+1)); await assert.rejects(inspect(root)); await rm(big);
     await rm(join(dir,'index.html')); await assert.rejects(inspect(root));
-    console.log('PASS: assets-only configuration, invalid dates, runtime/bindings/routes, path, sensitive names, symlink, size and index guards');
+    console.log('PASS: assets-only configuration, invalid dates, runtime/bindings/routes, path, root canonical (5 rejection cases), sensitive names, symlink, size and index guards');
   } finally { await rm(root,{recursive:true,force:true}); }
 }
 try {
