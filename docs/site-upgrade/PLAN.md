@@ -1,6 +1,6 @@
 # 星觉科技 · GitHub 知识网站升级作战计划
 
-> 版本 v1.99 · 2026-12-05（Asia/Shanghai）· 负责人：AI 酋长 Andy · 本计划即执行进度账本。
+> 版本 v2.00 · 2026-12-05（Asia/Shanghai）· 负责人：AI 酋长 Andy · 本计划即执行进度账本。
 
 ## 一、唯一目标
 
@@ -1595,6 +1595,20 @@ GPT二审失败日志、归档PDF实际URI、源文件、修复差异与本地�
 | FreeAcademia PDF | 核查并行 [PR #5](https://github.com/AIPMAndy/FreeAcademia/pull/5) 与 [PR #6](https://github.com/AIPMAndy/FreeAcademia/pull/6) 的README差异，分别修改记录数/日期及新增PDF章节，未修改PR #5。以精确预期head 637d381cd7d81251ad14b092e6939e20335de542 squash 合并PR #6，main [5852055](https://github.com/AIPMAndy/FreeAcademia/commit/5852055de429949df8da42206a0fcef147fed27c) 已读回，实际仅新增生成器/CSS/QA工作流及README说明共4文件。PR #5 head 58412c6b4eee7e6a3cc9e05e47f8788a0afd104a 保持不变，最终读回 open/mergeable=true（中间状态false已恢复）。 | 主线 [PDF QA](https://github.com/AIPMAndy/FreeAcademia/actions/runs/47478408346)、[浏览器](https://github.com/AIPMAndy/FreeAcademia/actions/runs/47478408355)、[公网完整性](https://github.com/AIPMAndy/FreeAcademia/actions/runs/47478408404) 最后读取均 in_progress。当前合并的是构建和候选QA链路，不是PDF正式发布。目标 [网站](https://aipmandy.github.io/FreeAcademia/) 及 robots/sitemap 的独立访问均未取得内容，不能判断线上故障，也不声称新主线部署。 |
 
 GPT二审实际CSS、生成器、QA日志、候选PDF以及并行README差异；Gemini独立审查未执行。后续读取精确main CI/真实Pages记录，等待或保护资助PR #5，明确最终发布方式（源数据→构建→自动质检→人工视觉签收→正式下载链接及PDF公网SHA），不以旧40条PDF冒充含新增资助的41条版本。原33站PDF存在性沿用历史33/33，Stage 6仍0/33；真机、辅助技术、线上浏览器交互、人工高倍率PDF、FPS/INP/CLS及全部适用仓库文档门禁无最终签收。循环不暂停。
+
+
+### 2026-12-05 · FreeAcademia 主线实测与 PDF 发布字节锁定（v2.00）
+
+轮初 v1.99 blob `890e3c9c6d6ae045bce2b3c3ec115a1907ff44df`；主表33行无逐站 Stage 6 DONE 或明确排除。实际分批读33/33 main SHA，按主表顺序 P0 b44a496、0ef86679、11d85578、780a7d6、5c47cdc、215c242、7371b1fc、d9bb1ff；P1 796f72f、71ab635、d610e7e、29ec96b、952db98、b5edc80、0966a0e、fb4a46c、c48115d、a102fc6、bc2c4f3、1209296、75da1e4、f3c9ba6、0cbeb26；P2 1c758b8、93a4ee9、e7ea60e、9329538、0f316b8、b67667c、469ce63、929c614、dea2c337、3e86460。门户 main 变化，未审其差异，不覆盖。公开非归档非fork搜索分页100/43/0，143条公开候选；接口不返回完整About/fork字段，全集门禁未签收。
+
+| 对象 | 本轮实际动作及证据 | 状态/下一步 |
+|---|---|---|
+| FreeAcademia 主线 | main [5852055](https://github.com/AIPMAndy/FreeAcademia/commit/5852055de429949df8da42206a0fcef147fed27c) 实时核对未变化，[PDF QA](https://github.com/AIPMAndy/FreeAcademia/actions/runs/47478408346)、[Chromium](https://github.com/AIPMAndy/FreeAcademia/actions/runs/47478408355)、[公网完整性](https://github.com/AIPMAndy/FreeAcademia/actions/runs/47478408404) 均 completed/success。实际job 145543252480 日志确认同SHA [Pages部署](https://github.com/AIPMAndy/FreeAcademia/actions/runs/47478403544) 成功，并下载真实部署归档，首页、robots、sitemap、JSON、CSV、Markdown、生成HTML共7/7 HTTP 200/SHA-256匹配（[公网首页](https://aipmandy.github.io/FreeAcademia/) SHA 377963e525e482a201d05050fafa0150d62d7f7d940d585d067f74e2893d8e6e）。job 145543252306 日志实证360/390/1280px筛选、CSV、空态、键盘、减少动效、无溢出及无JS备用通过。 | 网站主线既有7项发布门禁闭环；非在线浏览器验收，PDF仍不在部署范围。 |
+| FreeAcademia PDF | job 145543252324 实际日志报告30页/40条/56唯一外链、最近记录日期2026-12-03，PDF SHA d4fbe7b7d6323c531fdabb560a892e839c1fc68cb5ec4887d8bc24a7bc65d88e，与旧候选90e03534c26458683d30c0829bd0f08d3cff5d151e589437c221435a45a766e8不同；根因尚未确定，不沿用旧版视觉签收。主线[候选归档](https://github.com/AIPMAndy/FreeAcademia/actions/runs/47478408346/artifacts/15915136348) 元数据6914748字节，归档digest sha256:855ed6f3cafac4a3f043a7c1737619273d1c88124d4aae1ecd45089543826e4a，本轮未下载该归档，不宣称独立PDF字节校验。 | 不能将重建产物当作此前审核过的字节；并行[PR #5](https://github.com/AIPMAndy/FreeAcademia/pull/5) 仍open/head 58412c6b4eee7e6a3cc9e05e47f8788a0afd104a，暂不发布旧40条PDF。 |
+| FreeAcademia 发布门禁 | 从精确main创建独立分支，实际新增 `tools/check_pdf_release.py` [465bce9](https://github.com/AIPMAndy/FreeAcademia/commit/465bce9a769ceef51bcf94597b806745d1259471)，CI self-test [35b4ba8](https://github.com/AIPMAndy/FreeAcademia/commit/35b4ba83f2e0f7189a7503d1c770997922df6e15)，README操作说明 [80ee3bc](https://github.com/AIPMAndy/FreeAcademia/commit/80ee3bc2d2219944845964033d1ea5c8ad9d2755)。[PR #7](https://github.com/AIPMAndy/FreeAcademia/pull/7) open/mergeable=true；三文件读回blob分别85a2af30ee4eb64a44b75c001a752bb01fd635b0、f3c468dbab0cd5c12c4d94051c95f0a00a60479e、e62c4e20900d8730af6ccafa8e70411dc64e90fb。设计拒绝非精确人工审核SHA、修改PDF、任一九项源哈希不一致、记录数/日期变化、清单缺项；CI新增合成正反fixture，不写生产文件。 | [PDF CI](https://github.com/AIPMAndy/FreeAcademia/actions/runs/47509444261)、[浏览器CI](https://github.com/AIPMAndy/FreeAcademia/actions/runs/47509444270)、[资源CI](https://github.com/AIPMAndy/FreeAcademia/actions/runs/47509444340) 最后读取 in_progress。尚未合并；新脚本只检查审核者提供的哈希，不认证真人身份、不自动发布、不替代视觉或公网验收。后续取得CI、完成真实最终候选人工审核，再发布同一文件并扩充公网PDF校验。 |
+
+GPT二审实际main日志、生成器、发布门禁代码及三文件读回；Gemini未执行。未更改数据/网站源/旧PDF，未修改并行PR #5，未新增真机、辅助技术、在线交互、高倍率人工PDF或FPS/INP/CLS证据。原33站PDF存在性仍沿用历史33/33，Stage 6仍0/33，全部适用仓库文档门禁仍未签收。循环不暂停。
+
 
 ## 七、迭代管理原则
 
