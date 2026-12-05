@@ -1,6 +1,6 @@
 # 星觉科技 · GitHub 知识网站升级作战计划
 
-> 版本 v2.01 · 2026-12-06（Asia/Shanghai）· 负责人：AI 酋长 Andy · 本计划即执行进度账本。
+> 版本 v2.02 · 2026-12-06（Asia/Shanghai）· 负责人：AI 酋长 Andy · 本计划即执行进度账本。
 
 ## 一、唯一目标
 
@@ -1620,6 +1620,18 @@ GPT二审实际main日志、生成器、发布门禁代码及三文件读回；G
 
 GPT二审PR全部三文件实际差异及候选PDF CI日志，未改生产数据、网页或PDF产物，未删除断言、未强推。Gemini独立审查未执行；未下载新版归档、未执行PDF视觉验收，亦无新增真实手机、辅助技术、线上浏览器交互、FPS/INP/CLS证据。原33站PDF存在性沿用历史33/33，Stage 6仍0/33，全集文档门禁未签收。循环不暂停。
 
+
+### 2026-12-06 · FreeAcademia 主线产物实际读验 / FreeKit 许可与证据纠偏（v2.02）
+
+轮初 v2.01 blob `ca24e1c6baf9dc744715f59968ef4de4b2078ced`，主表33行未见逐站 Stage 6 DONE 或明确排除。本轮三批实际读33/33 main SHA，按主表顺序 P0 b44a496、0ef86679、11d85578、780a7d6、5c47cdc、215c242、7371b1fc、d9bb1ff；P1 796f72f、71ab635、d610e7e、29ec96b、952db98、b5edc80、0966a0e、fb4a46c、c48115d、a102fc6、bc2c4f3、1209296、75da1e4、f3c9ba6、0cbeb26；P2 1c758b8、93a4ee9、e7ea60e、9329538、0f316b8、b67667c、469ce63、929c614、bbf9e458、3e86460，均与上一轮一致。公开非归档非fork查询分页100/46/0（146条候选，较上一轮+2；接口缺完整About/fork元数据，不能认证全集或每条许可）。
+
+| 对象 | 本轮实际动作及证据 | 状态/下一步 |
+|---|---|---|
+| FreeAcademia | 精确 main 78907e6b44cda9dd50ae1c7ca7a216dbe565f797 的 [PDF CI](https://github.com/AIPMAndy/FreeAcademia/actions/runs/47542043187)、[浏览器](https://github.com/AIPMAndy/FreeAcademia/actions/runs/47542043080)、[Pages](https://github.com/AIPMAndy/FreeAcademia/actions/runs/47542042120)、[公网完整性](https://github.com/AIPMAndy/FreeAcademia/actions/runs/47542043073) 均 completed/success。实读 job 145742258064 日志：7/7 真实公网 HTTP 200/SHA-256 匹配部署归档，[首页](https://aipmandy.github.io/FreeAcademia/) SHA 377963e525e482a201d05050fafa0150d62d7f7d940d585d067f74e2893d8e6e；job 145742258298 三视口筛选、CSV、空态、键盘、reduced motion、溢出、无JS备用均 PASS（本地构建而非线上浏览器）。实际下载 [QA归档](https://github.com/AIPMAndy/FreeAcademia/actions/runs/47542043187/artifacts/15942565777)，6915343字节，ZIP SHA ceba21dafc5bd70eb1bf4cb6f9dc82b414f2556468671fec6d4b86b6d4df5053；PDF543877字节、SHA 66a441d85d74ca22f6b60ba70f2d28e1b59bd6bc685c1b524008734d50cbb167 与 manifest 一致。独立PyMuPDF 30页、76书签、56唯一外链、替换字符0、越界0；与上轮30页候选逐页文本和默认倍率像素均30/30相同，但字节哈希不同，根因未确定。实际查看30页缩略图，第12页留白仍明显。 | [PR #5](https://github.com/AIPMAndy/FreeAcademia/pull/5) 仍open/head 58412c6b4eee7e6a3cc9e05e47f8788a0afd104a，未改动；当前仍40条，日期2026-12-03。未发布PDF，未替代真人高清逐页签收；不再重复修改已通过门禁。 |
+| FreeKit | main 94b026b893501c408e939754ad2e32111c27f6b8；读README、模板、生成器、打包器、review.json、测试、项目数据、生成首页，根LICENSE返回404。真实缺陷：首页把包含大量未核许可的公开项目统称开源，历史页面核对容易误解为功能认证，联系与审核证据不足。独立分支实际修改README、src/template.html、index.html，统一公开项目措辞、历史核对日期2026-12-04与许可边界、微信及双官网/服务/审核记录，README补收藏存储边界、贡献及无根LICENSE说明。三个提交 dd42b5b、2d3bba2、[de5e6ad](https://github.com/AIPMAndy/FreeKit/commit/de5e6ad85c79be48e55e30dffc43da5c8e884b16)，[PR #1](https://github.com/AIPMAndy/FreeKit/pull/1) open/mergeable=true。三文件blob读回 959583b6aaf56ba0a5c21918e4eb53e89ab32d96、cf866e31d04a5014d25a638ebd93d4ff7e68b2f9、461cf4acb745152ec4217c16d820946be8e46dac；静态检查生成首页138卡片区及JS完全不变，模板JS不变；未改项目数据、许可或生产部署配置。 | PR无CI运行记录，未重新运行Python构建/360/390/1280浏览器；待验证新页脚窄屏布局、链接、收藏持久化与语言切换。候选 https://aipmandy.github.io/FreeKit/ 独立访问未取得内容，未确认部署；未补假Homepage/Topics，接口未提供About完整元数据或更新能力。历史16对README/license、7页面检索、122未审条目不变，不签收文档门禁。 |
+| FreeCloud / FreeSiteFactory | 实读 main 4c19892dc7afa9a19302e8e6a72df89972ee281f / a327aedb20f85293c30a868450c82cd866aac235、README、MIT LICENSE；FreeCloud已有本地命令、数据/推广披露、品牌及限制，FreeSiteFactory明确pilot BUILT非LIVE及部署权限边界。 | 本轮未发现须立即修改的README缺陷；未验证全部代码、About或线上，不标门禁通过；避免与既有并行工厂任务冲突。 |
+
+GPT二审FreeAcademia主线日志、实际PDF字节/文本/缩略图及FreeKit实际模板/生成页/README差异；Gemini独立审查未执行。FreeAcademia及FreeKit独立网页访问未取得内容，不据此判定网站故障。原33站PDF存在性沿用历史33/33，Stage 6仍0/33；真机、真实辅助技术、高倍率真人PDF质检、线上交互、FPS/INP/CLS与全集文档门禁仍未签收。未强推、未覆盖他人代码、未合并FreeKit候选，循环不暂停。
 
 ## 七、迭代管理原则
 
