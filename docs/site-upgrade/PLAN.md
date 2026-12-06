@@ -1,6 +1,6 @@
 # 星觉科技 · GitHub 知识网站升级作战计划
 
-> 版本 v2.04 · 2026-12-06（Asia/Shanghai）· 负责人：AI 酋长 Andy · 本计划即执行进度账本。
+> 版本 v2.05 · 2026-12-07（Asia/Shanghai）· 负责人：AI 酋长 Andy · 本计划即执行进度账本。
 
 ## 一、唯一目标
 
@@ -1658,6 +1658,20 @@ GPT二审FreeKit真实源码及修改锚点、138卡片不变断言、首次CI�
 | FreeAcademia | 复核main仍78907e6b44cda9dd50ae1c7ca7a216dbe565f797，科研资助PR #5仍open/head 58412c6b4eee7e6a3cc9e05e47f8788a0afd104a；未改源码、数据、PDF或并行PR。 | 正式PDF发布、真人高倍率审核仍待，独立公网访问未取得内容。 |
 
 GPT二审FreeKit候选实际patch及CI日志；CI提示checkout@v4/setup-python@v5的Node20弃用警告，当前候选未因此失败，后续兼容维护需验证，不宣称已修。Gemini独立审查未执行。未新增真实手机、辅助技术、人工高倍率PDF、FPS/INP/CLS证据；历史PDF存在性33/33，Stage 6仍0/33，全部适用公开仓库文档门禁未签收。不强推、不覆盖并行修改、不暂停循环。
+
+
+
+### 2026-12-07 · FreeKit 已部署证据核对 / 公网与 SEO 门禁（v2.05）
+
+轮初 v2.04 blob `b0c2ed0d772348f961f36cfdeda2660d5feb1e2f`，实读主表33行，无逐站 Stage 6 DONE 或明确排除。分三批实际读取33/33 main SHA，按主表顺序 P0 b44a496、0ef86679、11d85578、780a7d6、5c47cdc、215c242、7371b1fc、d9bb1ff；P1 796f72f、71ab635、d610e7e、29ec96b、952db98、b5edc80、0966a0e、fb4a46c、c48115d、a102fc6、bc2c4f3、1209296、75da1e4、f3c9ba6、0cbeb26；P2 1c758b8、93a4ee9、e7ea60e、9329538、0f316b8、b67667c、469ce63、929c614、36c29290、3e86460。仅门户较上轮变化，P0无新SHA，不重复改既有已验工程。公开非归档非fork搜索分页100/47/0、按owner/public/archived去重147候选，未逐条核对全部fork/许可/文档，全集未签收。
+
+| 对象 | 本轮实际动作及证据 | 状态/下一步 |
+|---|---|---|
+| FreeKit 已部署版本 | main `ab54ffad9c2c9cf83290c5437321953bfbafb2b6` 不变；[main CI](https://github.com/AIPMAndy/FreeKit/actions/runs/47638129655) completed/success，实际job146045973396日志证实重建138卡/7已核对页面/158008字节，360/390/1280px及禁写/损坏存储PASS。实际[Pages部署](https://github.com/AIPMAndy/FreeKit/actions/runs/47638128643) completed/success，job146046036916日志报告该精确SHA deployment success及环境URL https://aipmandy.github.io/FreeKit/。 | 独立公网取页仍未取得内容，不判定故障，不把平台部署当作完整公网验收。About REST仍description=null、homepage=null、topics=[]、has_pages=true、fork=false；无可用元数据写入动作，根LICENSE此前核对缺失，不擅加。 |
+| FreeKit 新候选 | 从上述精确main读取模板、生成页、打包器、浏览器测试、CI、README及projects数据。发现生产根页无canonical/OG URL/JSON-LD/sitemap、微信仅文字、线上版本无字节门禁。独立分支实际8文件 [944fc98](https://github.com/AIPMAndy/FreeKit/commit/944fc986cdfe20a0029bc7ace3e62982ed0a2309) 与打包安全修订 [483b253](https://github.com/AIPMAndy/FreeKit/commit/483b253f2a4c8ce28954625b22924555a8d18b33)，[PR #2](https://github.com/AIPMAndy/FreeKit/pull/2) open、未合并。补唯一canonical、OG URL、CollectionPage JSON-LD作者与审核证据、sitemap、双语微信真实成功/失败反馈；保留138卡区逐字符相同及2026-12-04历史核对日，八文件实际读回、模板替换重建与候选首页字符串一致、JSON-LD实际解析成功。打包替代地址保持canonical/OG/JSON-LD/sitemap一致并转义。新主线CI要求公网首页/sitemap HTTP200及字节一致、根robots一般允许规则存在，再运行真实在线三视口浏览器；候选CI增加剪贴板成功/失败模拟、焦点及溢出断言。个人服务页 https://metaver.vip/services 与公司官网 https://www.a6no1.cn/ 实际读取到正文。 | [PR CI](https://github.com/AIPMAndy/FreeKit/actions/runs/47710217525) 最后读取 queued；未实际执行新版测试、未合并、未上线。根robots由门户维护，不在项目子路径伪造权威robots；仅一般allow规则测试不等于全规则SEO审计。打包运行、真实剪贴板权限、深浅色、真机、线上HTTP/SHA及浏览器、辅助技术仍待验。 |
+| 门户 AIPMAndy.github.io | main由bbf9e458变为[36c29290](https://github.com/AIPMAndy/AIPMAndy.github.io/commit/36c29290fbc75f7a00333058b0498c1339a6b9dd)，实际compare为8提交、四文件（andy-image/index.html新增、jsonl-validator/index.html修改、其sitemap.xml新增、sitemap-index.xml修改）。实读该SHA根robots.txt，一般User-agent * Allow /及根sitemap-index入口存在；未改动并行维护内容。 | 未完成四文件完整功能及线上审查，不签收新版本。 |
+
+GPT二审FreeKit真实主线日志、候选模板、138卡保留与重建一致性、结构化数据解析、打包转义及测试逻辑；未取得新版CI结果。Gemini独立审查未执行。未修改或重新生成PDF，历史33/33存在性不等于完成；Stage 6仍0/33，全部适用公开仓库文档门禁未签收，无新增真机、真实辅助技术、高倍率真人PDF或FPS/INP/CLS证据。不强推、不覆盖其他Agent变更、不暂停循环。
 
 
 ## 七、迭代管理原则
