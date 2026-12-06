@@ -1,6 +1,6 @@
 # 星觉科技 · GitHub 知识网站升级作战计划
 
-> 版本 v2.02 · 2026-12-06（Asia/Shanghai）· 负责人：AI 酋长 Andy · 本计划即执行进度账本。
+> 版本 v2.03 · 2026-12-06（Asia/Shanghai）· 负责人：AI 酋长 Andy · 本计划即执行进度账本。
 
 ## 一、唯一目标
 
@@ -1632,6 +1632,19 @@ GPT二审PR全部三文件实际差异及候选PDF CI日志，未改生产数据
 | FreeCloud / FreeSiteFactory | 实读 main 4c19892dc7afa9a19302e8e6a72df89972ee281f / a327aedb20f85293c30a868450c82cd866aac235、README、MIT LICENSE；FreeCloud已有本地命令、数据/推广披露、品牌及限制，FreeSiteFactory明确pilot BUILT非LIVE及部署权限边界。 | 本轮未发现须立即修改的README缺陷；未验证全部代码、About或线上，不标门禁通过；避免与既有并行工厂任务冲突。 |
 
 GPT二审FreeAcademia主线日志、实际PDF字节/文本/缩略图及FreeKit实际模板/生成页/README差异；Gemini独立审查未执行。FreeAcademia及FreeKit独立网页访问未取得内容，不据此判定网站故障。原33站PDF存在性沿用历史33/33，Stage 6仍0/33；真机、真实辅助技术、高倍率真人PDF质检、线上交互、FPS/INP/CLS与全集文档门禁仍未签收。未强推、未覆盖他人代码、未合并FreeKit候选，循环不暂停。
+
+
+### 2026-12-06 · FreeKit 收藏可靠性与可复现浏览器回归（v2.03）
+
+轮初 v2.02 blob `552ec48852a36a908cda209b8e1aa1b070e63bea`，主表33行仍无逐站 Stage 6 DONE/明确排除证据。实际分三批核对33/33 main SHA，按主表顺序 P0 b44a496、0ef86679、11d85578、780a7d6、5c47cdc、215c242、7371b1fc、d9bb1ff；P1 796f72f、71ab635、d610e7e、29ec96b、952db98、b5edc80、0966a0e、fb4a46c、c48115d、a102fc6、bc2c4f3、1209296、75da1e4、f3c9ba6、0cbeb26；P2 1c758b8、93a4ee9、e7ea60e、9329538、0f316b8、b67667c、469ce63、929c614、bbf9e458、3e86460，均与上轮相同，避免无依据重复改造。公开非归档非fork候选分页100/47（去重147，较上轮+1；查询接口未逐条返回fork字段，全集仍未签收）。
+
+| 对象 | 本轮实际动作及证据 | 状态/下一步 |
+|---|---|---|
+| FreeKit | 真实 main 94b026b893501c408e939754ad2e32111c27f6b8，原 [PR #1](https://github.com/AIPMAndy/FreeKit/pull/1) head de5e6ad。读真实生成器、模板、生成页、README、打包器及现有测试。发现旧 JS 静默吞掉收藏存储异常，合法JSON字符串被当作可迭代收藏集合，用户可能误以为跨刷新保存成功。原PR安全非强推追加 [99b4889](https://github.com/AIPMAndy/FreeKit/commit/99b48899702d52805c72d8bad74124e9b58aa86c)：模板及生成页分别验证收藏数组、独立读写语言/收藏、显式双语会话级提示、不覆盖损坏记录，页脚链接视觉可识别并允许长文本折行；README记录真实边界；新增浏览器回归及CI。138卡片区静态逐字符比较不变，数据/许可不改。五文件实际读回。第一次 [CI #47608065770](https://github.com/AIPMAndy/FreeKit/actions/runs/47608065770) 实际失败，日志 job145951143778 证实 ubuntu-latest 已为26.04，Playwright 1.51 不支持，测试未运行；已提交 [a516af5](https://github.com/AIPMAndy/FreeKit/commit/a516af5a405fecddf2c8a5d62226e3a5d756f9e2) 固定Ubuntu24.04、先跑资格单测，workflow blob 4a70df334bd8e727e5bfa0119715edcec930b14b读回。 | 新 [CI #47608121827](https://github.com/AIPMAndy/FreeKit/actions/runs/47608121827) 最后读取 queued，未合并、未上线、未宣称浏览器通过。测试覆盖真实生成页重建字节、360/390/1280px、键盘/搜索/筛选/收藏/语言/减少动效/溢出及损坏/禁写存储。仓库 REST About 实读 description=null、homepage=null、topics=[]、has_pages=true、fork=false；当前连接无元数据更新能力，Pages配置端点不可用，候选 [网站](https://aipmandy.github.io/FreeKit/) 独立访问未取到内容，不认定故障或部署成功。服务页 https://metaver.vip/services 与公司官网 https://www.a6no1.cn/ 实际读取到服务正文。下一步CI实测、修复失败、合并部署并独立HTTP/SHA及线上浏览器；SEO/GEO、微信复制、深色、真机及文档门禁仍待验。 |
+| FreeAcademia | 本轮 REST About 已读回：描述、主页 https://aipmandy.github.io/FreeAcademia/、7 topics、MIT、has_pages=true；未重复修改既有工程。 | 正式PDF发布及真人签收仍待，不用旧产物冒充当前线上PDF。 |
+
+GPT二审FreeKit真实源码及修改锚点、138卡片不变断言、首次CI失败日志；未进行独立Gemini审查。容器GitHub DNS解析失败，未在本地获取完整源码执行浏览器，CI补测尚未完成。原33站PDF存在性沿用历史33/33，Stage 6仍0/33（不将SHA核验算完成）；无新增真机、辅助技术、高倍率真人PDF、FPS/INP/CLS或全量文档签收证据。不强推、不覆盖他人代码、不暂停循环。
+
 
 ## 七、迭代管理原则
 
