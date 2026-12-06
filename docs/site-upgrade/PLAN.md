@@ -1,6 +1,6 @@
 # 星觉科技 · GitHub 知识网站升级作战计划
 
-> 版本 v2.03 · 2026-12-06（Asia/Shanghai）· 负责人：AI 酋长 Andy · 本计划即执行进度账本。
+> 版本 v2.04 · 2026-12-06（Asia/Shanghai）· 负责人：AI 酋长 Andy · 本计划即执行进度账本。
 
 ## 一、唯一目标
 
@@ -1644,6 +1644,20 @@ GPT二审FreeAcademia主线日志、实际PDF字节/文本/缩略图及FreeKit�
 | FreeAcademia | 本轮 REST About 已读回：描述、主页 https://aipmandy.github.io/FreeAcademia/、7 topics、MIT、has_pages=true；未重复修改既有工程。 | 正式PDF发布及真人签收仍待，不用旧产物冒充当前线上PDF。 |
 
 GPT二审FreeKit真实源码及修改锚点、138卡片不变断言、首次CI失败日志；未进行独立Gemini审查。容器GitHub DNS解析失败，未在本地获取完整源码执行浏览器，CI补测尚未完成。原33站PDF存在性沿用历史33/33，Stage 6仍0/33（不将SHA核验算完成）；无新增真机、辅助技术、高倍率真人PDF、FPS/INP/CLS或全量文档签收证据。不强推、不覆盖他人代码、不暂停循环。
+
+
+
+### 2026-12-06 · FreeKit 浏览器回归通过并安全合并（v2.04）
+
+轮初 v2.03 blob `691db4d7399b71d62fbd66a3fc51eedfd7eb8fbe`，实际核对主表33行，无逐站 Stage 6 DONE 或明确排除；33/33 main SHA 实读（分三批），与 v2.03 的33项完全相同，P0 八项 b44a496、0ef86679、11d85578、780a7d6、5c47cdc、215c242、7371b1fc、d9bb1ff 不重复改造。公开非归档非fork候选查询分页100/47/0、去重147，接口仍缺逐条fork字段，不能签收全量许可及About。
+
+| 对象 | 本轮实际动作及证据 | 状态/下一步 |
+|---|---|---|
+| FreeKit | 真实 [候选 CI #47608121827](https://github.com/AIPMAndy/FreeKit/actions/runs/47608121827) completed/success；实读 job 145951318815 日志，资格单测通过、实际重建138卡/7已核对页面链接/158008字节，360/390/1280px搜索、筛选、收藏、键盘、语言、链接、减少动效、溢出均PASS；禁写与损坏收藏数据会话级保护均PASS。复核 PR 实际代码与测试，main仍94b026b893501c408e939754ad2e32111c27f6b8，PR head a516af5a405fecddf2c8a5d62226e3a5d756f9e2，按expected head SHA安全squash [PR #1](https://github.com/AIPMAndy/FreeKit/pull/1) 至 [ab54ffa](https://github.com/AIPMAndy/FreeKit/commit/ab54ffad9c2c9cf83290c5437321953bfbafb2b6)，main和PR merged实际读回一致。 | [main CI #47638129655](https://github.com/AIPMAndy/FreeKit/actions/runs/47638129655) 最后读in_progress；未取得Pages部署或独立[公网](https://aipmandy.github.io/FreeKit/)内容，不宣称上线。测试是本地file页面而非线上，链接存在不等于目标HTTP通过；README/仓库元数据、微信复制、SEO/GEO、深色、真机、线上HTTP/哈希/浏览器仍待验。未擅加许可或伪造Homepage。 |
+| FreeLocalAI | 新近维护候选，实读main 5d4a52facf30416dcfdae999474216ebd9ae673d、[README](https://github.com/AIPMAndy/FreeLocalAI/blob/5d4a52facf30416dcfdae999474216ebd9ae673d/README.md)、MIT LICENSE、index.html。README已有四种运行器实操命令、估算边界、2026-12-05来源核对、模型权重许可区分、双官网及微信、构建/测试步骤；首页title/canonical及微信复制控件存在。 | 本轮未发现必须立即改README的问题，避免覆盖近期独立开发；未验全部模型、运行命令、About、服务入口或线上效果；精确main push workflow查询为空，不签收文档或发布门禁。 |
+| FreeAcademia | 复核main仍78907e6b44cda9dd50ae1c7ca7a216dbe565f797，科研资助PR #5仍open/head 58412c6b4eee7e6a3cc9e05e47f8788a0afd104a；未改源码、数据、PDF或并行PR。 | 正式PDF发布、真人高倍率审核仍待，独立公网访问未取得内容。 |
+
+GPT二审FreeKit候选实际patch及CI日志；CI提示checkout@v4/setup-python@v5的Node20弃用警告，当前候选未因此失败，后续兼容维护需验证，不宣称已修。Gemini独立审查未执行。未新增真实手机、辅助技术、人工高倍率PDF、FPS/INP/CLS证据；历史PDF存在性33/33，Stage 6仍0/33，全部适用公开仓库文档门禁未签收。不强推、不覆盖并行修改、不暂停循环。
 
 
 ## 七、迭代管理原则
