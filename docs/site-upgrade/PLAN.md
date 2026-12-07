@@ -1,6 +1,6 @@
 # 星觉科技 · GitHub 知识网站升级作战计划
 
-> 版本 v2.07 · 2026-12-07（Asia/Shanghai）· 负责人：AI 酋长 Andy · 本计划即执行进度账本。
+> 版本 v2.08 · 2026-12-07（Asia/Shanghai）· 负责人：AI 酋长 Andy · 本计划即执行进度账本。
 
 ## 一、唯一目标
 
@@ -1712,6 +1712,19 @@ GPT二审实际新主线生成链路、候选CSS/测试逻辑、真实CI日志�
 GPT已审查实际源文件、测试、截图；Gemini独立审查未执行。全站主计划历史PDF存在性33/33，仍无新增真机、辅助技术、高倍率人工PDF或FPS/INP/CLS证据，不虚报Stage 6、全集文档验收或上线。零新增付费资源，不强推，不覆盖并行任务，不暂停循环。
 
 **本轮追加验收（同一v2.07）：** FreeDesign精确候选133d208的[CI #47752563979](https://github.com/AIPMAndy/AIPMAndy.github.io/actions/runs/47752563979) completed/success。实际下载[最新版16张前后截图](https://github.com/AIPMAndy/AIPMAndy.github.io/actions/runs/47752563979/artifacts/16031185898)，复核360及1280亮主题，移动标题孤字已消除、减少重复标题及空白，搜索与第一资源入口仍可见。确认门户main a37efe99及灵感页原blob ff4b2dc、并行三个文件不冲突，按expected head squash合并[PR #10](https://github.com/AIPMAndy/AIPMAndy.github.io/pull/10)至[932a4c1](https://github.com/AIPMAndy/AIPMAndy.github.io/commit/932a4c168cddf4666988d3d99afa14ee63b01149)，main灵感页blob 3b9c4c6c9757ae747f2e1e1097984f36c711f3f6与候选一致。[main CI](https://github.com/AIPMAndy/AIPMAndy.github.io/actions/runs/47752787659)最后读取in_progress，尚未取得新版Pages/HTTP/哈希/真实线上交互证据，不宣称正式上线。保留原33站Stage 6停机硬条件。
+
+
+### 2026-12-07 · 收藏数据安全与公网交付门禁（v2.08）
+
+轮初 v2.07 blob `23e78f80604b96aeffdae650b307998fc3c36e05`；实读33个重点站主表，无逐站 Stage 6 DONE 或明确排除。33/33 main SHA分批实读，P0 b44a496、0ef86679、11d85578、780a7d6、5c47cdc、215c242、7371b1fc、d9bb1ff；P1 796f72f、71ab635、d610e7e、29ec96b、952db98、b5edc80、0966a0e、fb4a46c、c48115d、a102fc6、bc2c4f3、1209296、75da1e4、f3c9ba6、0cbeb26；P2 1c758b8、93a4ee9、e7ea60e、9329538、0f316b8、b67667c、469ce63、929c614、8b4089c、3e86460。公开非归档非fork候选分页100/47/0，147候选；接口不返回逐项About/许可字段，不代表全量文档验收。P0八项无新SHA，不为重复提交而改。实读唯一视觉标杆 https://www.apple.com/；本轮按数据损失风险优先于再次装饰改版。
+
+| 对象 | 本轮实际动作与证据 | 状态与下一步 |
+|---|---|---|
+| FreeDesign 已合并视觉版本 | 精确main 932a4c1 的 [main CI](https://github.com/AIPMAndy/AIPMAndy.github.io/actions/runs/47752787659) completed/success，job146409250346实读320/360/390/1280px×两主题，搜索、分类、弹窗、收藏、键盘、减动效、无溢出均PASS。当前门户main 8b4089c 与932a4c1相比三个提交，仅新增 freeprofit/LICENSE、README.md、index.html，灵感页未改。 | [公网入口](https://aipmandy.github.io/inspiration/) 独立取页失败（不判定现网故障），当前SHA无push workflow返回，无法确认新版实际部署；根sitemap.xml未包含inspiration，后续需核对站点地图生成链路及并行门户PR。 |
+| FreeDesign 数据安全 / 公网门禁 | 真实现有源码对读取失败/损坏收藏在下次收藏时会覆写原记录，并过滤未知ID后丢弃。基于8b4089c创建独立[PR #11](https://github.com/AIPMAndy/AIPMAndy.github.io/pull/11)，精确最新候选 [b2f10e19](https://github.com/AIPMAndy/AIPMAndy.github.io/commit/b2f10e19fb29b1155c341e72a58cbe738bbe6bc5)，3文件：阻止损坏值（含空字符串、非数组、混合类型）覆盖，保留未知ID，明确会话状态；新增损坏/未知ID回归、手机触控模拟；main专用真实公网HTML HTTP 200、字节与SHA-256前后校验、线上浏览器8组合与HTTPS实际剪贴板测试。37条资源JSON在候选首次读回与基线逐字符相同，最终只进一步修复空字符串及其测试。保留视觉及功能，避免不必要改版。 | 早期候选b1d64eb的CI #47799895899 in_progress；最终b2f10e19截至读回未返回精确CI，PR open，未合并上线。新截图/触控/公网测试未实际通过，不虚报；尚未涵盖跨标签页并发收藏修改。 |
+| FreeKit 并行新版本 | main从265f0ad推进至[efa5864](https://github.com/AIPMAndy/FreeKit/commit/efa586444875251f5c07afb7d99035ae6a400ad0)，2提交12文件，新增WebP品牌/图标并改生成器、双语页面、CSS/JS/测试。精确[CI](https://github.com/AIPMAndy/FreeKit/actions/runs/47765706286) success；job146450259942实读7单测、重建144项目/83入口、4项本地HTTP/SHA、320/390/1280px、损坏/禁写保护、138/138旧收藏恢复、双语真实剪贴板通过。当前README有真实构建、审核记录、许可缺失说明、双官网和服务入口。 | 上轮PR #4仍open，另有PR #2；新main修改相同源码，禁止直接合并旧视觉版覆盖并行成果。新主线仍有单一浅色变量与spotlight渐变，后续基于最新源再评估Apple风格并重新截图；本次CI只测本地，未取得公开Pages字节/浏览器或独立截图。无About写入接口；此前元数据缺陷未证实已修。 |
+
+GPT二审实际源代码、候选patch及两项精确主线CI日志；未执行Gemini独立审查。未改PDF，历史存在性33/33，Stage 6仍0/33；未新增真人手机、辅助技术、人工高倍率PDF、FPS/INP/CLS或全集文档签收证据。下一轮优先取PR #11精确CI与截图，满足门禁才合并并验公网；FreeKit避开并行冲突，不强推、不覆盖、不暂停循环。
 
 ## 七、迭代管理原则
 
