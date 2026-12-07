@@ -1711,6 +1711,8 @@ GPT二审实际新主线生成链路、候选CSS/测试逻辑、真实CI日志�
 
 GPT已审查实际源文件、测试、截图；Gemini独立审查未执行。全站主计划历史PDF存在性33/33，仍无新增真机、辅助技术、高倍率人工PDF或FPS/INP/CLS证据，不虚报Stage 6、全集文档验收或上线。零新增付费资源，不强推，不覆盖并行任务，不暂停循环。
 
+**本轮追加验收（同一v2.07）：** FreeDesign精确候选133d208的[CI #47752563979](https://github.com/AIPMAndy/AIPMAndy.github.io/actions/runs/47752563979) completed/success。实际下载[最新版16张前后截图](https://github.com/AIPMAndy/AIPMAndy.github.io/actions/runs/47752563979/artifacts/16031185898)，复核360及1280亮主题，移动标题孤字已消除、减少重复标题及空白，搜索与第一资源入口仍可见。确认门户main a37efe99及灵感页原blob ff4b2dc、并行三个文件不冲突，按expected head squash合并[PR #10](https://github.com/AIPMAndy/AIPMAndy.github.io/pull/10)至[932a4c1](https://github.com/AIPMAndy/AIPMAndy.github.io/commit/932a4c168cddf4666988d3d99afa14ee63b01149)，main灵感页blob 3b9c4c6c9757ae747f2e1e1097984f36c711f3f6与候选一致。[main CI](https://github.com/AIPMAndy/AIPMAndy.github.io/actions/runs/47752787659)最后读取in_progress，尚未取得新版Pages/HTTP/哈希/真实线上交互证据，不宣称正式上线。保留原33站Stage 6停机硬条件。
+
 ## 七、迭代管理原则
 
 1. 只把**核实过的结果**标成已完成；不能用「代码已写」代替「网站已上线」。
