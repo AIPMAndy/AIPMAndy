@@ -1,6 +1,6 @@
 # 星觉科技 · GitHub 知识网站升级作战计划
 
-> 版本 v2.10 · 2026-12-08（Asia/Shanghai）· 负责人：AI 酋长 Andy · 本计划即执行进度账本。
+> 版本 v2.11 · 2026-12-08（Asia/Shanghai）· 负责人：AI 酋长 Andy · 本计划即执行进度账本。
 
 ## 一、唯一目标
 
@@ -1793,6 +1793,19 @@ Andy 明确要求所有网站必须有微信 AIPMAndy、个人官网 https://met
 | FreeGrant | [PR #1](https://github.com/AIPMAndy/FreeGrant/pull/1) 精确head 8c3de97a9c2e20ef8141923c94f5fb107f9d3d91，main 2b7a6b3027760d37e5f8f0a0fbbd0ebba120d091 未变化；[浏览器CI](https://github.com/AIPMAndy/FreeGrant/actions/runs/47863177589) completed/success。实读job146782423151：23政策验证一致，360/390/1280px原计算/搜索/品牌/无溢出PASS，Codex review无finding。 | 同样缺真实剪贴板与前后截图、深浅色、键盘/触控及上线证据；保持PR开放，不把模拟测试当最终签收。 |
 
 本轮仅在 FreeCover 修改源码和测试；另外两站只读跟进已提交PR，避免重复修改或未经视觉证据合并。无新增付费资源、无强推、无生产覆盖；未执行Gemini独立审查。历史PDF存在性33/33，Stage 6仍0/33；真机、辅助技术、高倍率人工PDF、性能、全量文档及新品牌覆盖率未验，不暂停循环。下一步优先补齐三个PR门禁，安全合并后核对Pages工作流、实际公网字节/哈希及线上交互，再重新巡检品牌覆盖率。
+
+
+### 2026-12-08 · 三站品牌与真实浏览器质量闭环（v2.11）
+
+轮初实读 v2.10 blob aa3b0511e2b47e10a81d000bf1b2c6f77fb8594f；33个重点站主表无新增 Stage 6 DONE 或明确排除；33个 main SHA 均实读，与 v2.10 一致。公开非归档非fork候选分页100/47/0，仍147，接口不返回完整About/Pages字段，不代表全集文档签收。优先处理现有三个品牌PR，未创建重复PR。未取得新一轮全量公网审计，历史53/92不能当本轮覆盖率。
+
+| 对象 | 实际修改、验收证据 | 状态与阻塞 |
+|---|---|---|
+| FreeGrant | [PR #1](https://github.com/AIPMAndy/FreeGrant/pull/1) 最新候选 [4e86b6f](https://github.com/AIPMAndy/FreeGrant/commit/4e86b6f983acb975274ef367b693afe784b52449)；新增屏幕专用系统暗色和减少动效，保留打印样式、23政策及原工具；真实剪贴板成功、模拟失败、键盘、模拟触控、360/390/1280×深浅色及上线HTML SHA门禁。精确[CI](https://github.com/AIPMAndy/FreeGrant/actions/runs/47934522350) success，日志23项一致、6组PASS，实际下载[30张截图](https://github.com/AIPMAndy/FreeGrant/actions/runs/47934522350/artifacts/16111817205)，检查任务与联系区深浅色、移动换行、原工具。核对main、唯一开放PR与expected head，squash合并至 [6d10e0c](https://github.com/AIPMAndy/FreeGrant/commit/6d10e0c28836670c5127c1d6f1de4c3809246868)。 | main读回 6d10e0c28836670c5127c1d6f1de4c3809246868；当前push runs [Visible brand browser regression](https://github.com/AIPMAndy/FreeGrant/actions/runs/47935061022) completed/success。尚未取得 [真实公网](https://aipmandy.github.io/FreeGrant/)新版HTTP/SHA与线上浏览器证据，不宣称上线。正式离线PDF仍待源文档/生成/QA，当前为浏览器打印/保存功能；未变更原政策事实。 |
+| FreeFound | [PR #1](https://github.com/AIPMAndy/FreeFound/pull/1) 实际改联系区，三项入口及服务同区可达、复制文本可选、44px按钮、移除联系区渐变、系统暗色。候选 [1362dc2](https://github.com/AIPMAndy/FreeFound/commit/1362dc20a0f4d77e4193d3fc4d961c33bb6a35a5) [CI](https://github.com/AIPMAndy/FreeFound/actions/runs/47934511994) success；下载[30张前后截图](https://github.com/AIPMAndy/FreeFound/actions/runs/47934511994/artifacts/16109324196)，实际视觉发现浅色proof区白字白按钮，修复至 [eccab96](https://github.com/AIPMAndy/FreeFound/commit/eccab96e86cd8779de8d84fbd2573bb12adb7851)。原资源数据与脚本保留，新增真实剪贴板、模拟失败/触控、焦点、深浅色及主线公网HTML哈希测试。 | 最新候选数据CI #47934834555 success、[浏览器CI](https://github.com/AIPMAndy/FreeFound/actions/runs/47934834734) 最后读in_progress；原main e947bed不变。新版截图复审前不合并。 |
+| FreeCover | 上轮候选924473a的[CI](https://github.com/AIPMAndy/FreeCover/actions/runs/47867023887) success，12组合实际本地剪贴板/失败/键盘/PNG导出/无溢出PASS。下载[36张前后截图](https://github.com/AIPMAndy/FreeCover/actions/runs/47867023887/artifacts/16081556342)，检查360/390/1280，发现深浅主题实质相同且首页公司入口仅在页脚。实际继续在 [PR #3](https://github.com/AIPMAndy/FreeCover/pull/3) 修改首页联系区、双页面系统暗色和中性联系区，画布与模板逻辑保留；补首屏前后截图、触控与精确线上两个HTML的SHA/浏览器回归。最新 [f448bf4](https://github.com/AIPMAndy/FreeCover/commit/f448bf4f7cf1d0d2b7e71dfc625459fb8d7aec2a)。 | [最新浏览器CI](https://github.com/AIPMAndy/FreeCover/actions/runs/47934899377)最后读queued，[静态CI](https://github.com/AIPMAndy/FreeCover/actions/runs/47934899178) in_progress。main b0be72b不变；必须重新复核新版截图，不把旧截图当最新。 |
+
+GPT复核上述源码、测试逻辑及实际下载的截图（FreeFound视觉缺陷已实际返工）；Gemini独立审查未执行。容器直接公网DNS仍不可达；以GitHub主线公网校验取得证据后才判定部署。主线公网测试现在校验HTML字节而非完整资源与外链目标，需后续补齐；本轮未改PDF、未完成SEO/GEO全部门禁、未取得真机/辅助技术/人工PDF或FPS/INP/CLS证据。历史PDF存在性33/33，Stage 6仍0/33，零新增付费资源，未强推，不暂停。下轮优先核对FreeGrant主线实际公网与其他两个最新候选截图、CI、发布及README/About，随后继续品牌缺项清单。
 
 ## 七、迭代管理原则
 
