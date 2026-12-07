@@ -1807,6 +1807,15 @@ Andy 明确要求所有网站必须有微信 AIPMAndy、个人官网 https://met
 
 GPT复核上述源码、测试逻辑及实际下载的截图（FreeFound视觉缺陷已实际返工）；Gemini独立审查未执行。容器直接公网DNS仍不可达；以GitHub主线公网校验取得证据后才判定部署。主线公网测试现在校验HTML字节而非完整资源与外链目标，需后续补齐；本轮未改PDF、未完成SEO/GEO全部门禁、未取得真机/辅助技术/人工PDF或FPS/INP/CLS证据。历史PDF存在性33/33，Stage 6仍0/33，零新增付费资源，未强推，不暂停。下轮优先核对FreeGrant主线实际公网与其他两个最新候选截图、CI、发布及README/About，随后继续品牌缺项清单。
 
+
+**v2.11追加验收（同轮）**：
+
+- **FreeGrant**：已实读 [main CI #47935061022](https://github.com/AIPMAndy/FreeGrant/actions/runs/47935061022) job147033391783，completed/success，线上专用步骤明确 success。真实公网 [FreeGrant](https://aipmandy.github.io/FreeGrant/) 首页测试前后两次 HTTP 200 / SHA-256 `ed2acd96acbac2ff479196c8187e00de56f2b8eb4c19e7d96b781d62de963a4d` 与 main 文件完全一致；本地6组合及线上6组合全部PASS，包含真实HTTPS剪贴板、模拟拒绝、键盘、触控模拟、23卡片与计算器/筛选、无横向溢出。确认本次首页修改已实际公开交付；单独Pages部署任务未返回、外链目标/全部资源、正式离线PDF与Stage 6仍未签收。
+- **FreeFound**：最新候选 eccab96 的[浏览器CI](https://github.com/AIPMAndy/FreeFound/actions/runs/47934834734) completed/success，6组合PASS；实际下载[最新版30图](https://github.com/AIPMAndy/FreeFound/actions/runs/47934834734/artifacts/16110488665)，三视口复审确认浅色proof按钮文字已恢复、暗色和联系区保持可读。核对唯一开放PR与基线/expected head 后 squash 至 [c294ace](https://github.com/AIPMAndy/FreeFound/commit/c294acef54c9e837ad4f8dfb9f3a513ddd8a2bef)，main读回一致。[main 数据CI](https://github.com/AIPMAndy/FreeFound/actions/runs/47935455476) success，[main 浏览器+公网](https://github.com/AIPMAndy/FreeFound/actions/runs/47935455502) in_progress，待公开验证，尚不宣称上线。
+- **FreeCover**：最新候选 f448bf4 的[静态CI](https://github.com/AIPMAndy/FreeCover/actions/runs/47934899178)、[浏览器CI](https://github.com/AIPMAndy/FreeCover/actions/runs/47934899377) completed/success，4静态断言、12页面/主题/视口组合PASS。实际下载[最新版60图](https://github.com/AIPMAndy/FreeCover/actions/runs/47934899377/artifacts/16112085942)，复审首页与编辑器首屏和联系区：系统暗色实际变化，首页三项入口集中，编辑器画布保留原配色。核对唯一开放PR与基线/expected head，squash 至 [714d4f2](https://github.com/AIPMAndy/FreeCover/commit/714d4f26db3326733b3b70993b58ee5f3c9eb706)，main读回一致。[main 静态CI](https://github.com/AIPMAndy/FreeCover/actions/runs/47935472571)、[main 浏览器+公网](https://github.com/AIPMAndy/FreeCover/actions/runs/47935472558) in_progress，[Pages](https://github.com/AIPMAndy/FreeCover/actions/runs/47935472385) queued，待实际线上证据，尚不宣称上线。页面仍保留绿色产品主题，不将本次联系区中性化和暗色适配等同完整Apple视觉重构。
+
+三站均保留原主任务与真实案例边界；当前已安全合并3个PR，1站公网HTML及交互闭环，另外2站待公网发布验证。无新真机、辅助技术、全站资源哈希及性能证据。README/About/SEO/GEO逐站完整门禁仍待推进。
+
 ## 七、迭代管理原则
 
 1. 只把**核实过的结果**标成已完成；不能用「代码已写」代替「网站已上线」。
