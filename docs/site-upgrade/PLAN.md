@@ -1,6 +1,6 @@
 # 星觉科技 · GitHub 知识网站升级作战计划
 
-> 版本 v2.08 · 2026-12-07（Asia/Shanghai）· 负责人：AI 酋长 Andy · 本计划即执行进度账本。
+> 版本 v2.09 · 2026-12-08（Asia/Shanghai）· 负责人：AI 酋长 Andy · 本计划即执行进度账本。
 
 ## 一、唯一目标
 
@@ -1725,6 +1725,61 @@ GPT已审查实际源文件、测试、截图；Gemini独立审查未执行。�
 | FreeKit 并行新版本 | main从265f0ad推进至[efa5864](https://github.com/AIPMAndy/FreeKit/commit/efa586444875251f5c07afb7d99035ae6a400ad0)，2提交12文件，新增WebP品牌/图标并改生成器、双语页面、CSS/JS/测试。精确[CI](https://github.com/AIPMAndy/FreeKit/actions/runs/47765706286) success；job146450259942实读7单测、重建144项目/83入口、4项本地HTTP/SHA、320/390/1280px、损坏/禁写保护、138/138旧收藏恢复、双语真实剪贴板通过。当前README有真实构建、审核记录、许可缺失说明、双官网和服务入口。 | 上轮PR #4仍open，另有PR #2；新main修改相同源码，禁止直接合并旧视觉版覆盖并行成果。新主线仍有单一浅色变量与spotlight渐变，后续基于最新源再评估Apple风格并重新截图；本次CI只测本地，未取得公开Pages字节/浏览器或独立截图。无About写入接口；此前元数据缺陷未证实已修。 |
 
 GPT二审实际源代码、候选patch及两项精确主线CI日志；未执行Gemini独立审查。未改PDF，历史存在性33/33，Stage 6仍0/33；未新增真人手机、辅助技术、人工高倍率PDF、FPS/INP/CLS或全集文档签收证据。下一轮优先取PR #11精确CI与截图，满足门禁才合并并验公网；FreeKit避开并行冲突，不强推、不覆盖、不暂停循环。
+
+
+### 2026-12-08 · P0 全站品牌入口专项（v2.09）
+
+Andy 明确要求所有网站必须有微信 AIPMAndy、个人官网 https://metaver.vip/ 和公司官网 https://www.a6no1.cn/，同时保持适用服务入口 https://metaver.vip/services。将此设为 P0 公开交付硬门禁：实际渲染界面可见、双官网准确可点击，微信明确标注并支持复制成功/失败反馈，保留工具主 CTA，不能只在 README/meta/代码中命中。现有全站升级与工厂定时任务已实际更新、读回包含 P0 门禁；频率和启用状态不变。所有已知入口须逐一核验，不以候选仓库数代替网站数。
+
+- 本轮 [真实公网审计 #47862727531](https://github.com/AIPMAndy/AIPMAndy/actions/runs/47862727531) success，[CSV/JSON归档](https://github.com/AIPMAndy/AIPMAndy/actions/runs/47862727531/artifacts/16078838846)。从147公开候选仓库、FreeKit 83 个历史核对入口、门户树、根sitemap及主计划发现并去重92个公开Pages入口，360/1280px共184组，全部HTTP200；53/92三项入口检出，39/92缺项或需复核，未取得样本0。微信标识未检出20、个人官网9、公司官网36、服务入口42、复制控件41（可重叠）。源代码与实际发布可能不同，例如FreeNAS已发布生成页品牌齐全；本轮以实际页面为准。DOM规则可能漏报替代表述/折叠菜单；不等同完整可访问性、剪贴板行为、目标域名访问或Stage 6。
+- 已合并[品牌全站巡检 PR #6](https://github.com/AIPMAndy/AIPMAndy/pull/6)，main `eec75e4e0647b9413187d2cc5792b9495ba0d01c`，复用现有工作流，新增真实双视口品牌审计、范围与精确链接测试、CSV/JSON。仅公开同源只读，不提交表单、不修改私有或第三方站点。主计划/工厂应消费真实报告，优先处理缺项，避免重复造计划。
+- FreeLaunch：[PR #2](https://github.com/AIPMAndy/FreeLaunch/pull/2) squash至 `197a122b38802ccdc83f7e33220c7d0a4f00494f`；补顶部锚点、可见微信、双官网、服务入口和真实复制反馈；权威模板与生成页同步；原核心脚本逐字符保持。14项核心断言、360/390/1280px浏览器[主线CI](https://github.com/AIPMAndy/FreeLaunch/actions/runs/47862317549)及[Pages工作流](https://github.com/AIPMAndy/FreeLaunch/actions/runs/47862314691) success；[实际公网](https://aipmandy.github.io/FreeLaunch/)两视口三项检出，未独立核验新版字节/SHA及HTTPS真实剪贴板、真机/辅助技术；不标最终Stage 6。
+- FreeFound：[PR #1](https://github.com/AIPMAndy/FreeFound/pull/1) `f1d9194a0adea8d5592c3cd1bd0cf0b84a3fd011`，补公司、服务及清晰微信标注，保留既有复制逻辑与功能；原数据CI success，[新版浏览器CI](https://github.com/AIPMAndy/FreeFound/actions/runs/47863142150)最后读in_progress。未合并上线。
+- FreeGrant：[PR #1](https://github.com/AIPMAndy/FreeGrant/pull/1) `8c3de97a9c2e20ef8141923c94f5fb107f9d3d91`，补微信复制、双官网、服务入口；保留23政策卡、原脚本和政策证据；[浏览器CI](https://github.com/AIPMAndy/FreeGrant/actions/runs/47863177589)最后读in_progress，未合并上线。
+
+| 实际公网缺项入口（本轮快照） | 未检出字段 | 视口 |
+|---|---|---|
+| [Andy-Video-Skill/skills/andy-liquid.html](https://aipmandy.github.io/Andy-Video-Skill/skills/andy-liquid.html) | 微信标识、个人官网、公司官网 | 360/1280px |
+| [Andy-Video-Skill/](https://aipmandy.github.io/Andy-Video-Skill/) | 微信标识、个人官网、公司官网 | 360/1280px |
+| [Andy-Video-Skill/skills/andy-manim-video.html](https://aipmandy.github.io/Andy-Video-Skill/skills/andy-manim-video.html) | 微信标识、个人官网、公司官网 | 360/1280px |
+| [AI-Awareness-Club/](https://aipmandy.github.io/AI-Awareness-Club/) | 微信标识 | 360/1280px |
+| [AndyYoung/](https://aipmandy.github.io/AndyYoung/) | 公司官网 | 360/1280px |
+| [AndyIPTest/](https://aipmandy.github.io/AndyIPTest/) | 微信标识、公司官网 | 360/1280px |
+| [FreeBody/](https://aipmandy.github.io/FreeBody/) | 微信标识、公司官网 | 360/1280px |
+| [FreeCat/](https://aipmandy.github.io/FreeCat/) | 公司官网 | 360/1280px |
+| [FreeCat/room.html](https://aipmandy.github.io/FreeCat/room.html) | 公司官网 | 360/1280px |
+| [FreeCover/](https://aipmandy.github.io/FreeCover/) | 公司官网 | 360/1280px |
+| [FreeCover/editor.html](https://aipmandy.github.io/FreeCover/editor.html) | 公司官网 | 360/1280px |
+| [FreeFound/](https://aipmandy.github.io/FreeFound/) | 微信标识、公司官网 | 360/1280px |
+| [FreeGrant/](https://aipmandy.github.io/FreeGrant/) | 微信标识、公司官网 | 360/1280px |
+| [FreeGroup/](https://aipmandy.github.io/FreeGroup/) | 公司官网 | 360/1280px |
+| [FreeLife/](https://aipmandy.github.io/FreeLife/) | 微信标识、公司官网 | 360/1280px |
+| [FreePublish/](https://aipmandy.github.io/FreePublish/) | 微信标识、个人官网、公司官网 | 360px |
+| [FreeToken/](https://aipmandy.github.io/FreeToken/) | 公司官网 | 360/1280px |
+| [FreeRedact/](https://aipmandy.github.io/FreeRedact/) | 公司官网 | 360/1280px |
+| [GoodPaper/](https://aipmandy.github.io/GoodPaper/) | 公司官网 | 360/1280px |
+| [FreeWealth/](https://aipmandy.github.io/FreeWealth/) | 微信标识、公司官网 | 360/1280px |
+| [LivePPT/](https://aipmandy.github.io/LivePPT/) | 公司官网 | 360/1280px |
+| [MDskill-Web/](https://aipmandy.github.io/MDskill-Web/) | 微信标识、个人官网、公司官网 | 360/1280px |
+| [NolanVideo/](https://aipmandy.github.io/NolanVideo/) | 微信标识、公司官网 | 360/1280px |
+| [OpenAndy/](https://aipmandy.github.io/OpenAndy/) | 公司官网 | 360/1280px |
+| [OSWebsite/](https://aipmandy.github.io/OSWebsite/) | 微信标识、个人官网、公司官网 | 360/1280px |
+| [aitoken/](https://aipmandy.github.io/aitoken/) | 公司官网 | 360/1280px |
+| [chatgpt-income-handbook/](https://aipmandy.github.io/chatgpt-income-handbook/) | 微信标识 | 360/1280px |
+| [china-overseas-network-guide/](https://aipmandy.github.io/china-overseas-network-guide/) | 公司官网 | 360/1280px |
+| [chinese-x-creators/](https://aipmandy.github.io/chinese-x-creators/) | 微信标识、公司官网 | 360/1280px |
+| [global-opportunity-radar/](https://aipmandy.github.io/global-opportunity-radar/) | 微信标识、个人官网、公司官网 | 360/1280px |
+| [how-to-become-an-executive/](https://aipmandy.github.io/how-to-become-an-executive/) | 公司官网 | 360/1280px |
+| [infj-high-salary-guide/](https://aipmandy.github.io/infj-high-salary-guide/) | 公司官网 | 360/1280px |
+| [jsonl-validator/](https://aipmandy.github.io/jsonl-validator/) | 微信标识 | 360/1280px |
+| [intj-high-salary-guide/](https://aipmandy.github.io/intj-high-salary-guide/) | 公司官网 | 360/1280px |
+| [north-pole-post/](https://aipmandy.github.io/north-pole-post/) | 微信标识、个人官网、公司官网 | 360/1280px |
+| [rea-guide-cn/](https://aipmandy.github.io/rea-guide-cn/) | 公司官网 | 360/1280px |
+| [sunxue-practical-guide/](https://aipmandy.github.io/sunxue-practical-guide/) | 公司官网 | 360/1280px |
+| [threads-income-handbook/](https://aipmandy.github.io/threads-income-handbook/) | 公司官网 | 360/1280px |
+| [zha-gan/](https://aipmandy.github.io/zha-gan/) | 微信标识、个人官网、公司官网 | 360/1280px |
+
+下一轮按上述名单逐站查实际源、修复并复测；移动端联系区缺项（FreePublish）及多入口（FreeCover、Andy-Video-Skill等）须同时覆盖。尚未覆盖每个深层页面、所有自定义域名及所有语言版本；另需确认实际剪贴板和目标链接，保留Apple视觉、预算、PDF与原Stage 6门禁。未改变PDF、未强推、未覆盖其他PR，不暂停。GPT审查实际修改及CI；Gemini独立审查未执行。
 
 ## 七、迭代管理原则
 
