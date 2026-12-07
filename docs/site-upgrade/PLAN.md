@@ -1,6 +1,6 @@
 # 星觉科技 · GitHub 知识网站升级作战计划
 
-> 版本 v2.09 · 2026-12-08（Asia/Shanghai）· 负责人：AI 酋长 Andy · 本计划即执行进度账本。
+> 版本 v2.10 · 2026-12-08（Asia/Shanghai）· 负责人：AI 酋长 Andy · 本计划即执行进度账本。
 
 ## 一、唯一目标
 
@@ -1780,6 +1780,19 @@ Andy 明确要求所有网站必须有微信 AIPMAndy、个人官网 https://met
 | [zha-gan/](https://aipmandy.github.io/zha-gan/) | 微信标识、个人官网、公司官网 | 360/1280px |
 
 下一轮按上述名单逐站查实际源、修复并复测；移动端联系区缺项（FreePublish）及多入口（FreeCover、Andy-Video-Skill等）须同时覆盖。尚未覆盖每个深层页面、所有自定义域名及所有语言版本；另需确认实际剪贴板和目标链接，保留Apple视觉、预算、PDF与原Stage 6门禁。未改变PDF、未强推、未覆盖其他PR，不暂停。GPT审查实际修改及CI；Gemini独立审查未执行。
+
+
+### 2026-12-08 · P0 品牌入口双页面修复（v2.10）
+
+本轮从 v2.09 blob `eacf8cf4eff3f786333d629b155c37a78cfcb0d8` 开始，主表33行无 Stage 6 DONE/明确排除；33个main均重新实读，短SHA与v2.08一致（P0 b44a496、0ef86679、11d85578、780a7d6、5c47cdc、215c242、7371b1fc、d9bb1ff；P1 796f72f、71ab635、d610e7e、29ec96b、952db98、b5edc80、0966a0e、fb4a46c、c48115d、a102fc6、bc2c4f3、1209296、75da1e4、f3c9ba6、0cbeb26；P2 1c758b8、93a4ee9、e7ea60e、9329538、0f316b8、b67667c、469ce63、929c614、8b4089c、3e86460）。公开非归档非fork候选查询分页100/47/0；通用list接口仅返回100/0且元数据不全，故以专门搜索147候选为范围线索，不等同已验网站或仓库文档。未取得更新的全量公网巡检，仍沿用v2.09 92入口基线而非虚报新覆盖率。
+
+| 对象 | 本轮实际动作与证据 | 状态与下一步 |
+|---|---|---|
+| FreeCover（首页及编辑器两个入口） | main `b0be72b5c9ed46edd4d33c3097c6190b1b27195a`，轮初无开放PR；核实README、MIT LICENSE、两份自包含HTML、Pages工作流与已有静态测试。实际创建 [PR #3](https://github.com/AIPMAndy/FreeCover/pull/3)，最新候选 [924473a](https://github.com/AIPMAndy/FreeCover/commit/924473a6ceb926867f5602f3ae06d7d0660a233e)。首页页脚、编辑器原联系区新增公司官网，保留微信复制、个人官网、服务及全部原始编辑脚本、Canvas逻辑、图片与SEO/GEO。README补公司官网；静态测试加精确链接断言；新增双页面三视口×两系统主题偏好、实际本地剪贴板、失败反馈、键盘、编辑导出PNG、无溢出和基线/候选/公司入口截图CI。GPT二审核实逐项小范围patch；基线文件仅增加84/109字符链接。 | PR读回head一致、main未变，mergeable尚为false，最新精确CI未返回，未合并。[首页](https://aipmandy.github.io/FreeCover/) 与 [编辑器](https://aipmandy.github.io/FreeCover/editor.html) 是待复验地址；本地运行环境DNS不可达，未取得线上HTTP/哈希/真实浏览器、候选前后截图人工审查，尚不能宣称上线。原站浅色绿色视觉仍待独立Apple风格重构，不把本次品牌补丁当全站视觉验收。About字段/修改接口未取得；不擅改LICENSE或PDF。 |
+| FreeFound | [PR #1](https://github.com/AIPMAndy/FreeFound/pull/1) 精确head f1d9194a0adea8d5592c3cd1bd0cf0b84a3fd011，main e947bed54106239a0450c614665c27178f413a38 未变化；[浏览器CI](https://github.com/AIPMAndy/FreeFound/actions/runs/47863142150)及数据CI #47863141821 completed/success。实读job146782300857：9资源门户、6历史黑客松、31未核实孵化器线索，360/390/1280px原任务/品牌/无溢出PASS，Codex review无finding。 | 测试中剪贴板为模拟，未输出截图，缺真实剪贴板、深浅色、键盘/触控及上线证据；不因CI绿色跳过视觉门禁。保持PR开放，下一步补足验收。 |
+| FreeGrant | [PR #1](https://github.com/AIPMAndy/FreeGrant/pull/1) 精确head 8c3de97a9c2e20ef8141923c94f5fb107f9d3d91，main 2b7a6b3027760d37e5f8f0a0fbbd0ebba120d091 未变化；[浏览器CI](https://github.com/AIPMAndy/FreeGrant/actions/runs/47863177589) completed/success。实读job146782423151：23政策验证一致，360/390/1280px原计算/搜索/品牌/无溢出PASS，Codex review无finding。 | 同样缺真实剪贴板与前后截图、深浅色、键盘/触控及上线证据；保持PR开放，不把模拟测试当最终签收。 |
+
+本轮仅在 FreeCover 修改源码和测试；另外两站只读跟进已提交PR，避免重复修改或未经视觉证据合并。无新增付费资源、无强推、无生产覆盖；未执行Gemini独立审查。历史PDF存在性33/33，Stage 6仍0/33；真机、辅助技术、高倍率人工PDF、性能、全量文档及新品牌覆盖率未验，不暂停循环。下一步优先补齐三个PR门禁，安全合并后核对Pages工作流、实际公网字节/哈希及线上交互，再重新巡检品牌覆盖率。
 
 ## 七、迭代管理原则
 
