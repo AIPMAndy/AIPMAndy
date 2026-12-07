@@ -1,6 +1,6 @@
 # 星觉科技 · GitHub 知识网站升级作战计划
 
-> 版本 v2.05 · 2026-12-07（Asia/Shanghai）· 负责人：AI 酋长 Andy · 本计划即执行进度账本。
+> 版本 v2.06 · 2026-12-07（Asia/Shanghai）· 负责人：AI 酋长 Andy · 本计划即执行进度账本。
 
 ## 一、唯一目标
 
@@ -1673,6 +1673,18 @@ GPT二审FreeKit候选实际patch及CI日志；CI提示checkout@v4/setup-python@
 
 GPT二审FreeKit真实主线日志、候选模板、138卡保留与重建一致性、结构化数据解析、打包转义及测试逻辑；未取得新版CI结果。Gemini独立审查未执行。未修改或重新生成PDF，历史33/33存在性不等于完成；Stage 6仍0/33，全部适用公开仓库文档门禁未签收，无新增真机、真实辅助技术、高倍率真人PDF或FPS/INP/CLS证据。不强推、不覆盖其他Agent变更、不暂停循环。
 
+
+### 2026-12-07 · 视觉实证纠偏与最新双语目录保护（v2.06）
+
+轮初 v2.05 blob `735033734b5a455e1570625b30c33edffcd11456`，读取主表33行，无逐站 Stage 6 DONE 或明确排除。三批实际读取33/33 main SHA：P0 b44a496、0ef86679、11d85578、780a7d6、5c47cdc、215c242、7371b1fc、d9bb1ff；P1 796f72f、71ab635、d610e7e、29ec96b、952db98、b5edc80、0966a0e、fb4a46c、c48115d、a102fc6、bc2c4f3、1209296、75da1e4、f3c9ba6、0cbeb26；P2 1c758b8、93a4ee9、e7ea60e、9329538、0f316b8、b67667c、469ce63、929c614、a37efe99、3e86460。P0均无新SHA，不重复改既有已验工程；门户实际compare新增/改动4文件（andy-image、llms、sitemap、zha-gan），保护并行提交。公开非归档非fork候选查询分页100/47/0，共147个，返回无逐条fork/描述/主页字段，未签收全集文档。
+
+| 对象 | 本轮实际动作及证据 | 状态/下一步 |
+|---|---|---|
+| FreeKit 最新正式主线 | 实读[PR #3](https://github.com/AIPMAndy/FreeKit/pull/3)已合并至[265f0ad](https://github.com/AIPMAndy/FreeKit/commit/265f0ad6d123dad5b284163b156f73c0315dddf3)，实际compare为9提交、源码/生成器/双语页/核验记录等变化。精确main [CI](https://github.com/AIPMAndy/FreeKit/actions/runs/47721314266)与[Pages](https://github.com/AIPMAndy/FreeKit/actions/runs/47721312621) success；CI job146309379769实读7单测、生成双语144项/83入口、4项本地HTTP/SHA、320/390/1280px及138/138旧收藏、真实剪贴板和拒绝反馈通过。旧[PR #2](https://github.com/AIPMAndy/FreeKit/pull/2)候选138项的[视觉CI](https://github.com/AIPMAndy/FreeKit/actions/runs/47721019540)也通过六种视口/主题测试，但与新144项主线冲突，**不合并旧方案**。 | [中文](https://aipmandy.github.io/FreeKit/)与[英文](https://aipmandy.github.io/FreeKit/en/)独立公网取页未取得内容；主线CI原本仅本地，不能称公网字节/交互验收。REST About实读description=null、homepage=null、topics=[]、has_pages=true、license=null、fork=false；无元数据写入动作，不擅加许可。现README实际有使用/构建/数据审计、两种语言、联系及许可边界。 |
+| FreeKit 安全增量 | 以精确新main创建[PR #4](https://github.com/AIPMAndy/FreeKit/pull/4)，[62af1b5](https://github.com/AIPMAndy/FreeKit/commit/62af1b555652aa1aec94a85cbe21b7a819e53732)七文件：在现有CSS及同源双语生成页增加系统深色与减少动效；保留144项数据、所有现有入口与JS；增加320/360/390/1280px深浅色及main专用公网四资产字节→真实浏览器→再次字节检查，README说明。 | 候选CI尚未返回运行记录，未合并或部署。实际构建、视觉、真机、辅助技术、公开URL访问、性能指标待验。 |
+| FreeDesign 门户灵感库 | [PR #10](https://github.com/AIPMAndy/AIPMAndy.github.io/pull/10) 原候选[CI](https://github.com/AIPMAndy/AIPMAndy.github.io/actions/runs/47721049669)完成成功，实际日志六种视口/主题、搜索分类、收藏、对话框、键盘及减动效通过。实际下载[截图归档](https://github.com/AIPMAndy/AIPMAndy.github.io/actions/runs/47721049669/artifacts/16017856522)，含12张前后截图及原HTML。GPT查看360及1280对比，确认移动首屏装饰过高导致资源卡被挤出900px视口，不把自动测试通过等同体验合格。实际追加[57b68ac](https://github.com/AIPMAndy/AIPMAndy.github.io/commit/57b68ac9e3bc6dc5cb1f3c63032afaf700e60b29)，窄屏隐藏纯装饰球体、压缩首屏、保留分类入口，新增搜索Y<560与第一资源卡Y<760断言；37条JSON原样保留。 | [新版CI](https://github.com/AIPMAndy/AIPMAndy.github.io/actions/runs/47749458899)最后读取in_progress；未合并/上线，[公网](https://aipmandy.github.io/inspiration/)独立取页未取得内容。FreeDesign仓库About实读有简介、10 topics、MIT、主页指向仓库、has_pages=false（实际灵感页在门户），不擅改。新版截图仍须复核，线上字节/浏览器、微信真实复制、完整SEO/GEO、真机及辅助技术待验。 |
+
+GPT二审实际新主线生成链路、候选CSS/测试逻辑、真实CI日志及真实截图，保留并行修改；Gemini独立审查未执行。设计参考 Magic UI / Aceternity / 21st，采用原创CSS，无付费模板及额外运行依赖。未改或重生成PDF，历史存在性33/33，Stage 6仍0/33；无新真人高倍率PDF、真机、实际辅助技术或FPS/INP/CLS证据，全部适用公开仓库文档门禁未签收。下一轮优先核对上述精确新候选CI及新版截图，安全合并后核验公网交付；不强推、不覆盖并行工作、不暂停循环。
 
 ## 七、迭代管理原则
 
