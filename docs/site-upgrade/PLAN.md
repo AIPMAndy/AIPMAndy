@@ -1,6 +1,6 @@
 # 星觉科技 · GitHub 知识网站升级作战计划
 
-> 版本 v2.12 · 2026-12-08（Asia/Shanghai）· 负责人：AI 酋长 Andy · 本计划即执行进度账本。
+> 版本 v2.13 · 2026-12-08（Asia/Shanghai）· 负责人：AI 酋长 Andy · 本计划即执行进度账本。
 
 ## 一、唯一目标
 
@@ -1834,6 +1834,18 @@ GPT复核上述源码、测试逻辑及实际下载的截图（FreeFound视觉�
 | FreeToken | main 5002c461125d470205cd14eee3effa7a23c943e8；实读README及开放 [PR #9](https://github.com/AIPMAndy/FreeToken/pull/9)（限时API额度内容变更）。 | 并行任务正在修改，先避让，不写入、不合并该PR；待核对生成链路与品牌入口。 |
 
 已核实服务页 https://metaver.vip/services 与公司官网 https://www.a6no1.cn/ 可公开读取；未完成浏览器实际外链点击全面验收。无新增付费资源、无强推、无PDF改动。未执行Gemini独立审查；未取得真实手机、辅助技术、高倍率人工PDF、FPS/INP/CLS、完整文档About及全量品牌覆盖率证据。33站PDF历史存在性33/33，Stage 6仍0/33，不暂停。下一步优先FreeRedact候选CI与前后截图、完整资源/SEO公网验证，补FreeWatermark子路径并继续未冲突的P0缺项。
+
+
+### 2026-12-08 · CSP 回归与 FreeWatermark 双入口（v2.13）
+
+轮初读 v2.12 blob `c85f1cfd744a12d87fc2b18c60a0694abc380643`，33个重点站逐一实读 main SHA，均与 v2.12/2.10 短SHA序列一致；主表无新增Stage 6 DONE或明确排除。公开非归档非fork候选查询分页100/47/0，147候选不等同网站或已验文档；搜索返回缺少About/Pages字段，未取得全量覆盖率新证据。
+
+| 对象 | 实际修改及证据 | 状态与阻塞 |
+|---|---|---|
+| FreeRedact | 上轮候选72e4663的[CI #47986945807](https://github.com/AIPMAndy/FreeRedact/actions/runs/47986945807) failure；实读job147209608277，原5个单测、6浏览器案例、3隐私竞态、触控/不透明像素/元数据均通过，失败原因是新增Playwright字符串wait_for_function触发严格CSP禁止eval。保留CSP及产品代码，改用locator expect，提交 [869001f](https://github.com/AIPMAndy/FreeRedact/commit/869001f800e4c5eb3c121ceb5c0e6c1d63d1b283)。其[CI #48038960700](https://github.com/AIPMAndy/FreeRedact/actions/runs/48038960700) completed/success，实读job147382925167确认原测试及6组合真实剪贴板、拒绝反馈、链接/焦点/溢出PASS。实际下载[8张截图](https://github.com/AIPMAndy/FreeRedact/actions/runs/48038960700/artifacts/16158365356)，复审六张联系区图：深浅色、链接、复制按钮可辨；360px标题末字孤行，新增窄宽排版修正。 | 公开[首页](https://aipmandy.github.io/FreeRedact/)本轮正文读取仍为旧联系区、缺公司链接，尚未上线新版。最新候选合并到同一个既有PR分支而非覆盖main，待最新CI与基线/候选截图审查。 |
+| FreeWatermark（同仓库子路径） | 实读现有HTML、CSS、app.js、独立MIT/README、SW、原测试及上层Pages组装链路；发现缺公司/服务链接、失败时无可选微信文本，README clone指向尚未建立的独立仓库。实际在同一 [PR #2](https://github.com/AIPMAndy/FreeRedact/pull/2) 原分支提交 [7f29656](https://github.com/AIPMAndy/FreeRedact/commit/7f29656a7dcaabb8fa264ff02ef54a466b2c6798)，fast-forward with expected head，主线保持94820792。补可见双官网/服务、可选微信、真实成功/失败持久反馈、44px/焦点/局部暗色；更新静态SW缓存版本v3，README使用真实仓库路径，sitemap新增子路径。保持图片/ZIP/水印引擎及原数据不变。CI加入子项目原单测/图片像素/ZIP/隐私浏览器测试和两页360/390/1280×两主题真实前后截图、微信真实复制/拒绝与触控测试。 | [最新候选 CI #48039372722](https://github.com/AIPMAndy/FreeRedact/actions/runs/48039372722) 最后读in_progress；尚未合并。[子路径](https://aipmandy.github.io/FreeRedact/FreeWatermark/)、robots与sitemap的公网读取本次未成功，不能据此断定HTTP 404，待Pages及精确线上字节与真实浏览器验证。 |
+
+GPT二审实际patch、原CSP与测试日志、候选截图，未执行Gemini独立审查。没有新增付费资源、强推、PDF修改；未取得全站深浅色/Apple重构、完整SEO/GEO与资源哈希、真机、辅助技术、人工高倍率PDF、FPS/INP/CLS、About及全集文档门禁证据。历史PDF存在性33/33，Stage 6仍0/33，不暂停。下一步先读最新CI和真正前后图，安全合并后核对Pages、两页及全部适用资源与robots/sitemap真实HTTP/哈希/交互，再选未冲突品牌缺项站。
 
 ## 七、迭代管理原则
 
