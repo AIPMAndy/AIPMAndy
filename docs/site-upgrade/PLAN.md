@@ -1,6 +1,6 @@
 # 星觉科技 · GitHub 知识网站升级作战计划
 
-> 版本 v2.13 · 2026-12-08（Asia/Shanghai）· 负责人：AI 酋长 Andy · 本计划即执行进度账本。
+> 版本 v2.14 · 2026-12-09（Asia/Shanghai）· 负责人：AI 酋长 Andy · 本计划即执行进度账本。
 
 ## 一、唯一目标
 
@@ -1846,6 +1846,17 @@ GPT复核上述源码、测试逻辑及实际下载的截图（FreeFound视觉�
 | FreeWatermark（同仓库子路径） | 实读现有HTML、CSS、app.js、独立MIT/README、SW、原测试及上层Pages组装链路；发现缺公司/服务链接、失败时无可选微信文本，README clone指向尚未建立的独立仓库。实际在同一 [PR #2](https://github.com/AIPMAndy/FreeRedact/pull/2) 原分支提交 [7f29656](https://github.com/AIPMAndy/FreeRedact/commit/7f29656a7dcaabb8fa264ff02ef54a466b2c6798)，fast-forward with expected head，主线保持94820792。补可见双官网/服务、可选微信、真实成功/失败持久反馈、44px/焦点/局部暗色；更新静态SW缓存版本v3，README使用真实仓库路径，sitemap新增子路径。保持图片/ZIP/水印引擎及原数据不变。CI加入子项目原单测/图片像素/ZIP/隐私浏览器测试和两页360/390/1280×两主题真实前后截图、微信真实复制/拒绝与触控测试。 | [最新候选 CI #48039372722](https://github.com/AIPMAndy/FreeRedact/actions/runs/48039372722) 最后读in_progress；尚未合并。[子路径](https://aipmandy.github.io/FreeRedact/FreeWatermark/)、robots与sitemap的公网读取本次未成功，不能据此断定HTTP 404，待Pages及精确线上字节与真实浏览器验证。 |
 
 GPT二审实际patch、原CSP与测试日志、候选截图，未执行Gemini独立审查。没有新增付费资源、强推、PDF修改；未取得全站深浅色/Apple重构、完整SEO/GEO与资源哈希、真机、辅助技术、人工高倍率PDF、FPS/INP/CLS、About及全集文档门禁证据。历史PDF存在性33/33，Stage 6仍0/33，不暂停。下一步先读最新CI和真正前后图，安全合并后核对Pages、两页及全部适用资源与robots/sitemap真实HTTP/哈希/交互，再选未冲突品牌缺项站。
+
+### 2026-12-09 · FreeRedact / FreeWatermark 发布与公网门禁工程（v2.14）
+
+轮初实读 v2.13 blob `d8be1e69522ef06ece9678f7843912d27369f649`；主表33行，未发现新增逐站 Stage 6 DONE 或 Andy 明确排除。分批读取33/33 main SHA，与v2.10记录短SHA一致：P0 b44a496、0ef86679、11d85578、780a7d6、5c47cdc、215c242、7371b1fc、d9bb1ff；P1 796f72f、71ab635、d610e7e、29ec96b、952db98、b5edc80、0966a0e、fb4a46c、c48115d、a102fc6、bc2c4f3、1209296、75da1e4、f3c9ba6、0cbeb26；P2 1c758b8、93a4ee9、e7ea60e、9329538、0f316b8、b67667c、469ce63、929c614、8b4089c、3e86460。公开非归档非fork查询分页100/47/0，147候选，返回缺About/Pages完整字段，未签收全部文档，不等于147站点。优先闭环同仓库双入口，避开其他并行项目。
+
+| 对象 | 本轮实际动作及证据 | 状态与阻塞 |
+|---|---|---|
+| FreeRedact / FreeWatermark | 精确候选 7f29656a7dcaabb8fa264ff02ef54a466b2c6798 的 [FreeRedact CI](https://github.com/AIPMAndy/FreeRedact/actions/runs/48039372722) 与 [FreeWatermark CI](https://github.com/AIPMAndy/FreeRedact/actions/runs/48039372998) completed/success；实读job 147384337219/147384338409，原像素/隐私/PNG/ZIP、8项水印单测、实际剪贴板及拒绝、双页三视口×深浅色前后测试通过。实际下载 [32张候选截图](https://github.com/AIPMAndy/FreeRedact/actions/runs/48039372722/artifacts/16157597518)，对24张联系区前后图逐组合视觉复审：360px标题孤行已修，双官网/服务/微信可辨、窄宽正常，仍为局部暗色。GPT读diff及Codex同SHA review无finding；核对唯一开放PR、base 94820792 与 expected head 后 squash [PR #2](https://github.com/AIPMAndy/FreeRedact/pull/2) 至 [d19b827](https://github.com/AIPMAndy/FreeRedact/commit/d19b8276452efa5cddee4d8fe7ca493da01e4dc9)，main与PR合并SHA读回一致。 | [正式Pages](https://github.com/AIPMAndy/FreeRedact/actions/runs/48108395843)、[main FreeRedact CI](https://github.com/AIPMAndy/FreeRedact/actions/runs/48108395726)、[main FreeWatermark CI](https://github.com/AIPMAndy/FreeRedact/actions/runs/48108395885) 均completed/success，部署job147626343401确认artifact16187744611、精确main SHA及Pages URL。独立读取[首页](https://aipmandy.github.io/FreeRedact/)仍返回旧联系区；[子页](https://aipmandy.github.io/FreeRedact/FreeWatermark/)、robots/sitemap未成功读取，容器公网DNS失败。不能据此断定404或新版已上线，公网字节及线上浏览器仍待验。 |
+| 新发布门禁 | 在确认main d19b827及无其他开放PR后，实际建分支提交3文件：[PR #3](https://github.com/AIPMAndy/FreeRedact/pull/3)，精确候选 [f76cb79](https://github.com/AIPMAndy/FreeRedact/commit/f76cb7919c51b771a395a3a16739ab646d2c5315)。新增 tests/pages_gate.py，以原发布白名单统一组装静态目录，逐文件HTTP200与字节/SHA-256核验（排除.nojekyll），上线前后同源核验；双页三视口×深浅色、demo、真实复制与模拟拒绝、焦点/触控模拟/无溢出，保留截图。CI对同一组装产物本地跑门禁；Pages实际部署后跑公网门禁。未改产品逻辑、CSP、原数据/许可/图片处理或PDF。 | 新候选首次查询尚无workflow runs，PR保持开放，不冒称测试成功。后续需精确候选CI、代码审查、上线工作流、真实公网字节与浏览器截图复审；品牌外链目标实际点击及全站视觉另验。 |
+
+本轮无新增现金支出、无强推、无PDF修改。Gemini独立审查未执行。真实手机、辅助技术、人工高倍率PDF、FPS/INP/CLS、完整SEO/GEO及About/全部仓库文档门禁仍未签收。历史PDF存在性33/33，Stage 6仍0/33，未重新测得全量品牌覆盖率，不暂停。下一步优先PR #3精确候选CI与公网门禁闭环，随后转向未冲突的P0缺项。
 
 ## 七、迭代管理原则
 
