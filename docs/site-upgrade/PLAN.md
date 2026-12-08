@@ -1,6 +1,6 @@
 # 星觉科技 · GitHub 知识网站升级作战计划
 
-> 版本 v2.14 · 2026-12-09（Asia/Shanghai）· 负责人：AI 酋长 Andy · 本计划即执行进度账本。
+> 版本 v2.15 · 2026-12-09（Asia/Shanghai）· 负责人：AI 酋长 Andy · 本计划即执行进度账本。
 
 ## 一、唯一目标
 
@@ -1857,6 +1857,20 @@ GPT二审实际patch、原CSP与测试日志、候选截图，未执行Gemini独
 | 新发布门禁 | 在确认main d19b827及无其他开放PR后，实际建分支提交3文件：[PR #3](https://github.com/AIPMAndy/FreeRedact/pull/3)，精确候选 [f76cb79](https://github.com/AIPMAndy/FreeRedact/commit/f76cb7919c51b771a395a3a16739ab646d2c5315)。新增 tests/pages_gate.py，以原发布白名单统一组装静态目录，逐文件HTTP200与字节/SHA-256核验（排除.nojekyll），上线前后同源核验；双页三视口×深浅色、demo、真实复制与模拟拒绝、焦点/触控模拟/无溢出，保留截图。CI对同一组装产物本地跑门禁；Pages实际部署后跑公网门禁。未改产品逻辑、CSP、原数据/许可/图片处理或PDF。 | 新候选首次查询尚无workflow runs，PR保持开放，不冒称测试成功。后续需精确候选CI、代码审查、上线工作流、真实公网字节与浏览器截图复审；品牌外链目标实际点击及全站视觉另验。 |
 
 本轮无新增现金支出、无强推、无PDF修改。Gemini独立审查未执行。真实手机、辅助技术、人工高倍率PDF、FPS/INP/CLS、完整SEO/GEO及About/全部仓库文档门禁仍未签收。历史PDF存在性33/33，Stage 6仍0/33，未重新测得全量品牌覆盖率，不暂停。下一步优先PR #3精确候选CI与公网门禁闭环，随后转向未冲突的P0缺项。
+
+
+### 2026-12-09 · 公网发布门禁候选失败定位与入口字节增强（v2.15）
+
+轮初实读 v2.14 blob `fc817a3beca67d5ac1746e1a6c406fa7dc52c717`；主表33行，未取得新增Stage 6 DONE或Andy明确排除证据。重新逐仓读取33/33 main SHA，全部与v2.14记录一致。公开非归档非fork仓库分页100/47/0，147候选；返回缺完整About、Pages元数据，不等同网站数或文档门禁通过。
+
+| 对象 | 本轮实际动作及证据 | 状态与阻塞 |
+|---|---|---|
+| FreeRedact / FreeWatermark | 精确候选 f76cb7919c51b771a395a3a16739ab646d2c5315 的 [CI #48108878020](https://github.com/AIPMAndy/FreeRedact/actions/runs/48108878020) completed/failure。实读job147628073675：原源码/像素/隐私/浏览器测试success，组装产物逐文件本地HTTP200/哈希通过，FreeRedact六组合及FreeWatermark 360 light通过（7/12）；FreeWatermark 360 dark 示例点击后canvas仍hidden，文件数未增加。尚不能确定是交互时序、实际点击未触发或产品故障，不将失败归为已解决。核对唯一开放[PR #3](https://github.com/AIPMAndy/FreeRedact/pull/3) 的base d19b8276452efa5cddee4d8fe7ca493da01e4dc9与原head，实际更新同PR的 tests/pages_gate.py，提交 [e771307](https://github.com/AIPMAndy/FreeRedact/commit/e771307e26d347ef635d93caa64b87102dd85213)。改用networkidle、滚动至目标、窄屏真实模拟触控tap、桌面click；仍须canvas可见，新增文件数1与下载可用断言，失败保留全页截图与诊断，单次操作无重试，不降低安全或测试门槛；公网前后另比对两条目录入口URL与对应index.html精确字节，防止只验证显式文件路径。GPT复审新diff并读回head。 | [新候选 CI #48181085900](https://github.com/AIPMAndy/FreeRedact/actions/runs/48181085900) 实读in_progress，未合并。旧候选Codex无finding仅适用于f76cb79，不冒称新SHA获独立审查。本轮独立公开正文读取[FreeRedact](https://aipmandy.github.io/FreeRedact/) 已能看到双官网、服务、微信AIPMAndy及复制控件文字，较v2.14旧正文有真实变化；子路径、robots/sitemap读取仍失败，未获独立字节或实际公网剪贴板证据，不宣称新版双入口已完整交付。 |
+| FreeGIF | main 83b9c6876471cf8efb2a3962afe0881b9b9b6cbd 无开放PR，实读MIT LICENSE、README、index.html、package.json及Pages工作流。README明确公开入口由用户门户托管；实读门户 main 8b4089c346933a20c51bb5c2504e07c117f2c6c0 的 FreeGIF/index.html blob 31e52aaae097e717fdfa5a4d59fb7d352026c911：与独立仓库源码 blob 4690123b8b4b8a12ebaf53da7c0543e7b6dd6a78 不同；门户已含公司链接，仍无剪贴板写入，且未见服务入口。独立仓库README也未完整列公司官网及服务。 | 门户存在[PR #11](https://github.com/AIPMAndy/AIPMAndy.github.io/pull/11)及[PR #9](https://github.com/AIPMAndy/AIPMAndy.github.io/pull/9)，本轮优先收敛双入口发布门禁，不改门户或仅修独立源冒称现网修复。后续核实两份页面的同步链路、真实发布权威及并行PR范围后一起修。 |
+| FreeNAS / FreeToken | 实读 FreeNAS main c03f9d27d63351fdb7eab7657d2d5041ddc39789 无开放PR，历史公网审计显示品牌入口齐全，尚无新的缺陷实证，不重复改；FreeToken main 5002c461125d470205cd14eee3effa7a23c943e8 仍有开放[PR #9](https://github.com/AIPMAndy/FreeToken/pull/9)。 | 避让并行额度内容变更；未写入。 |
+
+本轮无新增付费资源、强推或PDF修改；历史PDF存在性33/33而非人工签收；没有新真机、辅助技术、人工高倍率PDF、FPS/INP/CLS、全量品牌覆盖率、完整SEO/GEO/About或Gemini独立审查证据。Stage 6仍0/33，不暂停。下一步以新候选精确CI及截图判定失败是否消失，若仍失败按诊断定位产品层问题，未经合格候选测试和截图复审不合并；后续补FreeGIF双源同步与公网门禁。
+
 
 ## 七、迭代管理原则
 
