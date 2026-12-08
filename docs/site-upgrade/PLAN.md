@@ -1,6 +1,6 @@
 # 星觉科技 · GitHub 知识网站升级作战计划
 
-> 版本 v2.11 · 2026-12-08（Asia/Shanghai）· 负责人：AI 酋长 Andy · 本计划即执行进度账本。
+> 版本 v2.12 · 2026-12-08（Asia/Shanghai）· 负责人：AI 酋长 Andy · 本计划即执行进度账本。
 
 ## 一、唯一目标
 
@@ -1822,6 +1822,18 @@ GPT复核上述源码、测试逻辑及实际下载的截图（FreeFound视觉�
 - FreeFound [main 浏览器+公网 CI #47935455502](https://github.com/AIPMAndy/FreeFound/actions/runs/47935455502) completed/success，job147034769189 实读线上专用步骤 success。真实公网 https://aipmandy.github.io/FreeFound/ 首页前后 HTTP 200 / SHA-256 3dcc47b0387da9f16c5fdfcc3b125627bb16c4d3a717324c28de68548af5cca9 一致，6组本地+6组真实HTTPS浏览器交互PASS（复制成功、模拟拒绝、键盘、触控模拟、筛选、无溢出）；本轮首页实际公开交付。原数据CI success，单独Pages运行记录、资源哈希及外链目标仍待完整核验。
 - FreeCover [main 静态CI](https://github.com/AIPMAndy/FreeCover/actions/runs/47935472571) success；[Pages #47935472385](https://github.com/AIPMAndy/FreeCover/actions/runs/47935472385) **failure**。实读job147034827537，上传成功并生成 artifact 16109998843，但 deploy-pages 立即返回 Found 0 artifacts；后续 API 实际可见同一 artifact。并行PR清单为空且main读回714d4f2后，新建 [PR #4](https://github.com/AIPMAndy/FreeCover/pull/4)，候选 [5370bcd](https://github.com/AIPMAndy/FreeCover/commit/5370bcdb5a170f7f2cb29fecbd3c81ef3a362c00)：按 run_attempt 唯一命名、最小 actions:read、12次有界可见性轮询、deploy使用同名产物，未改页面内容。候选CI [FreeCover brand browser regression](https://github.com/AIPMAndy/FreeCover/actions/runs/47935706939) in_progress/pending；[Contact and site checks](https://github.com/AIPMAndy/FreeCover/actions/runs/47935707002) completed/success，未合并，待部署工作流修复与真实公网双页SHA/浏览器。不得把前次PR合并当上线。
 - 本轮真实结果：三个品牌PR合并，FreeGrant、FreeFound 两站首页真实公网字节及交互验证通过；FreeCover 因明确部署故障待修（已提交修复PR）。尚无更新的92入口全量巡检，Stage 6仍0/33；继续循环，不暂停。
+
+### 2026-12-08 · FreeCover 公网双入口闭环与 FreeRedact P0 修复（v2.12）
+
+轮初实读 v2.11 blob `5ae6f1d6cb8d7c381261408bcad09b6a39401963`；33个重点站主表无 Stage 6 DONE 或明确排除，33个 main SHA 分批实读均与 v2.10/2.11 记录一致。公开非归档非fork候选分页100/47/0（147），元数据接口仍不返回完整 About/Pages 字段，不等同网站数量或文档验收。未取得新全量品牌巡检，53/92仅为历史基线。
+
+| 对象 | 本轮实际动作与证据 | 状态及后续 |
+|---|---|---|
+| FreeCover（首页及编辑器） | 精确候选 5370bcdb5a170f7f2cb29fecbd3c81ef3a362c00 的 [静态CI](https://github.com/AIPMAndy/FreeCover/actions/runs/47935707002) 与 [浏览器CI](https://github.com/AIPMAndy/FreeCover/actions/runs/47935706939) completed/success；实读完整工作流及diff，确认仅部署产物按 run_attempt 命名、actions:read、有限等待与 deploy 对齐，页面未改。唯一开放 [PR #4](https://github.com/AIPMAndy/FreeCover/pull/4)，base 714d4f2、head再核对后按 expected head squash 合并至 [ed74bad](https://github.com/AIPMAndy/FreeCover/commit/ed74badc46f14f3135f6dc8a132bca740ac35e10)，main实读一致。[Pages #47986712834](https://github.com/AIPMAndy/FreeCover/actions/runs/47986712834) success，job147208825434 实读产物16135440831、Visible: github-pages-1、deploy步骤 success；[main静态CI](https://github.com/AIPMAndy/FreeCover/actions/runs/47986712795) 与 [main浏览器及公网CI](https://github.com/AIPMAndy/FreeCover/actions/runs/47986712826) success。job147208825489 实读12组本地+12组真实HTTPS浏览器PASS（两页×360/390/1280×深浅色，真实复制、模拟失败、焦点、原任务、无溢出），线上测试前后 HTTP 200 及SHA-256：首页 246bd5fa180fcfca16c628ecb51bf567c68ba711172bef41dd9417ee6c3d0ff1；编辑器 a46b8d641f848db5da7a5fe226d2a1576aa67f676bf0f9ee4c5c16d8606208b8，与发布源一致。 | [首页](https://aipmandy.github.io/FreeCover/) 与 [编辑器](https://aipmandy.github.io/FreeCover/editor.html) 本次品牌修改实际公开交付；前后视觉以v2.11实际复审60图为准，本轮未修改页面。全资源及外链目标、完整Apple视觉、真机/辅助技术未签收。 |
+| FreeRedact | main 94820792f38c201c36bd2947b376ab7a3b0f3cf8，轮初无开放PR；实读README、MIT LICENSE、index.html、style.css、app.js复制实现、CI/Pages与测试。公网正文可读；源码确认公司官网漏项、部署白名单遗漏已有robots/sitemap。新增 [PR #2](https://github.com/AIPMAndy/FreeRedact/pull/2)，候选 [72e4663](https://github.com/AIPMAndy/FreeRedact/commit/72e46633ca6eb2b3d8bd77fa7cfe09bdcdf6b84c)：实际修改6文件，联系区/页脚双官网和服务、清晰微信标注、可选文本、44px复制按钮、去联系区渐变、局部系统暗色、焦点；保留 app.js/detector.js/CSP/遮挡像素与导出逻辑不变；README补公司和服务，Pages组装复制已有robots/sitemap；浏览器测试增加实际剪贴板与模拟拒绝、360/390/1280×深浅色、焦点、减少动效和溢出、截图上传。GPT实读PR diff，保持候选未合并。 | [CI #47986945807](https://github.com/AIPMAndy/FreeRedact/actions/runs/47986945807) 最后读in_progress；尚无候选测试结果、前后截图复审、部署和公网资源哈希；仅联系区暗色不是全站暗色。另发现同仓库 FreeWatermark 子路径源码页脚也缺公司官网；公网读取该子路径失败，待独立核验及修复，不冒称上线。 |
+| FreeToken | main 5002c461125d470205cd14eee3effa7a23c943e8；实读README及开放 [PR #9](https://github.com/AIPMAndy/FreeToken/pull/9)（限时API额度内容变更）。 | 并行任务正在修改，先避让，不写入、不合并该PR；待核对生成链路与品牌入口。 |
+
+已核实服务页 https://metaver.vip/services 与公司官网 https://www.a6no1.cn/ 可公开读取；未完成浏览器实际外链点击全面验收。无新增付费资源、无强推、无PDF改动。未执行Gemini独立审查；未取得真实手机、辅助技术、高倍率人工PDF、FPS/INP/CLS、完整文档About及全量品牌覆盖率证据。33站PDF历史存在性33/33，Stage 6仍0/33，不暂停。下一步优先FreeRedact候选CI与前后截图、完整资源/SEO公网验证，补FreeWatermark子路径并继续未冲突的P0缺项。
 
 ## 七、迭代管理原则
 
