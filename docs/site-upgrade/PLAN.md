@@ -1,6 +1,6 @@
 # 星觉科技 · GitHub 知识网站升级作战计划
 
-> 版本 v2.15 · 2026-12-09（Asia/Shanghai）· 负责人：AI 酋长 Andy · 本计划即执行进度账本。
+> 版本 v2.16 · 2026-12-09（Asia/Shanghai）· 负责人：AI 酋长 Andy · 本计划即执行进度账本。
 
 ## 一、唯一目标
 
@@ -1871,6 +1871,16 @@ GPT二审实际patch、原CSP与测试日志、候选截图，未执行Gemini独
 
 本轮无新增付费资源、强推或PDF修改；历史PDF存在性33/33而非人工签收；没有新真机、辅助技术、人工高倍率PDF、FPS/INP/CLS、全量品牌覆盖率、完整SEO/GEO/About或Gemini独立审查证据。Stage 6仍0/33，不暂停。下一步以新候选精确CI及截图判定失败是否消失，若仍失败按诊断定位产品层问题，未经合格候选测试和截图复审不合并；后续补FreeGIF双源同步与公网门禁。
 
+
+### 2026-12-09 · FreeRedact / FreeWatermark 统一发布门禁合并（v2.16）
+
+轮初实读 v2.15 blob `3cf16e4421db14312e87d2fec9a83debcfdd6ecb`，main `70b54babba0521e2295b50bbc905ca35e91d0bc5`。主表33行无新增Stage 6 DONE或Andy明确排除；按主表顺序实时读回33个main短SHA：b44a496, 0ef8667, 11d8557, 780a7d6, 5c47cdc, 215c242, 7371b1f, d9bb1ff, 796f72f, 71ab635, d610e7e, 29ec96b, 952db98, b5edc80, 0966a0e, fb4a46c, c48115d, a102fc6, bc2c4f3, 1209296, 75da1e4, f3c9ba6, 0cbeb26, 1c758b8, 93a4ee9, e7ea60e, 9329538, 0f316b8, b67667c, 469ce63, 929c614, 8b4089c, 3e86460。公开非归档非fork仓库重新分页100/47/0（147候选，非网站数）；返回缺完整About及Pages元数据，未新增全量品牌覆盖率。
+
+| 对象 | 实际修改与证据 | 状态与阻塞 |
+|---|---|---|
+| FreeRedact / FreeWatermark | 精确候选 e771307e26d347ef635d93caa64b87102dd85213 的 [CI #48181085900](https://github.com/AIPMAndy/FreeRedact/actions/runs/48181085900) completed/success。实读job147883907825日志：原像素及隐私测试、撤销重做导出、品牌六组通过；组装产物18个文件（含robots/sitemap/llms及SW）本地HTTP200及SHA-256一致，双页360/390/1280×深浅色12/12 demo、复制成功、模拟拒绝、焦点、无溢出均PASS，之前失败的Watermark 360 dark组合通过；12组前后截图生成成功，[候选截图产物](https://github.com/AIPMAndy/FreeRedact/actions/runs/48181085900/artifacts/16227885832) head精确匹配。实读Codex PR评论显示针对e771307的代码审查完成、无finding（非独立安全审查）。GPT再次审查diff，只有CI、Pages工作流和tests/pages_gate.py三个文件，无产品页面/视觉变更，沿用v2.14已审视觉证据，本轮未重新人工审查新截图。唯一开放[PR #3](https://github.com/AIPMAndy/FreeRedact/pull/3)，再次核对main与base d19b8276452efa5cddee4d8fe7ca493da01e4dc9、head精确一致且mergeable，按expected head squash合并至 [6b0bc9b](https://github.com/AIPMAndy/FreeRedact/commit/6b0bc9bd22472d17be6fc7d999144ba3a3aa0c57)，PR与main均读回确认。 | [main CI #48228122566](https://github.com/AIPMAndy/FreeRedact/actions/runs/48228122566) 与 [Pages #48228122668](https://github.com/AIPMAndy/FreeRedact/actions/runs/48228122668) 实读in_progress，未取得公网逐字节和浏览器门禁成功证据；不可标上线。独立公开页面读取[首页](https://aipmandy.github.io/FreeRedact/) 有双官网、服务入口、微信AIPMAndy及复制控件文字；[Watermark子路径](https://aipmandy.github.io/FreeRedact/FreeWatermark/) 与robots/sitemap仍无法独立读取，非404结论。旧偶发失败原因未严格确定。 |
+
+本轮完成发布门禁主线合并，未改产品页面、数据、许可、PDF，无强推或新增付费资源；未执行Gemini独立审查。新候选前后截图虽有产物，但未再次人工复审，完整Apple级全站视觉、真机、辅助技术、人工高倍率PDF、FPS/INP/CLS、完整SEO/GEO、外链点击及仓库About/README全量门禁仍待验。历史PDF存在性33/33，Stage 6仍0/33，不暂停。下一步读取本次main CI、Pages逐资源与双入口公网12组浏览器日志和截图；如果发布失败，按实际失败点修复，随后推进FreeGIF双源同步等未冲突P0缺项。
 
 ## 七、迭代管理原则
 
