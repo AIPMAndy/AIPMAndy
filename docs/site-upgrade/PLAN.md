@@ -1914,6 +1914,10 @@ GPT二审实际patch、原CSP与测试日志、候选截图，未执行Gemini独
 本轮无新增付费资源、强推、合并、PDF修改或新全量品牌覆盖率。Gemini独立审查未执行；新全页截图、真实手机、辅助技术、高倍率人工PDF、FPS/INP/CLS、完整全站视觉、SEO/GEO及全量仓库文档门禁仍未签收。历史PDF存在性33/33；Stage 6仍0/33，不暂停。后续按精确新候选CI、完整截图复审（含暂停按钮布局）、实际部署和公网6 URL字节及真实浏览器结果判定，不因旧CI通过提前合并或声称交付。
 
 
+
+**v2.18 同轮 CI 返工实证（2026-12-10）**：独立候选 [48348435376](https://github.com/AIPMAndy/FreeGIF/actions/runs/48348435376) completed/failure，实际读 job148461930498：360px 首组精确视口、暂停/播放 Canvas 像素与系统偏好切换测试已执行至第63行，随后复制按钮的焦点轮廓断言失败（此前测试用鼠标点击预览，再程序化focus，不代表真实键盘输入的 :focus-visible）。未到完整GIF解码，不能报通过。已在两个原PR上实际提交测试修正，使用 Tab/Shift+Tab 切换真实键盘输入模式，要求目标获得焦点、匹配 :focus-visible 且 outline 非 none，保留原触控/复制和后续解码门禁；独立新head [8f655b1](https://github.com/AIPMAndy/FreeGIF/commit/8f655b1eeed07c183e9479015f80d165cc667b3a)，门户新head [aae4ee8](https://github.com/AIPMAndy/AIPMAndy.github.io/commit/aae4ee8924f6dfa4de73af0142cf484cd740436e)，两个head已读回一致。新候选尚无 workflow run 返回；旧门户候选 [48348462018](https://github.com/AIPMAndy/AIPMAndy.github.io/actions/runs/48348462018) in_progress，非最新head。此次返工是测试输入方式修复，非宣称产品焦点缺陷已排除；须等新CI及全页截图实际复审，未合并上线。独立失败产物[截图3张](https://github.com/AIPMAndy/FreeGIF/actions/runs/48348435376/artifacts/16306497250)未人工复审。
+
+
 ## 七、迭代管理原则
 
 1. 只把**核实过的结果**标成已完成；不能用「代码已写」代替「网站已上线」。
