@@ -1,6 +1,6 @@
 # 星觉科技 · GitHub 知识网站升级作战计划
 
-> 版本 v2.16 · 2026-12-09（Asia/Shanghai）· 负责人：AI 酋长 Andy · 本计划即执行进度账本。
+> 版本 v2.17 · 2026-12-09（Asia/Shanghai）· 负责人：AI 酋长 Andy · 本计划即执行进度账本。
 
 ## 一、唯一目标
 
@@ -1881,6 +1881,19 @@ GPT二审实际patch、原CSP与测试日志、候选截图，未执行Gemini独
 | FreeRedact / FreeWatermark | 精确候选 e771307e26d347ef635d93caa64b87102dd85213 的 [CI #48181085900](https://github.com/AIPMAndy/FreeRedact/actions/runs/48181085900) completed/success。实读job147883907825日志：原像素及隐私测试、撤销重做导出、品牌六组通过；组装产物18个文件（含robots/sitemap/llms及SW）本地HTTP200及SHA-256一致，双页360/390/1280×深浅色12/12 demo、复制成功、模拟拒绝、焦点、无溢出均PASS，之前失败的Watermark 360 dark组合通过；12组前后截图生成成功，[候选截图产物](https://github.com/AIPMAndy/FreeRedact/actions/runs/48181085900/artifacts/16227885832) head精确匹配。实读Codex PR评论显示针对e771307的代码审查完成、无finding（非独立安全审查）。GPT再次审查diff，只有CI、Pages工作流和tests/pages_gate.py三个文件，无产品页面/视觉变更，沿用v2.14已审视觉证据，本轮未重新人工审查新截图。唯一开放[PR #3](https://github.com/AIPMAndy/FreeRedact/pull/3)，再次核对main与base d19b8276452efa5cddee4d8fe7ca493da01e4dc9、head精确一致且mergeable，按expected head squash合并至 [6b0bc9b](https://github.com/AIPMAndy/FreeRedact/commit/6b0bc9bd22472d17be6fc7d999144ba3a3aa0c57)，PR与main均读回确认。 | [main CI #48228122566](https://github.com/AIPMAndy/FreeRedact/actions/runs/48228122566) 与 [Pages #48228122668](https://github.com/AIPMAndy/FreeRedact/actions/runs/48228122668) 实读in_progress，未取得公网逐字节和浏览器门禁成功证据；不可标上线。独立公开页面读取[首页](https://aipmandy.github.io/FreeRedact/) 有双官网、服务入口、微信AIPMAndy及复制控件文字；[Watermark子路径](https://aipmandy.github.io/FreeRedact/FreeWatermark/) 与robots/sitemap仍无法独立读取，非404结论。旧偶发失败原因未严格确定。 |
 
 本轮完成发布门禁主线合并，未改产品页面、数据、许可、PDF，无强推或新增付费资源；未执行Gemini独立审查。新候选前后截图虽有产物，但未再次人工复审，完整Apple级全站视觉、真机、辅助技术、人工高倍率PDF、FPS/INP/CLS、完整SEO/GEO、外链点击及仓库About/README全量门禁仍待验。历史PDF存在性33/33，Stage 6仍0/33，不暂停。下一步读取本次main CI、Pages逐资源与双入口公网12组浏览器日志和截图；如果发布失败，按实际失败点修复，随后推进FreeGIF双源同步等未冲突P0缺项。
+
+
+### 2026-12-09 · 双入口公网闭环与 FreeGIF 双源品牌候选（v2.17）
+
+轮初实读 v2.16 blob `cfd986cb2cbfc9e6a3b801d81cf97a28edf33ce2`、main `91dcaa318bcda2c6bb7db2bd739da66a3f29a7c8`；33行主表无新增 Stage 6 DONE 或 Andy 明确排除证据。实际逐一读取33个 main SHA，与 v2.16 一致（按原表顺序）：b44a496c, 0ef86679, 11d85578, 780a7d6f, 5c47cdc2, 215c242f, 7371b1fc, d9bb1fff, 796f72f5, 71ab6359, d610e7e4, 29ec96b7, 952db989, b5edc800, 0966a0e7, fb4a46c7, c48115d2, a102fc63, bc2c4f34, 1209296b, 75da1e41, f3c9ba6f, 0cbeb263, 1c758b86, 93a4ee9c, e7ea60e5, 9329538d, 0f316b81, b67667cb, 469ce63c, 929c614d, 8b4089c3, 3e864604。公开非归档非fork候选重新查询分页100/47/0，147候选；未获完整全集About/Pages字段，不等同网站数或门禁通过。
+
+| 对象 | 实际动作及证据 | 状态与阻塞 |
+|---|---|---|
+| FreeRedact / FreeWatermark | 主线精确SHA `6b0bc9bd22472d17be6fc7d999144ba3a3aa0c57` 的 [main CI #48228122566](https://github.com/AIPMAndy/FreeRedact/actions/runs/48228122566) 和 [Pages #48228122668](https://github.com/AIPMAndy/FreeRedact/actions/runs/48228122668) 已完成 success。实读deploy job148044846917：正式Pages artifact16249325924，以该SHA部署；真实HTTPS前后18/18发布文件及2个目录入口HTTP200与SHA-256完全匹配，包含JS、CSS、SW、robots、sitemap、llms；首页哈希 `d0c17d2a43ab479fb743bce18c450cfd796ee467103aa718b477cec722521971`、子页 `786ddd0336c5c1516bbfb9a0f3ff36cef3293a8e414894d9a0e7c6fba101f0ce`。双入口360/390/1280×深浅色12/12公网真实浏览器 demo、可见链接、真实剪贴板、模拟拒绝、焦点与无溢出PASS；[公网截图产物](https://github.com/AIPMAndy/FreeRedact/actions/runs/48228122668/artifacts/16249326131) 与精确主线SHA匹配。 | 本次品牌与发布链路按现有门禁已完成真实公网交付：[FreeRedact](https://aipmandy.github.io/FreeRedact/)、[FreeWatermark](https://aipmandy.github.io/FreeRedact/FreeWatermark/)。本轮未下载重新人工复审公网截图，沿用v2.14候选视觉审查；独立容器DNS仍失败，外部正文读取Watermark未成功，但GitHub Actions公网HTTP/哈希/浏览器日志成功。非Stage 6；不重复修改该已验部分。 |
+| FreeGIF（独立仓库及门户同一站点） | 独立 main `83b9c6876471cf8efb2a3962afe0881b9b9b6cbd`，源码blob4690123b、门户 main `8b4089c346933a20c51bb5c2504e07c117f2c6c0` 的 FreeGIF/index.html blob31e52aaa；实际读原HTML/README/MIT/LICENSE/工作流/静态测试及仓库元数据（public, non-fork, MIT, has_pages=false, homepage=https://aipmandy.github.io/FreeGIF/，描述真实）。公开网页正文可读取，来源为门户，服务及公司官网已独立读到内容。实查门户开放PR#11仅FreeDesign三文件、PR#9仅目录/索引/PDF等八文件，不与本次FreeGIF路径重叠；独立仓库原无开放PR。采用两个隔离分支、非强推expected head，分别在原HTML保留全部GIF核心脚本，仅替换联系区并追加独立JS/CSS：微信可选中、等待真实剪贴板成功才提示、失败手动复制、双官网和服务、44px/焦点/黑白灰局部系统深浅色；增加真实Chromium三视口×两主题/剪贴板/拒绝/键盘/触控模拟/无溢出/GIF导出下载及前后截图工作流。独立README补公司及服务、贡献和双源发布说明。实际候选 [FreeGIF PR #2](https://github.com/AIPMAndy/FreeGIF/pull/2) SHA [ea8f93e](https://github.com/AIPMAndy/FreeGIF/commit/ea8f93e69f53cf16618d904903add0f9f430ad2a) 四文件；[门户 PR #12](https://github.com/AIPMAndy/AIPMAndy.github.io/pull/12) SHA [63a1f79](https://github.com/AIPMAndy/AIPMAndy.github.io/commit/63a1f79d3cfc2d9c454452e9592aff484b03bd74) 三文件。GPT审查精确局部修改与可逆差异，原编辑器逻辑未动。 | PR已创建，未合并，候选CI、截图实审、实际公网发布与完整资源哈希门禁待核验；不能声称本次新联系区上线。双源仍分别维护，本轮未建立自动同步机制；待二者通过并协调合并，避免覆盖门户已有并行PR。现有独立Pages关闭，不能将其部署工作流视作公网权威。完整SEO/GEO、全站暗色/视觉、源索引/README全部链接、About topics/全集门禁及PDF适用性尚未签收。 |
+
+本轮无新增现金支出、无强推、无PDF修改。历史PDF存在性33/33，Stage 6仍0/33；无新增真机、辅助技术、人工高倍率PDF、FPS/INP/CLS证据，Gemini独立审查未执行。未重新测全量品牌覆盖率。下一步先读双FreeGIF PR精确CI、实际前后图及代码复审，协调门户并行变更，确认真正Pages部署及线上HTTP/资源SHA/用户任务后再标本次品牌交付。全站循环不暂停。
+
 
 ## 七、迭代管理原则
 
