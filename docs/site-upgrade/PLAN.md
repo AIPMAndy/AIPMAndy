@@ -1,6 +1,6 @@
 # 星觉科技 · GitHub 知识网站升级作战计划
 
-> 版本 v2.17 · 2026-12-09（Asia/Shanghai）· 负责人：AI 酋长 Andy · 本计划即执行进度账本。
+> 版本 v2.18 · 2026-12-10（Asia/Shanghai）· 负责人：AI 酋长 Andy · 本计划即执行进度账本。
 
 ## 一、唯一目标
 
@@ -1900,6 +1900,19 @@ GPT二审实际patch、原CSP与测试日志、候选截图，未执行Gemini独
 
 - FreeRedact/FreeWatermark：实际下载精确main的[公网截图12张](https://github.com/AIPMAndy/FreeRedact/actions/runs/48228122668/artifacts/16249326131)并逐组目视核对；三视口联系区均可见双官网、服务、微信和复制成功文字，FreeRedact标题不再孤行，Watermark窄屏保留底部保存图片操作。仅联系区截图，不代表完整站点或真实手机验收；Watermark底部编辑工具条在暗色仍为浅色，完整系统暗色未签收。更新上文「未下载」的截至初次记录状态。
 - FreeGIF 独立候选 [CI #48280800300](https://github.com/AIPMAndy/FreeGIF/actions/runs/48280800300) 和门户候选 [CI #48280828501](https://github.com/AIPMAndy/AIPMAndy.github.io/actions/runs/48280828501) 均 completed/success；实际读 job148222530048/148222626963 日志，各6/6组合PASS，共12/12：真实剪贴板、拒绝模拟、键盘焦点、GIF下载文件头尾检查、溢出断言通过。实际下载并复审[独立12张](https://github.com/AIPMAndy/FreeGIF/actions/runs/48280800300/artifacts/16272725539)及[门户12张](https://github.com/AIPMAndy/AIPMAndy.github.io/actions/runs/48280828501/artifacts/16272565914)前后截图，精确候选SHA匹配。窄宽链接自然换行，黑白灰联系区深浅色切换可辨，触控复制反馈可见；既有主产品UI未整体重构。新测试当前仅联系区截图、以innerWidth作溢出断言（需补显式设定视口宽度比较）、检测reduced-motion偏好而非验证整个Canvas动态已暂停、GIF仅头尾非完整解码。门户尚未新增上线后的精确字节及浏览器验证工作流；独立仓库既有push部署任务与has_pages=false不一致，未擅自启用Pages。两PR保留开放，未合并，先补全验证、审查并协调主线，避免上线缺乏证据及干扰已有门户PR。Gemini未执行；其余停止条件不变。
+
+
+### 2026-12-10 · FreeGIF 减少动态与公网交付门禁（v2.18）
+
+轮初实读 v2.17 blob `8785b7962253dd3f1db8af9d4c2bef77424c9d56`；重点主表33行无新增逐站 Stage 6 DONE 或 Andy 明确排除，重新逐仓读取33/33 main SHA，均与 v2.17 短SHA序列一致。公开非归档非fork候选重新分页100/47/0（147候选，非网站数）；仍缺完整全集About/Pages门禁。独立FreeGIF main `83b9c6876471cf8efb2a3962afe0881b9b9b6cbd`，门户main `8b4089c346933a20c51bb5c2504e07c117f2c6c0`，原双PR均开放且head/base匹配；门户另有#9/#11开放，本轮仅延续原FreeGIF路径及专属工作流，不合并并行PR。
+
+| 对象 | 本轮实际修改及证据 | 状态/阻塞 |
+|---|---|---|
+| FreeGIF 独立源码与门户同一站点 | 实读两个候选HTML/测试/工作流与门户现有发布机制，发现 CSS reduce 已存在但 Canvas 无条件 requestAnimationFrame，隐藏标签后恢复也无视系统偏好。新增可见44px暂停/播放按钮及状态，默认遵守系统减少动态，监听偏好变化和可见性，手动允许播放；暂停仍可编辑与主动生成GIF，保留原算法、内容及导出。两份测试追加全页前后截图、严格 innerWidth 与指定视口相符及scrollWidth断言、真实Canvas像素暂停/恢复/系统切换检测、Pillow逐帧完整解码16帧/240×240/循环信息，依赖仅CI。GPT二审确认原有页面标题/FAQ层级和SoftwareApplication JSON-LD仍在，未改编码器及SEO字段。两仓库分别以原PR head为父提交、非强推expected head原子更新：独立 [04358ee](https://github.com/AIPMAndy/FreeGIF/commit/04358ee9c32cf1443b0dad3265c108c9efecefe4)，[PR #2](https://github.com/AIPMAndy/FreeGIF/pull/2)；门户 [6cad507](https://github.com/AIPMAndy/AIPMAndy.github.io/commit/6cad507d3d9015d506eb386b5ed8ac4b43d04579)，[PR #12](https://github.com/AIPMAndy/AIPMAndy.github.io/pull/12)。PR精确head已读回。 | 独立候选 CI：[48348435376](https://github.com/AIPMAndy/FreeGIF/actions/runs/48348435376) completed/failure；门户候选 CI：[48348462018](https://github.com/AIPMAndy/AIPMAndy.github.io/actions/runs/48348462018) in_progress/未完成。新候选测试和全页截图尚未验收，不沿用旧候选通过结论，不合并。暂停控制及系统偏好与GIF导出实际行为仍待新CI；完整暗色、性能、真机及辅助技术仍待验。 |
+| FreeGIF 公网交付 | 门户候选新增 `.github/workflows/freegif-live.yml`，仅FreeGIF路径或该工作流变化触发主线，有限重试校验真实HTTPS目录入口及index/robots/sitemap/llms/social-preview共6 URL的精确发布字节与SHA-256，再针对公开URL运行相同三视口×两主题的交互/完整GIF解码与截图。未触碰门户其他工作流或原部署方式。 | 本轮独立实读[现网](https://aipmandy.github.io/FreeGIF/)仍是旧版联系区（可见微信文字、双官网，但无复制和新暂停控件）；[服务](https://metaver.vip/services)可读取。robots/sitemap外部读取失败，不等于404；尚未实际运行新主线公网门禁、未验证其哈希或上线。独立Pages原关闭，未擅启。 |
+
+本轮无新增付费资源、强推、合并、PDF修改或新全量品牌覆盖率。Gemini独立审查未执行；新全页截图、真实手机、辅助技术、高倍率人工PDF、FPS/INP/CLS、完整全站视觉、SEO/GEO及全量仓库文档门禁仍未签收。历史PDF存在性33/33；Stage 6仍0/33，不暂停。后续按精确新候选CI、完整截图复审（含暂停按钮布局）、实际部署和公网6 URL字节及真实浏览器结果判定，不因旧CI通过提前合并或声称交付。
+
 
 ## 七、迭代管理原则
 
