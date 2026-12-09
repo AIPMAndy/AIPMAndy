@@ -1895,6 +1895,12 @@ GPT二审实际patch、原CSP与测试日志、候选截图，未执行Gemini独
 本轮无新增现金支出、无强推、无PDF修改。历史PDF存在性33/33，Stage 6仍0/33；无新增真机、辅助技术、人工高倍率PDF、FPS/INP/CLS证据，Gemini独立审查未执行。未重新测全量品牌覆盖率。下一步先读双FreeGIF PR精确CI、实际前后图及代码复审，协调门户并行变更，确认真正Pages部署及线上HTTP/资源SHA/用户任务后再标本次品牌交付。全站循环不暂停。
 
 
+
+**v2.17 同轮追加实证（2026-12-09）**
+
+- FreeRedact/FreeWatermark：实际下载精确main的[公网截图12张](https://github.com/AIPMAndy/FreeRedact/actions/runs/48228122668/artifacts/16249326131)并逐组目视核对；三视口联系区均可见双官网、服务、微信和复制成功文字，FreeRedact标题不再孤行，Watermark窄屏保留底部保存图片操作。仅联系区截图，不代表完整站点或真实手机验收；Watermark底部编辑工具条在暗色仍为浅色，完整系统暗色未签收。更新上文「未下载」的截至初次记录状态。
+- FreeGIF 独立候选 [CI #48280800300](https://github.com/AIPMAndy/FreeGIF/actions/runs/48280800300) 和门户候选 [CI #48280828501](https://github.com/AIPMAndy/AIPMAndy.github.io/actions/runs/48280828501) 均 completed/success；实际读 job148222530048/148222626963 日志，各6/6组合PASS，共12/12：真实剪贴板、拒绝模拟、键盘焦点、GIF下载文件头尾检查、溢出断言通过。实际下载并复审[独立12张](https://github.com/AIPMAndy/FreeGIF/actions/runs/48280800300/artifacts/16272725539)及[门户12张](https://github.com/AIPMAndy/AIPMAndy.github.io/actions/runs/48280828501/artifacts/16272565914)前后截图，精确候选SHA匹配。窄宽链接自然换行，黑白灰联系区深浅色切换可辨，触控复制反馈可见；既有主产品UI未整体重构。新测试当前仅联系区截图、以innerWidth作溢出断言（需补显式设定视口宽度比较）、检测reduced-motion偏好而非验证整个Canvas动态已暂停、GIF仅头尾非完整解码。门户尚未新增上线后的精确字节及浏览器验证工作流；独立仓库既有push部署任务与has_pages=false不一致，未擅自启用Pages。两PR保留开放，未合并，先补全验证、审查并协调主线，避免上线缺乏证据及干扰已有门户PR。Gemini未执行；其余停止条件不变。
+
 ## 七、迭代管理原则
 
 1. 只把**核实过的结果**标成已完成；不能用「代码已写」代替「网站已上线」。
