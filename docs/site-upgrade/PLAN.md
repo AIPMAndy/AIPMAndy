@@ -1990,6 +1990,9 @@ GPT二审实际patch、原CSP与测试日志、候选截图，未执行Gemini独
 本轮无新增现金支出、强推、PDF修改或新全量品牌覆盖率；历史33重点PDF存在性33/33，Stage 6仍0/33。未执行Gemini独立审查（当前无可用连接），真机、辅助技术、人工高倍率PDF、FPS/INP/CLS、全站Apple视觉、逐条来源日期及全部仓库文档门禁仍未完成。不暂停循环。
 
 
+**v2.22 同轮追加核验：** 修复runner的精确新head `d0e3ebe197c2b6ac1ad399ccb71a3bffed3c25d9` 已触发[新CI #48593697229](https://github.com/AIPMAndy/FreeNAS/actions/runs/48593697229)，读job149320305349步骤：生成/回归/node检查均success，浏览器依赖安装in_progress，其余待执行；日志下载暂返回BlobNotFound，不提前宣称通过。实际读回门户 `sitemap-index.xml` blob cd2035008172df196cc57d0e48fc02291c22634d 不含FreeNAS字符串，待确认是否通过其他索引收录并协调门户PR后处理；英文README已含公司官网但尚无服务链接，列为文档后续待办。仍不合并、不暂停。
+
+
 ## 七、迭代管理原则
 
 1. 只把**核实过的结果**标成已完成；不能用「代码已写」代替「网站已上线」。
