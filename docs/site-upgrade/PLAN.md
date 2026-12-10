@@ -1,6 +1,6 @@
 # 星觉科技 · GitHub 知识网站升级作战计划
 
-> 版本 v2.22 · 2026-12-11（Asia/Shanghai）· 负责人：AI 酋长 Andy · 本计划即执行进度账本。
+> 版本 v2.23 · 2026-12-11（Asia/Shanghai）· 负责人：AI 酋长 Andy · 本计划即执行进度账本。
 
 ## 一、唯一目标
 
@@ -1992,6 +1992,18 @@ GPT二审实际patch、原CSP与测试日志、候选截图，未执行Gemini独
 
 **v2.22 同轮追加核验：** 修复runner的精确新head `d0e3ebe197c2b6ac1ad399ccb71a3bffed3c25d9` 已触发[新CI #48593697229](https://github.com/AIPMAndy/FreeNAS/actions/runs/48593697229)，读job149320305349步骤：生成/回归/node检查均success，浏览器依赖安装in_progress，其余待执行；日志下载暂返回BlobNotFound，不提前宣称通过。实际读回门户 `sitemap-index.xml` blob cd2035008172df196cc57d0e48fc02291c22634d 不含FreeNAS字符串，待确认是否通过其他索引收录并协调门户PR后处理；英文README已含公司官网但尚无服务链接，列为文档后续待办。仍不合并、不暂停。
 
+
+### 2026-12-11 · FreeNAS 真实截图复审与窄屏/搜索验收返工（v2.23）
+
+轮初主计划 main `d19213ff414b5865b04fc0b0a42e55a9749554e8` / blob `4828652b01d814cf51b9455ae9841dd360d105a6`。实际核对33行主表及33/33 main SHA，全部短SHA与v2.22轮初清单一致，未见逐站Stage 6 DONE或Andy明确排除。公开非归档非fork候选实时分页100/47（147，非网站数）；普通搜索结果仍缺About/Pages字段，全集文档门禁未签收。FreeNAS main `c03f9d27d63351fdb7eab7657d2d5041ddc39789`、仅开放PR #1，候选head/base核对无并行冲突；不重复修改FreeGIF等已交付的局部功能。
+
+| 对象 | 本轮真实增量及证据 | 状态与阻塞 |
+|---|---|---|
+| FreeNAS v2.22 精确候选 | [CI #48593697229](https://github.com/AIPMAndy/FreeNAS/actions/runs/48593697229) completed/success，实读job149320305349：45页构建及内链、12/12 unittest（10项归档安全）、6/6 Chromium 360/390/1280px × 深浅色、真实剪贴板/拒绝反馈及键盘断言通过；PR deploy/live jobs均skipped。实际下载[30张原始截图](https://github.com/AIPMAndy/FreeNAS/actions/runs/48593697229/artifacts/16428021494)，核对artifact head `d0e3ebe197c2b6ac1ad399ccb71a3bffed3c25d9`，复审12张首页、12张联系区、6张所谓document截图。 | 截图复审发现360px候选联系区标题被多行sticky header遮盖；窄屏首页标题末字孤行。更重要的是6张document截图仍为首页，原搜索回归只断言article可见，未排除首页命中，故不能据此声称独立正文导航已经验证。首页截图是视口而非全页。 |
+| 实际返工 | 在同一PR分支按当前blob SHA修改 `site/style.css`：[09f48e3](https://github.com/AIPMAndy/FreeNAS/commit/09f48e3ce029f2ca3e1ab4f28e812d47fe5953a6)，移动端多行header改为static、390px及以下标题字号1.9rem并平衡换行；桌面sticky保留。随后修改 `tests/browser_gate.py`：[40fa3da](https://github.com/AIPMAndy/FreeNAS/commit/40fa3dabf781f7cc953cc5fcd6982a5dcaf581a1)，要求通过真实键盘选择非首页搜索结果并精确断言目标URL，检查移动端footer顶部实际hit-test不被遮挡。GPT二审核对搜索键盘处理和旧测试失效原因；不修改原搜索排序、文档或归档工具。 | [PR #1](https://github.com/AIPMAndy/FreeNAS/pull/1) 新head `40fa3dabf781f7cc953cc5fcd6982a5dcaf581a1`、base不变、mergeable=true。新[CI #48662684318](https://github.com/AIPMAndy/FreeNAS/actions/runs/48662684318) 实读job149567484723截至读取in_progress，构建、回归和JS步骤success，浏览器安装中。新交互断言未实测，不宣称缺陷已验证修复，不合并。 |
+| 公网与文档 | 本轮独立读取[服务](https://metaver.vip/services)及[公司官网](https://www.a6no1.cn/)成功；[FreeNAS现网](https://aipmandy.github.io/FreeNAS/)仍无法通过独立网页读取（不等于404）。沿用v2.22已读权威生成器/README/MIT及无PDF链路结论；未更改About、英文README或门户索引，后续协调。 | 新候选尚无Pages部署、线上HTTP/SHA或公网浏览器证据；新截图复审后才考虑安全合并。完整全页、Apple级视觉、来源日期、主机根sitemap以及英文README待办仍在。 |
+
+本轮新增2个真实工程提交、0新增现金支出、无强推、无合并、无PDF修改。历史33重点PDF存在性33/33；Stage 6仍0/33；真机、辅助技术、人工高倍率PDF、FPS/INP/CLS、全集仓库文档门禁均未签收；Gemini独立审查未执行（无可用连接）。下一步先读取最新head的CI及真实截图，确认非首页搜索与窄屏遮挡修复、再按原门禁合并与公网逐文件/浏览器验收。不暂停循环。
 
 ## 七、迭代管理原则
 
