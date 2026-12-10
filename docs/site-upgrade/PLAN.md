@@ -1946,6 +1946,10 @@ GPT二审实际patch、原CSP与测试日志、候选截图，未执行Gemini独
 本轮无新增付费资源、强推、PDF修改或新全量品牌覆盖率。历史PDF存在性33/33；Stage 6仍0/33；完整暗色、SEO/GEO、真机、辅助技术、人工高倍率PDF、FPS/INP/CLS、全集文档门禁均未签收。门户最新main已变为7dbee7e，后续以实时SHA为准。不暂停循环。
 
 
+
+**v2.20 同轮最终公网交付证据（2026-12-10）**：门户精确main `7dbee7ebd35cc82a8ad8d9798120c48210cf8864` 的 [Pages #48471615224](https://github.com/AIPMAndy/AIPMAndy.github.io/actions/runs/48471615224) 和 [公网门禁 #48471616694](https://github.com/AIPMAndy/AIPMAndy.github.io/actions/runs/48471616694) 均 completed/success，实读deploy job148897033523成功与live job148896977530日志。真实HTTPS 6/6 URL HTTP200及精确字节一致：目录入口/index.html SHA-256 `98a84a82efea6f9cb2971d091c8834f9121b0cd076660abc97864de8b6ca3ea4`，robots.txt `fe1890f88bbd65c472d6bfadf3a60dba4954e7bf7809cf584996e009fbe2a1d7`，sitemap.xml `19af1971d2dd5c222a0de6dba04b8f1ce91d702320f0d6145be7dca21d947e4c`，llms.txt `86e2fa18d7cd7c1c2c1c5964e36d3a2ee9fdaa708b6a18bb50be911fd4c0478e`，assets/social-preview.png `396cc9d41febd6b6fa6be175511001b4e253632e85355ca86f651121cd7a5565`。真实公网 Chromium 6/6 三视口×深浅色、剪贴板成功/拒绝、键盘、无溢出、Canvas暂停恢复、16帧完整解码，以及并发字幕/FPS修改不改变原始GIF字节均PASS。实际下载[公网12张截图](https://github.com/AIPMAndy/AIPMAndy.github.io/actions/runs/48471616694/artifacts/16366676685)，核对精确main并复审全页总览和联系区细节，三视口品牌区及复制成功提示可见，主工作台仍不随系统暗色切换。**本次FreeGIF局部品牌/动效/导出竞态升级已完成真实公网交付**（[现网](https://aipmandy.github.io/FreeGIF/)），不等于Stage 6签收；独立Pages关闭导致其旧部署任务失败，不影响门户唯一真实发布，仍需修复该冗余工作流。未测真机/辅助技术/FPS/INP/CLS/人工PDF，Gemini未执行。下一轮不重复本次已验部分，按P0优先处理异步上传/重置竞态、独立仓库发布职责冲突或其余品牌缺项。不暂停循环。
+
+
 ## 七、迭代管理原则
 
 1. 只把**核实过的结果**标成已完成；不能用「代码已写」代替「网站已上线」。
