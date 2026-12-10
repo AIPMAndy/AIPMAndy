@@ -1964,6 +1964,10 @@ GPT二审实际patch、原CSP与测试日志、候选截图，未执行Gemini独
 本轮新增现金支出0，无PDF修改、强推、合并或新全量品牌覆盖率。历史PDF存在性33/33，不代表人工PDF验收；Stage 6仍0/33。Gemini独立审查未执行（无可用连接），完整Apple视觉、SEO/GEO、真机、辅助技术、高倍率人工PDF、FPS/INP/CLS及全集文档门禁仍未签收。下一步读精确双PR CI、实际截图及代码差异，安全合并后验证门户Pages与公网6 URL字节及浏览器门禁，随后转向其他P0；不暂停循环。
 
 
+
+**v2.21 同轮候选验收与合并实证（2026-12-10）**：两个精确head的[独立CI #48525081974](https://github.com/AIPMAndy/FreeGIF/actions/runs/48525081974) / [门户CI #48525092603](https://github.com/AIPMAndy/AIPMAndy.github.io/actions/runs/48525092603) 均completed/success。实际读取job149077570705/149077612413日志，两端各6组共12/12，既有16帧GIF完整解码、真实剪贴板、拒绝、键盘、视口及动效均PASS，新增360浅色真实PNG+受控解码顺序回归均明确输出“PASS upload race: latest selection wins, pending export blocked, failure preserves prior image, reset invalidates decode”，并通过导出快照字节/无自动滚动断言。实际下载与head匹配的[独立24张](https://github.com/AIPMAndy/FreeGIF/actions/runs/48525081974/artifacts/16395500054) / [门户24张](https://github.com/AIPMAndy/AIPMAndy.github.io/actions/runs/48525092603/artifacts/16393079125)，48张全页缩略总览与品牌区前后图已复审；未见新增整体布局回归，主工作台完整暗色仍不签收，图片加载状态未另留专用截图。合并前实查两个PR head/base未变化、mergeable=true、无review threads，按expected head SHA非强推squash合并，独立main [687f638](https://github.com/AIPMAndy/FreeGIF/commit/687f638c1354b9b75063e271ef8f68cfcbce5995)，门户main [c05d317](https://github.com/AIPMAndy/AIPMAndy.github.io/commit/c05d317b634f1fe25802628379527974f4563183)，两个main已读回一致。独立原部署任务[48525461137](https://github.com/AIPMAndy/FreeGIF/actions/runs/48525461137)截至读回queued，门户尚无新push workflow返回，未确认正式Pages/public 6 URL SHA/公网浏览器/公网截图，不宣称本次上线。其余门禁和不暂停条件保持不变。
+
+
 ## 七、迭代管理原则
 
 1. 只把**核实过的结果**标成已完成；不能用「代码已写」代替「网站已上线」。
