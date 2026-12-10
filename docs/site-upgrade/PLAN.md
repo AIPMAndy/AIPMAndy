@@ -1,6 +1,6 @@
 # 星觉科技 · GitHub 知识网站升级作战计划
 
-> 版本 v2.21 · 2026-12-10（Asia/Shanghai）· 负责人：AI 酋长 Andy · 本计划即执行进度账本。
+> 版本 v2.22 · 2026-12-11（Asia/Shanghai）· 负责人：AI 酋长 Andy · 本计划即执行进度账本。
 
 ## 一、唯一目标
 
@@ -1974,6 +1974,20 @@ GPT二审实际patch、原CSP与测试日志、候选截图，未执行Gemini独
 独立仓库旧push [#48525461137](https://github.com/AIPMAndy/FreeGIF/actions/runs/48525461137) completed/failure（实读job：静态验证及stage成功，Configure Pages失败，后续上传/部署skipped）。独立README与现网均明确门户为唯一发布源、独立Pages关闭；故实际提交 [3e512c4](https://github.com/AIPMAndy/FreeGIF/commit/3e512c419ba5d8c68531165e2cbb046213a14263) / [PR #4](https://github.com/AIPMAndy/FreeGIF/pull/4)，仅改.pages workflow（路径 `.github/workflows/pages.yml`），保留静态验证与可复现stage/cmp，新增PR触发，移除不必要Pages/ID token权限及重复发布步骤，不擅自启用独立Pages。候选[CI #48525756830](https://github.com/AIPMAndy/FreeGIF/actions/runs/48525756830) completed/success，实查job149079914733验证/stage通过，head/base及mergeable核对、无review threads，按expected head squash合并至 [213c676](https://github.com/AIPMAndy/FreeGIF/commit/213c676328e4988575df0d2617bf551c7290583b)，main与workflow blob `22cce74865c288c603a8819e085050cfe316bfab` 读回一致。新主线[CI #48525931185](https://github.com/AIPMAndy/FreeGIF/actions/runs/48525931185) 截至本次读取 completed/success，候选通过不代替主线最终结果；此次独立workflow变更不影响已验证的门户现网。
 
 本轮累计三个PR合并、60张真实候选/公网截图复审、18/18浏览器组合，0新增现金支出。未修改PDF、未重测全量品牌、未开展Gemini/真机/辅助技术/性能/人工高倍率PDF；历史PDF存在性33/33、Stage 6仍0/33。下一轮优先读取独立主线最终CI并转向FreeNAS权威生成器或其他无并行冲突的品牌P0，不重复FreeGIF已验部分，循环不暂停。
+
+
+
+### 2026-12-11 · FreeNAS 权威生成器的品牌与 SEO/P0 交互门禁（v2.22）
+
+轮初实读 v2.21 blob `18630a56873b056bf3be78e2f9acadff0c5b2cf5`，主表33行无逐站Stage 6 DONE或Andy明确排除。分批实读33/33 main SHA（按主表顺序）：b44a496c、0ef86679、11d85578、780a7d6f、5c47cdc2、215c242f、7371b1fc、d9bb1fff、796f72f5、71ab6359、d610e7e4、29ec96b7、952db989、b5edc800、0966a0e7、fb4a46c7、c48115d2、a102fc63、bc2c4f34、1209296b、75da1e41、f3c9ba6f、0cbeb263、1c758b86、93a4ee9c、e7ea60e5、9329538d、0f316b81、b67667cb、469ce63c、929c614d、c05d317b、3e864604。公开非归档非fork候选查询分页100/47（147，非网站数）；普通搜索结果缺About字段，但本轮已用真实GitHub REST单仓元数据读回FreeNAS description、homepage、12 topics、has_pages=true，全集尚未逐一读回。未重复改FreeGIF已验部分。
+
+| 对象 | 本轮真实增量及证据 | 状态与阻塞 |
+|---|---|---|
+| FreeNAS 审计 | public、push=true、main `c03f9d27d63351fdb7eab7657d2d5041ddc39789`，轮初无开放PR；[README](https://github.com/AIPMAndy/FreeNAS/blob/main/README.md)、MIT LICENSE、权威 scripts/build_site.py、site/app.js、site/style.css、tests/test_site.py、Pages workflow已实读；根index仅为本地引导页，不是发布权威。原main [Pages CI #46240862553](https://github.com/AIPMAndy/FreeNAS/actions/runs/46240862553) success；独立读取 [现网](https://aipmandy.github.io/FreeNAS/) 与项目robots未成功（不等于404）。原生成器已含双官网与微信，实际缺服务入口、JSON-LD及项目robots；sitemap首页index.html与canonical目录不一致；复制失败使用阻塞alert，快速重复复制可能使按钮文本状态残留，回顶部硬编码smooth。REST About与README定位一致，主页为上述Pages，topics含nas/backup/self-hosted等12项；不为改而改About/许可。 | 本轮以权威生成器为准，不将旧根页缺项误报为当前线上缺项；现网可见性仍待独立验证。实读树无PDF文件或PDF生成链路；FreeNAS不在原33重点PDF清单内，额外PDF需求/源文档范围待明确，不虚构PDF。 |
+| FreeNAS 候选源码 | 实际提交 [df3710e](https://github.com/AIPMAndy/FreeNAS/commit/df3710ec062cfe32dc135c77155869265791a496)，分支 site-upgrade/freenas-brand-20261211，[PR #1](https://github.com/AIPMAndy/FreeNAS/pull/1)，8文件。共享生成器为全站增加明确公司官网、已核实[服务入口](https://metaver.vip/services)、可选中微信文字、非模态真实复制反馈、44px触控、克制联系区、源文档链接和WebPage/TechArticle JSON-LD；不伪造事实核验日期；修正sitemap canonical并生成项目robots。保留原文档、搜索、归档工具及许可；增加全页静态验收、候选/基线三视口×深浅色Chromium、成功/拒绝剪贴板/焦点/搜索跳转、减少动态效果、部署后逐文件HTTP/SHA与公网浏览器工作流。 | 已实际提交并读回候选代码，未合并。GPT二审：复制状态采用最新请求序号，按钮文本不变化，失败不阻断；项目路径robots不能替代主机根robots，已读门户根robots源码Allow:/且指向根sitemap-index，尚未核验公网根文件及索引是否包含该站。局部联系区样式不等于全站Apple视觉完成。 |
+| CI 实际验证及返工 | [首次CI #48593546434](https://github.com/AIPMAndy/FreeNAS/actions/runs/48593546434) 实读job149319780803：生成45页、Markdown内链校验、12/12 unittest通过（含原归档安全10项、100玩法及全45页新增品牌/SEO/JSON-LD/sitemap测试）、node语法检查成功；浏览器安装失败日志明确为 Playwright不支持ubuntu26.04-x64。已实际使用分支最新blob SHA更新工作流，将runner固定ubuntu-24.04：[返工提交 d0e3ebe](https://github.com/AIPMAndy/FreeNAS/commit/d0e3ebe197c2b6ac1ad399ccb71a3bffed3c25d9)，读回3处runner设置正确。 | 首轮CI总体failure；截至写回新head未返回新的workflow run，未宣称Chromium通过、未下载或审查截图、未合并、未部署。下一步核对新head CI日志、前后截图及开放PR，按安全条件合并后核验实际公网全文件字节/浏览器。 |
+
+本轮无新增现金支出、强推、PDF修改或新全量品牌覆盖率；历史33重点PDF存在性33/33，Stage 6仍0/33。未执行Gemini独立审查（当前无可用连接），真机、辅助技术、人工高倍率PDF、FPS/INP/CLS、全站Apple视觉、逐条来源日期及全部仓库文档门禁仍未完成。不暂停循环。
 
 
 ## 七、迭代管理原则
