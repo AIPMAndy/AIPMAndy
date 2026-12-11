@@ -1,6 +1,6 @@
 # 星觉科技 · GitHub 知识网站升级作战计划
 
-> 版本 v2.26 · 2026-12-12（Asia/Shanghai）· 负责人：AI 酋长 Andy · 本计划即执行进度账本。
+> 版本 v2.27 · 2026-12-12（Asia/Shanghai）· 负责人：AI 酋长 Andy · 本计划即执行进度账本。
 
 ## 一、唯一目标
 
@@ -2040,6 +2040,19 @@ GPT二审实际patch、原CSP与测试日志、候选截图，未执行Gemini独
 | FreeNAS 合并 | 实查PR #2唯一开放、base与head未变、mergeable=true、无review threads，按expected head squash非强推合并[PR #2](https://github.com/AIPMAndy/FreeNAS/pull/2) 至[main 6722c92](https://github.com/AIPMAndy/FreeNAS/commit/6722c927266b472f4682b47694bb3635b0a1d7ba)，main和README.en.md（blob `afd533cf3a0ce0527b418a600081e1660124e987`）实际读回，确认19行新增内容存在。 | [主线 CI/Pages/live #48825600114](https://github.com/AIPMAndy/FreeNAS/actions/runs/48825600114) 最新实读build job150125858099 in_progress，构建/回归/JS已success、浏览器依赖安装中。未取得该SHA正式部署、53项公网字节或浏览器验收，不宣称英文新版上线。独立读取[现网](https://aipmandy.github.io/FreeNAS/)仍失败（非404证明），[服务入口](https://metaver.vip/services)实际可访问。 |
 
 本轮实际合并1个PR，下载复审30张候选/基线图；无新增付费资源、强推、PDF修改或新全量品牌覆盖率。历史33重点PDF存在性33/33，Stage 6仍0/33；FreeNAS非原33重点PDF站，无PDF生成链路。真机、辅助技术、高倍率人工PDF、性能指标、门户sitemap、全部适用仓库文档门禁及Gemini独立审查未完成。下一步优先精确主线CI/Pages/live读回与英文页专用验收，随后转其他未验P0品牌/任务缺陷；避免重复修改已验收部分。不暂停循环。
+
+
+### 2026-12-12 · FreeNAS 英文公网交付与语言语义、专页回归门禁（v2.27）
+
+轮初实读主计划 blob `4d9dd78a46365764a770ff20053fd3fef19a3354`，33行重点主表无逐站 Stage 6 DONE 或 Andy 明确排除；实际分批核对33/33 main SHA，与v2.22清单一致。公开非归档非fork仓库候选实时分页100/47（147，非网站数）；全集About/README/Pages门禁未完成。FreeNAS main `6722c927266b472f4682b47694bb3635b0a1d7ba`、公开且push=true、轮初无开放PR。FreeToken仍有两条开放PR、FreeAPI有四条外部投稿PR、FreeLaunch有开放文档PR，避让并行变更；不重复修改已验品牌功能。
+
+| 对象 | 本轮真实增量及证据 | 状态与阻塞 |
+|---|---|---|
+| FreeNAS 英文文档公网闭环 | 精确main [CI/Pages/live #48825600114](https://github.com/AIPMAndy/FreeNAS/actions/runs/48825600114) 的build 150125858099、deploy 150126402038、live 150126655054 均completed/success。实读日志45页构建/内链、12项回归、6/6候选Chromium；live 53/53 HTTPS HTTP200/SHA-256（含目录入口），6/6三视口×深浅色真实公网交互PASS。英文文档 [README.en.html](https://aipmandy.github.io/FreeNAS/README.en.html) HTTP200及SHA-256 `24fca7a36cdc5bc814d347d5d1df04eec117ce8e4b221056d1570dc7feafad58` 匹配。下载[公网artifact 16545280117](https://github.com/AIPMAndy/FreeNAS/actions/runs/48825600114/artifacts/16545280117)，head与main相同，实测ZIP SHA-256 `e6dfe4c70a6fb20ed74963cbb534f39cef57e34658f97256d29f077e01bcdf5c` 与metadata一致；实际复审18张首页/联系区/路线图截图。 | PR #2 英文内容已经真实部署，通用公网交互通过；旧测试未直接导航英文专页，不能将通用回归当英文专页视觉签收。独立外部网页工具及容器DNS仍不能读取该站（不等于404）；公司官网和服务页实际可独立读取。 |
+| 英文语言缺陷与专页回归 | 实读生成器发现英文正文被继承标记为中文，TechArticle的inLanguage也错误为zh-CN。基于精确主线新分支，实际修改 `scripts/build_site.py`、`tests/test_site.py`、`tests/browser_gate.py` 三文件；[语言修复 32daf50](https://github.com/AIPMAndy/FreeNAS/commit/32daf50c6ed7ee525b356fa28572952cdd9d04f5)、[静态测试 5c0466b](https://github.com/AIPMAndy/FreeNAS/commit/5c0466b242d564e268e3237d14163f41c2aff676)、[浏览器测试 84350a7](https://github.com/AIPMAndy/FreeNAS/commit/84350a74b57170c1133497db090e8ae30e3b84c8)；英文article lang=en及JSON-LD inLanguage=en，保留中文站壳与原内容；全页静态语言断言，真实点击知识地图英文入口、核对精确URL、构建命令、中文手册/服务链接、无横向溢出，保存英文整页前后及公网截图。GPT二审实际三文件patch，无搜索、归档或许可变更。 | [PR #3](https://github.com/AIPMAndy/FreeNAS/pull/3) 精确head [CI #48889047140](https://github.com/AIPMAndy/FreeNAS/actions/runs/48889047140) completed/success（build 150350469031、deploy/live skipped）；实读45页构建、12项单测、6/6原交互、6/6英文专页断言PASS。 |
+| 英文专页视觉与安全合并 | 实际下载[候选与基线artifact 16576585392](https://github.com/AIPMAndy/FreeNAS/actions/runs/48889047140/artifacts/16576585392)，head一致，ZIP SHA-256 `15115b8ac9269365f2202e60e97b424f4874dddfb8984f4a61a57acc8041df1f` 与metadata一致。解包42张（12张英文整页前后、24张首页/联系区前后、6张候选独立正文）；复审英文三视口深浅色、构建命令区及品牌区，4对移动英文整页、12对首页/联系区PNG字节一致，2对桌面英文页仅左侧导航状态区域像素有差异，未见正文回归。重新核对PR base/head、main未变、mergeable=true、无review threads后按expected head squash合并至[main 5ef6f27](https://github.com/AIPMAndy/FreeNAS/commit/5ef6f274ef7694c41e39e34e5e7b4e5338cfaaed)，main读回一致。 | [新主线 CI/Pages/live #48889401030](https://github.com/AIPMAndy/FreeNAS/actions/runs/48889401030) 最新读取build in_progress；尚未完成该SHA部署及英文专页公网浏览器、资源哈希验收，不宣称新语言修复已上线。英文正文语言修复不等于整站可访问性签收，中文导航/英文混合标签仍有完善空间。 |
+
+本轮实际完成上一轮英文文档公网交付、新增3个源码/测试提交、合并1个PR，下载复审18张公网图并复审候选英文整页，未新增付费资源、强推或PDF改动。历史33重点PDF存在性33/33，Stage 6仍0/33；FreeNAS非原33重点PDF站且无PDF链路。真机、辅助技术、高倍率人工PDF、FPS/INP/CLS、全站Apple级视觉、门户根sitemap、来源时效、全集文档与全量品牌门禁仍未签收；Gemini独立审查未执行（无可用连接）。下一步优先读新main CI/Pages/live、英文专页公网截图并核验精确SHA，随后转其他未验P0，不重复修改FreeNAS已验部分。不暂停循环。
 
 ## 七、迭代管理原则
 
