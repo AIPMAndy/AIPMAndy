@@ -1,6 +1,6 @@
 # 星觉科技 · GitHub 知识网站升级作战计划
 
-> 版本 v2.23 · 2026-12-11（Asia/Shanghai）· 负责人：AI 酋长 Andy · 本计划即执行进度账本。
+> 版本 v2.24 · 2026-12-11（Asia/Shanghai）· 负责人：AI 酋长 Andy · 本计划即执行进度账本。
 
 ## 一、唯一目标
 
@@ -2004,6 +2004,18 @@ GPT二审实际patch、原CSP与测试日志、候选截图，未执行Gemini独
 | 公网与文档 | 本轮独立读取[服务](https://metaver.vip/services)及[公司官网](https://www.a6no1.cn/)成功；[FreeNAS现网](https://aipmandy.github.io/FreeNAS/)仍无法通过独立网页读取（不等于404）。沿用v2.22已读权威生成器/README/MIT及无PDF链路结论；未更改About、英文README或门户索引，后续协调。 | 新候选尚无Pages部署、线上HTTP/SHA或公网浏览器证据；新截图复审后才考虑安全合并。完整全页、Apple级视觉、来源日期、主机根sitemap以及英文README待办仍在。 |
 
 本轮新增2个真实工程提交、0新增现金支出、无强推、无合并、无PDF修改。历史33重点PDF存在性33/33；Stage 6仍0/33；真机、辅助技术、人工高倍率PDF、FPS/INP/CLS、全集仓库文档门禁均未签收；Gemini独立审查未执行（无可用连接）。下一步先读取最新head的CI及真实截图，确认非首页搜索与窄屏遮挡修复、再按原门禁合并与公网逐文件/浏览器验收。不暂停循环。
+
+### 2026-12-11 · FreeNAS 候选返工通过及安全合并（v2.24）
+
+轮初实读主计划 blob `d5f8ab1d23acb5319369fd92546778349c061bbc`，主表33行，无逐站Stage 6 DONE或Andy明确排除；实时逐仓读取33/33 main SHA，短SHA与v2.22清单一致。公开非归档非fork候选分页100/47（147，非网站数），全集About/README/Pages门禁未完成。避让已验局部功能，不重复改FreeGIF。
+
+| 对象 | 本轮真实增量及证据 | 状态与阻塞 |
+|---|---|---|
+| FreeNAS候选 | 精确head `40fa3dabf781f7cc953cc5fcd6982a5dcaf581a1` 的[CI #48662684318](https://github.com/AIPMAndy/FreeNAS/actions/runs/48662684318) completed/success；实际读job149567484723日志：45页构建、12/12 unittest（含原10项归档安全）、6/6 Chromium 360/390/1280px × 深浅色、联系区复制成功/失败、键盘、搜索目标导航、视口断言PASS；PR deploy/live均skipped。 | 实际下载[30张原始截图](https://github.com/AIPMAndy/FreeNAS/actions/runs/48662684318/artifacts/16464675085)，artifact head与候选一致；复审12张首页、12张联系区、6张正文截图：360/390标题不再孤行，联系区标题未遮挡，6张正文均实际为项目路线图而非首页。截图为视口或元素，不是完整全页，不签收全站Apple视觉。 |
+| 安全合并 | GPT二审8文件PR patch，核对main仍 `c03f9d27d63351fdb7eab7657d2d5041ddc39789`、head未变、mergeable=true、无review threads；按expected head非强推squash合并[PR #1](https://github.com/AIPMAndy/FreeNAS/pull/1) 至[main d3390a4](https://github.com/AIPMAndy/FreeNAS/commit/d3390a411e742fa9031b1b7cc3ee6d8ee443a9f2)，main读回一致。 | [新main CI/Pages/live #48713915660](https://github.com/AIPMAndy/FreeNAS/actions/runs/48713915660) 首次读取queued，尚无正式部署、真实公网逐文件HTTP/SHA及浏览器证据。此次合并不等于上线。 |
+| 公网及文档 | 独立网页读取[服务入口](https://metaver.vip/services)成功，[FreeNAS现网](https://aipmandy.github.io/FreeNAS/)读取失败（不等于404）。沿用已核实权威生成器、MIT、无PDF链路结论，FreeNAS非原33重点PDF站。 | 完整全页视觉、英文README服务链接、根sitemap、逐条来源日期、全量品牌覆盖率待验；本轮未另改源码或PDF，未执行Gemini独立审查（无可用连接）。 |
+
+本轮实际合并1个PR、复审30张截图、0新增现金支出；历史PDF存在性33/33，Stage 6仍0/33。真机、辅助技术、高倍率人工PDF、FPS/INP/CLS与全集文档门禁未完成。下一步先读main CI/Pages/live实际结果与截图；若失败按日志最小返工，完成公网闭环再转向其他P0。不暂停循环。
 
 ## 七、迭代管理原则
 
