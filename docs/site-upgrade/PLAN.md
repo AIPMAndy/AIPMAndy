@@ -1,6 +1,6 @@
 # 星觉科技 · GitHub 知识网站升级作战计划
 
-> 版本 v2.27 · 2026-12-12（Asia/Shanghai）· 负责人：AI 酋长 Andy · 本计划即执行进度账本。
+> 版本 v2.28 · 2026-12-12（Asia/Shanghai）· 负责人：AI 酋长 Andy · 本计划即执行进度账本。
 
 ## 一、唯一目标
 
@@ -2052,7 +2052,21 @@ GPT二审实际patch、原CSP与测试日志、候选截图，未执行Gemini独
 | 英文语言缺陷与专页回归 | 实读生成器发现英文正文被继承标记为中文，TechArticle的inLanguage也错误为zh-CN。基于精确主线新分支，实际修改 `scripts/build_site.py`、`tests/test_site.py`、`tests/browser_gate.py` 三文件；[语言修复 32daf50](https://github.com/AIPMAndy/FreeNAS/commit/32daf50c6ed7ee525b356fa28572952cdd9d04f5)、[静态测试 5c0466b](https://github.com/AIPMAndy/FreeNAS/commit/5c0466b242d564e268e3237d14163f41c2aff676)、[浏览器测试 84350a7](https://github.com/AIPMAndy/FreeNAS/commit/84350a74b57170c1133497db090e8ae30e3b84c8)；英文article lang=en及JSON-LD inLanguage=en，保留中文站壳与原内容；全页静态语言断言，真实点击知识地图英文入口、核对精确URL、构建命令、中文手册/服务链接、无横向溢出，保存英文整页前后及公网截图。GPT二审实际三文件patch，无搜索、归档或许可变更。 | [PR #3](https://github.com/AIPMAndy/FreeNAS/pull/3) 精确head [CI #48889047140](https://github.com/AIPMAndy/FreeNAS/actions/runs/48889047140) completed/success（build 150350469031、deploy/live skipped）；实读45页构建、12项单测、6/6原交互、6/6英文专页断言PASS。 |
 | 英文专页视觉与安全合并 | 实际下载[候选与基线artifact 16576585392](https://github.com/AIPMAndy/FreeNAS/actions/runs/48889047140/artifacts/16576585392)，head一致，ZIP SHA-256 `15115b8ac9269365f2202e60e97b424f4874dddfb8984f4a61a57acc8041df1f` 与metadata一致。解包42张（12张英文整页前后、24张首页/联系区前后、6张候选独立正文）；复审英文三视口深浅色、构建命令区及品牌区，4对移动英文整页、12对首页/联系区PNG字节一致，2对桌面英文页仅左侧导航状态区域像素有差异，未见正文回归。重新核对PR base/head、main未变、mergeable=true、无review threads后按expected head squash合并至[main 5ef6f27](https://github.com/AIPMAndy/FreeNAS/commit/5ef6f274ef7694c41e39e34e5e7b4e5338cfaaed)，main读回一致。 | [新主线 CI/Pages/live #48889401030](https://github.com/AIPMAndy/FreeNAS/actions/runs/48889401030) 最新读取build in_progress；尚未完成该SHA部署及英文专页公网浏览器、资源哈希验收，不宣称新语言修复已上线。英文正文语言修复不等于整站可访问性签收，中文导航/英文混合标签仍有完善空间。 |
 
+**2026-12-12 一次性验收交接结清（PR #3）**：精确 main `5ef6f274ef7694c41e39e34e5e7b4e5338cfaaed`，[CI/Pages/live #48889401030](https://github.com/AIPMAndy/FreeNAS/actions/runs/48889401030) 的 build 150351698720、deploy 150352144022、live 150352330271 均 completed/success；实际读 live 日志确认 45 页构建、[英文手册](https://aipmandy.github.io/FreeNAS/README.en.html) HTTP 200 / SHA-256 `6ad12cbf77779309c2e2c8935fc8a70bdcc5a63780aa4e0c16ffab5de8c11acd`，6/6 英文 article lang=en、导航、构建命令、视口检查通过；[子 sitemap](https://aipmandy.github.io/FreeNAS/sitemap.xml) HTTP 200 / SHA-256 `0ab56bdd42e85ddbd6b682eec68b41fbac0eefe501c398b4d9c4ccfe6f02f9f9`。Andy 交接另提供匿名独立复核结果：英文页 JSON-LD inLanguage=en、自指 canonical、中文站壳 lang=zh-CN，子 sitemap 45 条含英文手册；本轮 web 独立读取仍失败（非404证明），不冒称重复独立验收。仅结清该修复的公网交付；未重跑 FreeNAS 部署，不计作新版视觉、真机、PDF 人工 QA、Stage 6 或工厂 P8。门户根索引缺项另见 v2.28。
+
 本轮实际完成上一轮英文文档公网交付、新增3个源码/测试提交、合并1个PR，下载复审18张公网图并复审候选英文整页，未新增付费资源、强推或PDF改动。历史33重点PDF存在性33/33，Stage 6仍0/33；FreeNAS非原33重点PDF站且无PDF链路。真机、辅助技术、高倍率人工PDF、FPS/INP/CLS、全站Apple级视觉、门户根sitemap、来源时效、全集文档与全量品牌门禁仍未签收；Gemini独立审查未执行（无可用连接）。下一步优先读新main CI/Pages/live、英文专页公网截图并核验精确SHA，随后转其他未验P0，不重复修改FreeNAS已验部分。不暂停循环。
+
+### 2026-12-12 · 门户 FreeNAS 子 sitemap 收录与真实公网 XML 门禁（v2.28）
+
+轮初实时读主计划 blob `fce47408a3d5c2579b3ddd3ff67c852045b4f16f`，重点主表33行，无逐站 Stage 6 DONE 或 Andy 明确排除；实际逐仓读取33/33 main SHA。公开非归档非fork候选分页100/47（147，非网站数），全集文档门禁仍未签收。FreeNAS 主线仍为 `5ef6f274ef7694c41e39e34e5e7b4e5338cfaaed`，旧交接已在 v2.27 原记录结清，不重跑其部署。门户 main 原 `c05d317b634f1fe25802628379527974f4563183`，公开且push=true；实读并行 PR #9（目录/PDF）和 #11（FreeDesign）的全部变更文件，均未触及本轮三个路径，避让其业务内容，不合并他人PR。
+
+| 对象 | 本轮真实增量及证据 | 状态与阻塞 |
+|---|---|---|
+| 门户 sitemap 权威源 | 实读根 `sitemap-index.xml`（blob `cd2035008172df196cc57d0e48fc02291c22634d`）71条，缺 FreeNAS；检查历史提交 b890baa、a992bbe、scripts/ 和现有工作流，确认为直接维护的聚合XML，目录PDF生成器另以 index.html ItemList 为源，不改目录/PDF。安全分支提交 [74bd852](https://github.com/AIPMAndy/AIPMAndy.github.io/commit/74bd8524dc83d8d116595ff309d98def15d8e1ea)，追加精确 `https://aipmandy.github.io/FreeNAS/sitemap.xml` 一次；原71条及顺序不变，72条唯一。 | XML-only，不改任何页面UI、工具、品牌、PDF或许可证；不伪造本轮视觉/真机验收。 |
+| 防回归与发布门禁 | [1341531](https://github.com/AIPMAndy/AIPMAndy.github.io/commit/1341531950f281fb342b69456a534819d5aa8494) 扩展 `scripts/verify_portal_live.py`：使用 XML 命名空间解析、URL 去重、FreeNAS 精确一次、主线匿名HTTP及根索引SHA-256、子图HTTP200/英文手册唯一性；[9ca6e3d](https://github.com/AIPMAndy/AIPMAndy.github.io/commit/9ca6e3d8a62c0641b9191eabfc1367388ee116e9) 更新现有 `.github/workflows/portal-live.yml` 触发路径和PR XML静态门禁，保留原六文件及PDF字节校验（现七文件+子图）。GPT二审真实源码：不改变Pages设置、站点UI或PDF；主线全局门禁可能受既有PDF/其他资源不一致影响，需按实际日志判定。 | [PR #14](https://github.com/AIPMAndy/AIPMAndy.github.io/pull/14) 精确head `9ca6e3d8a62c0641b9191eabfc1367388ee116e9` [CI #48930641573](https://github.com/AIPMAndy/AIPMAndy.github.io/actions/runs/48930641573) validate-sitemap-index completed/success，job150491785218实读日志 PASS: 72 unique child sitemaps; FreeNAS occurs once；PR live按设计跳过。 |
+| 安全合并及待上线验收 | 再次确认 main/base 不变、head一致、mergeable=true、无review threads，按expected head squash合并至 [7d2e721](https://github.com/AIPMAndy/AIPMAndy.github.io/commit/7d2e7216ae98511f972c945c6f95aeb3f0068ac2)。main实际读回为该SHA、根XML blob `1a6dc58f1b705d4203c9dae75e30e731687f8614`，72条/FreeNAS精确1次。 | [Pages #48930685822](https://github.com/AIPMAndy/AIPMAndy.github.io/actions/runs/48930685822) 与[主线真实公网门禁 #48930687295](https://github.com/AIPMAndy/AIPMAndy.github.io/actions/runs/48930687295) 最新实读 in_progress；[根公网 XML](https://aipmandy.github.io/sitemap-index.xml) 独立web读取失败，不宣称正式上线。下一步读部署和匿名公网XML精确一次、旧条目保留及HTTP/SHA结果，不重复开工。 |
+
+本轮实际3个候选提交、1个PR安全合并，无强推、无新增付费资源、无PDF或视觉源码改动。未执行新页面浏览器截图、真机、辅助技术、高倍率人工PDF、FPS/INP/CLS或Gemini独立审查（无可用连接）；未做Search Console查询、提交或Google索引核验。历史33重点PDF存在性33/33，Stage 6仍0/33，不暂停循环。下一轮先确认门户真实部署和公网索引，再转向其他P0品牌/任务缺陷，不重复改FreeNAS已验部分。
 
 ## 七、迭代管理原则
 
