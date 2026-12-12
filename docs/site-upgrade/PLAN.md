@@ -1,6 +1,6 @@
 # 星觉科技 · GitHub 知识网站升级作战计划
 
-> 版本 v2.28 · 2026-12-12（Asia/Shanghai）· 负责人：AI 酋长 Andy · 本计划即执行进度账本。
+> 版本 v2.29 · 2026-12-12（Asia/Shanghai）· 负责人：AI 酋长 Andy · 本计划即执行进度账本。
 
 ## 一、唯一目标
 
@@ -2067,6 +2067,18 @@ GPT二审实际patch、原CSP与测试日志、候选截图，未执行Gemini独
 | 安全合并及待上线验收 | 再次确认 main/base 不变、head一致、mergeable=true、无review threads，按expected head squash合并至 [7d2e721](https://github.com/AIPMAndy/AIPMAndy.github.io/commit/7d2e7216ae98511f972c945c6f95aeb3f0068ac2)。main实际读回为该SHA、根XML blob `1a6dc58f1b705d4203c9dae75e30e731687f8614`，72条/FreeNAS精确1次。 | [Pages #48930685822](https://github.com/AIPMAndy/AIPMAndy.github.io/actions/runs/48930685822) 与[主线真实公网门禁 #48930687295](https://github.com/AIPMAndy/AIPMAndy.github.io/actions/runs/48930687295) 均已 completed/success（Pages build 150491937678 / deploy 150491990374；live validate 150491937876 / verify-live 150492018464）。实读 2026-12-12 04:26:32 UTC 主线匿名 HTTPS 日志 `PASS: actual Pages verified with 7 exact SHA-256 matches`；实际执行脚本对[根公网 XML](https://aipmandy.github.io/sitemap-index.xml) 的字节与72条候选一致性、FreeNAS精确1次、[子图](https://aipmandy.github.io/FreeNAS/sitemap.xml) HTTP200与英文手册精确1次均为硬断言，全部通过。原六文件（含PDF）字节门禁仍通过。[公网机器证据artifact 16598286312](https://github.com/AIPMAndy/AIPMAndy.github.io/actions/runs/48930687295/artifacts/16598286312) 上传成功（metadata digest sha256:926e2a7ace571da96e5b6444447982f3a12b00d843e067fc48623baa0de4ebf9，未下载解包）。独立web读取仍受限，使用真实CI匿名公网证据结清该XML发布，不冒充新UI浏览器、搜索引擎收录或全站最终验收。 |
 
 本轮实际3个候选提交、1个PR安全合并，无强推、无新增付费资源、无PDF或视觉源码改动。未执行新页面浏览器截图、真机、辅助技术、高倍率人工PDF、FPS/INP/CLS或Gemini独立审查（无可用连接）；未做Search Console查询、提交或Google索引核验。历史33重点PDF存在性33/33，Stage 6仍0/33，不暂停循环。门户XML实际部署与匿名公网索引已验收；下一轮转向其他P0品牌/任务缺陷，不重复改FreeNAS已验部分或根索引。
+
+### 2026-12-12 · FreeKit 双语子 sitemap 门户收录候选与安全合并（v2.29）
+
+轮初实时主计划 blob `c344937c33323dc2dbba23ca3fb116f9617e8aeb`，主表33行无逐站 Stage 6 DONE 或 Andy 明确排除；逐仓读取33/33 main SHA（含门户）。公开候选分页100/48，148个唯一仓库（较上轮候选数+1，非网站数，未完成全集About/README/Pages审核）。FreeNAS v2.27交接已在原记录结清，不重跑。门户轮初 main `7d2e7216ae98511f972c945c6f95aeb3f0068ac2`，public、push=true；PR #9 和 #11 实读变更文件与本轮两个路径不相交，不修改或合并他人PR。
+
+| 对象 | 本轮真实增量及证据 | 状态与阻塞 |
+|---|---|---|
+| FreeKit 交接 | 实读 FreeKit main `8e19908fa2305d2266ac8b2c83f2264904fc6275`、[原部署 #48932264767](https://github.com/AIPMAndy/FreeKit/actions/runs/48932264767) build/deploy/report-build-status 全部 completed/success。精确提交的 [sitemap.xml](https://github.com/AIPMAndy/FreeKit/blob/8e19908fa2305d2266ac8b2c83f2264904fc6275/sitemap.xml) blob `365bed141fc493be5f47e9b4ca6cc449c1b7a6ab` 确为两个 canonical：/FreeKit/ 与 /FreeKit/en/，含双语 alternate。 | 独立 web 读取两个公网 XML 失败、容器 DNS 无法解析（不等于404）；未重复部署 FreeKit。 |
+| 门户索引与测试 | 原权威根 XML 72条，FreeNAS一次、FreeKit缺项。安全分支 [7c93c6d](https://github.com/AIPMAndy/AIPMAndy.github.io/commit/7c93c6d0d84cfb7d62d06edd1bc02783c51d8f04) 仅在 FreeMacOn 前加入 FreeKit 子图。实际比较原72条的完整顺序和候选73条唯一性；[c74c40e](https://github.com/AIPMAndy/AIPMAndy.github.io/commit/c74c40eb80084ad8c109afc113fc64dd44cd23dd) 扩展既有 verify_portal_live.py，增加 FreeKit 唯一性、匿名无查询参数根 XML 精确 SHA-256、FreeKit 子图 HTTP200 与两个唯一 canonical 的硬断言，保留 FreeNAS 与原7文件含PDF门禁。两文件候选已读回，GPT二审无UI/内容/许可/PDF变更。 | [PR #15](https://github.com/AIPMAndy/AIPMAndy.github.io/pull/15) 精确 head [CI #48963372321](https://github.com/AIPMAndy/AIPMAndy.github.io/actions/runs/48963372321) validate-sitemap-index job150597519339 completed/success；实读日志 PASS: 73 unique child sitemaps; FreeNAS and FreeKit each occur once。PR live 按设计跳过。 |
+| 安全合并 | 再核对 base/head、main未变、mergeable=true、无review threads，expected head squash 合并至 [8d1f349](https://github.com/AIPMAndy/AIPMAndy.github.io/commit/8d1f3494328c71d4b4078dc0c79a93539871921e)，main 与根 XML blob `b5ba7624a7f203070081598ee514c41c5761d325` 读回一致（73条）。 | [主线公网门禁 #48963407059](https://github.com/AIPMAndy/AIPMAndy.github.io/actions/runs/48963407059) 最新读取 validate-sitemap-index completed/success，verify-live in_progress；正式 Pages 部署和匿名无查询根 XML 字节、FreeKit 子图公网精确两个URL仍待证据。不能宣称上线。 |
+
+本轮2个真实候选提交、1个PR合并，无强推、无新增付费资源、无 FreeKit 重复部署、无 UI 或 PDF 改动。历史33重点PDF存在性33/33（本轮未逐个重验PDF），Stage 6仍0/33；未进行新浏览器截图、真机、辅助技术、人工高倍率PDF、FPS/INP/CLS、Gemini独立审查或Search Console操作；新全集文档与品牌覆盖率未核定。硬门禁继续，下一轮只读精确主线 Pages/live 结果，成功则结清 FreeKit 门户交接，不重复改根索引；之后转其他未验P0。未暂停循环。
 
 ## 七、迭代管理原则
 
