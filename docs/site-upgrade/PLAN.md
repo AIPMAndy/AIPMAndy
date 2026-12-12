@@ -1,6 +1,6 @@
 # 星觉科技 · GitHub 知识网站升级作战计划
 
-> 版本 v2.30 · 2026-12-13（Asia/Shanghai）· 负责人：AI 酋长 Andy · 本计划即执行进度账本。
+> 版本 v2.31 · 2026-12-13（Asia/Shanghai）· 负责人：AI 酋长 Andy · 本计划即执行进度账本。
 
 ## 一、唯一目标
 
@@ -2092,6 +2092,19 @@ GPT二审实际patch、原CSP与测试日志、候选截图，未执行Gemini独
 | how-to-get-offer：候选 | [PR #5](https://github.com/AIPMAndy/how-to-get-offer/pull/5) 已创建，base及head准确，三个文件、41增2删；精确候选 [CI #48997833130](https://github.com/AIPMAndy/how-to-get-offer/actions/runs/48997833130) 最新completed/success，[浏览器 #48997833141](https://github.com/AIPMAndy/how-to-get-offer/actions/runs/48997833141) in_progress。 | 尚未合并，未取得候选截图/真实新浏览器结果/Pages公网交付。测试包含模拟一次读取失败、原始记录字节不变、草稿可导出、警告可见、六组合溢出及截图。待实际测试和截图复审；未做真机、辅助技术、性能或人工PDF验收。 |
 
 本轮实际新增3个候选提交、1个开放PR；未强推、未改PDF、无新增付费资源。历史PDF存在性33/33（本轮未重验全部PDF）；Stage 6仍0/33。About写入及全集元数据、Gemini独立审查、全部适用站点完整Apple视觉、真人手机、辅助技术、高倍率人工PDF及FPS/INP/CLS仍未签收；未做Search Console。下一步优先PR #5的精确CI/截图、合并与正式公网字节/交互验收，然后其他未验P0；不重复改FreeKit门户索引，不暂停循环。
+
+
+### 2026-12-13 · 社招 Offer 首屏存储警告与直接草稿导出（v2.31）
+
+轮初唯一计划 blob `3556c4ed020e10e58ff04a5750bd92938342ee5e`，33个重点行无Stage 6 DONE或Andy明确排除；分三批实际读取33/33 main SHA（按主表顺序短SHA）：120d40ae、371983cf、316b83ee、150a1a4c、d6bd8538、8e6e427c、71ab4bf0、ddc929f7、743402ae、ab8d85b5、d610e7e4、ca51bad6、6ad7aa28、a35d246a、05d7f6ba、1865b7be、96ce5bf2、6fbe3ac7、8cb006f3、0ee26f00、d237757c、7a44887c、fc3de3ee、068c292f、b4d947f9、4c7aa769、b5b1208f、9b1494c3、84c2d786、b3a90b5c、5eb137ec、fdd3db37、fc03aeab。公开仓库分页100/68，168个唯一可访问仓库，152个自有公开非归档候选（此接口缺fork字段，不能认作已确认非fork或网站数）。FreeNAS及FreeKit旧交接已有v2.27–2.30记录，不重复修改或部署；本轮独立web读门户XML仍不可用，不重新宣称验证。
+
+| 对象 | 本轮真实增量及证据 | 状态与阻塞 |
+|---|---|---|
+| Offer 上轮候选数据保护 | [PR #5](https://github.com/AIPMAndy/how-to-get-offer/pull/5) 原head `82b69e8f1f6762c3f26a935bd77ccf120b198072`，base `120d40ae9e2a421952d7a625fd50419666158c39`，实查唯一开放PR、无review threads、mergeable=true。原[静态 CI](https://github.com/AIPMAndy/how-to-get-offer/actions/runs/48997833130)与[浏览器 CI](https://github.com/AIPMAndy/how-to-get-offer/actions/runs/48997833141)均success；实读browser job150707179220日志，原三视口任务/持久化/CSV/XSS/布局通过，2组损坏数据恢复通过，新增6组初始读取失败、原始数据字节不变和草稿导出通过。下载[原截图artifact 16626423531](https://github.com/AIPMAndy/how-to-get-offer/actions/runs/48997833141/artifacts/16626423531)，head一致，ZIP实测sha256 `0728ce17ac72e7000849102e4e8ddc83f686e0fbad740e8f1cfca835a86ca5f4` 与metadata一致，含12张PNG。 | 实际复审候选首页和三视口故障警告区域：警告在100项任务后，360/390px位于约18700px、1280px约9720px，初始视口不可见，用户可能在不知草稿未保存时继续编辑；三对深浅色故障PNG字节完全相同，不能据此签收暗色主题。未将该候选合并；原始截图是旧候选而非公网或新候选。 |
+| Offer 首屏警告返工 | 重新核对main/base/head未变，公开非归档自有非fork、push=true；精确head上原子提交[1041454](https://github.com/AIPMAndy/how-to-get-offer/commit/104145433d59c0f8d8d2428f9fcb54ff70ed0e8f)，非强推且expected head更新既有PR #5。修改权威 `assets/cover.html.in`、`build.py`、`assets/app.js`、生成 `index.html`、`tests/browser_smoke.py`：警告移动至主内容顶部，仅异常显示；明确读取失败时仅草稿、不能覆盖旧数据或自动保存；中英提示和直接JSON导出复用原下载逻辑；保持异常原始数据下载及显式替换确认。新增6组首屏警告完整位置断言、截图、键盘Enter直接下载和原数据不变检查；GPT复核真实PR patch（总5文件59增8删）。 | 新[静态CI #49034448721](https://github.com/AIPMAndy/how-to-get-offer/actions/runs/49034448721) completed/success，build、unittest、生成文件git diff均success；[浏览器 #49034448740](https://github.com/AIPMAndy/how-to-get-offer/actions/runs/49034448740) 最后实读job150825857637 in_progress，依赖安装通过、浏览器交互执行中。新候选截图、正式合并、部署、精确公网字节与交互仍未取得，不宣称上线。 |
+| Offer 门面与当前公网 | 实读REST仓库元数据：description有实际求职六阶段与模板定位，homepage为[真实站点](https://aipmandy.github.io/how-to-get-offer/)，has_pages=true，11个相关topics；现网独立网页读取成功，既有微信AIPMAndy、个人/公司官网与服务入口可见于解析内容。原README/许可及PDF源链路已有上轮记录，本轮不修改PDF、不重复补About。 | 解析文本不等同新候选真实浏览器验收；保留历史82页PDF状态，未重验人工高倍率PDF及品牌复制交互；集合文档门禁仍未签收。 |
+
+本轮实际新提交1个，延续原PR；旧候选浏览器测试与截图复审完成，发现P0交互缺陷并返工。未新增付费资源或强推；历史PDF存在性33/33（本轮未逐个重验），Stage 6仍0/33。完整Apple级视觉、系统暗色真实样式、跨标签页竞争、真机、辅助技术、FPS/INP/CLS、人工PDF、全集仓库文档仍待验；Gemini无可用工具，未独立审查。下一步读新head浏览器CI与首屏截图，符合门禁才合并、验证正式Pages及线上资源与交互；不重做已结清门户索引，不暂停循环。
 
 ## 七、迭代管理原则
 
