@@ -1,6 +1,6 @@
 # 星觉科技 · GitHub 知识网站升级作战计划
 
-> 版本 v2.29 · 2026-12-12（Asia/Shanghai）· 负责人：AI 酋长 Andy · 本计划即执行进度账本。
+> 版本 v2.30 · 2026-12-13（Asia/Shanghai）· 负责人：AI 酋长 Andy · 本计划即执行进度账本。
 
 ## 一、唯一目标
 
@@ -2079,6 +2079,19 @@ GPT二审实际patch、原CSP与测试日志、候选截图，未执行Gemini独
 | 安全合并 | 再核对 base/head、main未变、mergeable=true、无review threads，expected head squash 合并至 [8d1f349](https://github.com/AIPMAndy/AIPMAndy.github.io/commit/8d1f3494328c71d4b4078dc0c79a93539871921e)，main 与根 XML blob `b5ba7624a7f203070081598ee514c41c5761d325` 读回一致（73条）。 | [主线公网门禁 #48963407059](https://github.com/AIPMAndy/AIPMAndy.github.io/actions/runs/48963407059) 最新读取 validate-sitemap-index completed/success，verify-live in_progress；正式 Pages 部署和匿名无查询根 XML 字节、FreeKit 子图公网精确两个URL仍待证据。不能宣称上线。 |
 
 本轮2个真实候选提交、1个PR合并，无强推、无新增付费资源、无 FreeKit 重复部署、无 UI 或 PDF 改动。历史33重点PDF存在性33/33（本轮未逐个重验PDF），Stage 6仍0/33；未进行新浏览器截图、真机、辅助技术、人工高倍率PDF、FPS/INP/CLS、Gemini独立审查或Search Console操作；新全集文档与品牌覆盖率未核定。硬门禁继续，下一轮只读精确主线 Pages/live 结果，成功则结清 FreeKit 门户交接，不重复改根索引；之后转其他未验P0。未暂停循环。
+
+
+### 2026-12-13 · FreeKit 门户索引验收结清与社招 Offer 工具 P0 数据保护（v2.30）
+
+轮初实读唯一主计划 blob `e1ab4755e0720bfe7bc2a7826d9204a414dc6792`，重点主表33行无逐站 Stage 6 DONE 或 Andy 明确排除。分批实际读取33/33 main SHA，按主表顺序短SHA：120d40ae、371983cf、316b83ee、150a1a4c、d6bd8538、32d32bd2、c81809ca、d5459dae、6090c727、4ba6adc0、d610e7e4、bc44a7ec、b5a0c493、a35d246a、6a4d3368、1865b7be、96ce5bf2、6fbe3ac7、8cb006f3、0ee26f00、d237757c、7a44887c、fc3de3ee、14024c54、3734c86b、d1677d2a、b5b1208f、9b1494c3、84c2d786、b3a90b5c、5eb137ec、8888e6e6、fc03aeab。大量主线已有其他任务更新，不依据旧SHA写入。公开非归档非fork候选分页100/49，149唯一公开非归档候选（+1，非网站数）；连接器元数据仍缺About description/homepage/topics/has_pages，全集门禁未完成。
+
+| 对象 | 本轮真实增量及证据 | 状态与阻塞 |
+|---|---|---|
+| FreeKit 门户索引交接 | 精确旧主线 `8d1f3494328c71d4b4078dc0c79a93539871921e` 的[主线公网门禁 #48963407059](https://github.com/AIPMAndy/AIPMAndy.github.io/actions/runs/48963407059) 两个job均completed/success；实读verify-live job150597695946日志 2026-12-12T10:29:52Z `PASS: actual Pages verified with 7 exact SHA-256 matches`。实际读取该SHA的验证脚本，确认匿名无查询根XML精确字节、FreeNAS/FreeKit各一次、FreeKit子图HTTP200且恰含中英文两个canonical均为硬断言；[机器证据artifact 16612102217](https://github.com/AIPMAndy/AIPMAndy.github.io/actions/runs/48963407059/artifacts/16612102217) head吻合，digest sha256:caeb24b9a4772bb222302cf5f051ff8b3030ee4e1bed43e8c9ad87eeae341826，未下载解包。当前门户main `8888e6e68e56454f83343206de36b7f02d0c923c` 的根XML blob仍为`b5ba7624a7f203070081598ee514c41c5761d325`，73条、两项各一次。 | 结清v2.29 XML公网机器验收；独立web读取两份公网XML失败，未取得独立Pages部署run记录或新的独立匿名读取，不冒称已完成该额外验收。未重复修改根索引或部署FreeKit/FreeNAS；不推断Google收录。 |
+| how-to-get-offer：P0 数据保护 | 当前公开main `120d40ae9e2a421952d7a625fd50419666158c39`，push=true，轮初与开PR前无开放PR。实读 README、MIT LICENSE、build.py、assets/app.js、index.html、tests/browser_smoke.py、pdf/edition.json；[实际公网](https://aipmandy.github.io/how-to-get-offer/)正文可读，微信、双官网及服务入口已有，不重复改品牌。发现初始localStorage.getItem抛错时safeLoad返回空记录，后续正常编辑的save未检查readFailed；若写权限恢复可静默覆盖原有岗位和任务。实际建精确main分支，修改权威JS [91ee9c9](https://github.com/AIPMAndy/how-to-get-offer/commit/91ee9c911ec2028dec7f823b5361b106e9be6695)，同步内嵌同一逻辑的离线生成页 [d76f5ae](https://github.com/AIPMAndy/how-to-get-offer/commit/d76f5ae9ae4e93ecdd25c721946cc185741d14df)，增加6组三视口×深浅色回归 [82b69e8](https://github.com/AIPMAndy/how-to-get-offer/commit/82b69e8f1f6762c3f26a935bd77ccf120b198072)。 | 普通写入在初始读取失败时拒绝覆盖，继续现有警告和手动草稿JSON导出；显式确认的导入及损坏记录恢复语义保留。GPT复核实际源逻辑及候选改动，保留100任务、工资比较、原有品牌与PDF；未声称本次新增视觉重构或防止所有多标签竞态。 |
+| how-to-get-offer：候选 | [PR #5](https://github.com/AIPMAndy/how-to-get-offer/pull/5) 已创建，base及head准确，三个文件、41增2删；精确候选 [CI #48997833130](https://github.com/AIPMAndy/how-to-get-offer/actions/runs/48997833130) 最新completed/success，[浏览器 #48997833141](https://github.com/AIPMAndy/how-to-get-offer/actions/runs/48997833141) in_progress。 | 尚未合并，未取得候选截图/真实新浏览器结果/Pages公网交付。测试包含模拟一次读取失败、原始记录字节不变、草稿可导出、警告可见、六组合溢出及截图。待实际测试和截图复审；未做真机、辅助技术、性能或人工PDF验收。 |
+
+本轮实际新增3个候选提交、1个开放PR；未强推、未改PDF、无新增付费资源。历史PDF存在性33/33（本轮未重验全部PDF）；Stage 6仍0/33。About写入及全集元数据、Gemini独立审查、全部适用站点完整Apple视觉、真人手机、辅助技术、高倍率人工PDF及FPS/INP/CLS仍未签收；未做Search Console。下一步优先PR #5的精确CI/截图、合并与正式公网字节/交互验收，然后其他未验P0；不重复改FreeKit门户索引，不暂停循环。
 
 ## 七、迭代管理原则
 
