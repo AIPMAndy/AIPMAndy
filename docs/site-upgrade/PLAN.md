@@ -1,6 +1,6 @@
 # 星觉科技 · GitHub 知识网站升级作战计划
 
-> 版本 v2.31 · 2026-12-13（Asia/Shanghai）· 负责人：AI 酋长 Andy · 本计划即执行进度账本。
+> 版本 v2.32 · 2026-12-13（Asia/Shanghai）· 负责人：AI 酋长 Andy · 本计划即执行进度账本。
 
 ## 一、唯一目标
 
@@ -2105,6 +2105,18 @@ GPT二审实际patch、原CSP与测试日志、候选截图，未执行Gemini独
 | Offer 门面与当前公网 | 实读REST仓库元数据：description有实际求职六阶段与模板定位，homepage为[真实站点](https://aipmandy.github.io/how-to-get-offer/)，has_pages=true，11个相关topics；现网独立网页读取成功，既有微信AIPMAndy、个人/公司官网与服务入口可见于解析内容。原README/许可及PDF源链路已有上轮记录，本轮不修改PDF、不重复补About。 | 解析文本不等同新候选真实浏览器验收；保留历史82页PDF状态，未重验人工高倍率PDF及品牌复制交互；集合文档门禁仍未签收。 |
 
 本轮实际新提交1个，延续原PR；旧候选浏览器测试与截图复审完成，发现P0交互缺陷并返工。未新增付费资源或强推；历史PDF存在性33/33（本轮未逐个重验），Stage 6仍0/33。完整Apple级视觉、系统暗色真实样式、跨标签页竞争、真机、辅助技术、FPS/INP/CLS、人工PDF、全集仓库文档仍待验；Gemini无可用工具，未独立审查。下一步读新head浏览器CI与首屏截图，符合门禁才合并、验证正式Pages及线上资源与交互；不重做已结清门户索引，不暂停循环。
+
+
+### 2026-12-13 · Offer P0 首屏警告复验及安全合并（v2.32）
+
+轮初实读主计划 blob `93f2e40800eb67aaa0e1ec9bf70767bf6daab0ef`，33重点主表无逐站 Stage 6 DONE 或 Andy 明确排除；逐仓实时核对33/33 main SHA（主表顺序）：120d40ae、371983cf、316b83ee、150a1a4c、d6bd8538、8e6e427c、71ab4bf0、ddc929f7、743402ae、ab8d85b5、d610e7e4、ca51bad6、6ad7aa28、a35d246a、05d7f6ba、1865b7be、96ce5bf2、6fbe3ac7、8cb006f3、0ee26f00、d237757c、7a44887c、fc3de3ee、068c292f、b4d947f9、4c7aa769、b5b1208f、9b1494c3、84c2d786、b3a90b5c、5eb137ec、fdd3db37、fc03aeab。分页100/68，168唯一可访问仓库，152自有公开非归档候选；接口缺fork/完整About字段，不等于适用仓库或网站数量。FreeNAS/FreeKit交接已有记录，不重复改动。
+
+| 对象 | 本轮真实增量及证据 | 状态与阻塞 |
+|---|---|---|
+| Offer候选复验 | [静态CI #49034448721](https://github.com/AIPMAndy/how-to-get-offer/actions/runs/49034448721) completed/success；[浏览器CI #49034448740](https://github.com/AIPMAndy/how-to-get-offer/actions/runs/49034448740) job150825857637 completed/success，实际日志确认三视口原任务/持久化/岗位/CSV/XSS/布局、2组异常记录恢复及6组初始读取失败保护/草稿导出全部通过。精确head `104145433d59c0f8d8d2428f9fcb54ff70ed0e8f` 的[截图artifact16642377851](https://github.com/AIPMAndy/how-to-get-offer/actions/runs/49034448740/artifacts/16642377851) 已下载，ZIP SHA-256 `1094bdbc70dacf7a2ec025737cb7652b84da2a3d2944bb0831e0055f9fc7406d` 与metadata一致，18张PNG。实际复审360/390/1280首屏警告截图，警告和直接导出按钮完整可见且未被导航遮挡，旧记录保护与键盘Enter下载断言通过。 | 三组深浅色首屏截图仍逐字节相同，不能签收暗色适配；P0数据保护局部修复通过，不宣称整站视觉或Stage 6。 |
+| 安全合并 | 实读PR及源码差异，二审普通写入阻断、显式确认导入/恢复保留、草稿导出复用原逻辑；合并前再次核对main/base均 `120d40ae9e2a421952d7a625fd50419666158c39`、精确head、mergeable=true、无review threads、静态与浏览器CI成功。按expected head squash合并[PR #5](https://github.com/AIPMAndy/how-to-get-offer/pull/5) 至[main fa41c6f](https://github.com/AIPMAndy/how-to-get-offer/commit/fa41c6f702c8cc30cae53d279de09dc4ece9b506)，main读回一致。决定优先交付防丢数据局部补丁，不让既有暗色适配欠账阻断P0修复；暗色门禁继续待修，不降低整站完成条件。 | 最新精确主线[CI #49066586109](https://github.com/AIPMAndy/how-to-get-offer/actions/runs/49066586109)、[Pages #49066586080](https://github.com/AIPMAndy/how-to-get-offer/actions/runs/49066586080)、[Browser #49066586151](https://github.com/AIPMAndy/how-to-get-offer/actions/runs/49066586151) 实读均in_progress；不宣称新版本上线。独立网页读取[现网](https://aipmandy.github.io/how-to-get-offer/)成功，既有微信及双官网/服务入口仍在解析文本，非新SHA公网验证。 |
+
+本轮1个PR实际合并，无强推、无新增付费资源、未改PDF，历史PDF存在性33/33（未逐个复验），Stage 6仍0/33。系统暗色样式、完整Apple视觉、跨标签页竞争、真机、辅助技术、人工高倍率PDF、FPS/INP/CLS、全集仓库文档仍未签收；无Gemini可用独立审查。下一步只验精确主线CI、Pages、线上资源字节及交互，随后修明确暗色缺陷或推进其他P0，避免重复改已验部分。不暂停循环。
 
 ## 七、迭代管理原则
 
