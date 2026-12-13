@@ -1,6 +1,6 @@
 # 星觉科技 · GitHub 知识网站升级作战计划
 
-> 版本 v2.32 · 2026-12-13（Asia/Shanghai）· 负责人：AI 酋长 Andy · 本计划即执行进度账本。
+> 版本 v2.33 · 2026-12-13（Asia/Shanghai）· 负责人：AI 酋长 Andy · 本计划即执行进度账本。
 
 ## 一、唯一目标
 
@@ -2117,6 +2117,19 @@ GPT二审实际patch、原CSP与测试日志、候选截图，未执行Gemini独
 | 安全合并 | 实读PR及源码差异，二审普通写入阻断、显式确认导入/恢复保留、草稿导出复用原逻辑；合并前再次核对main/base均 `120d40ae9e2a421952d7a625fd50419666158c39`、精确head、mergeable=true、无review threads、静态与浏览器CI成功。按expected head squash合并[PR #5](https://github.com/AIPMAndy/how-to-get-offer/pull/5) 至[main fa41c6f](https://github.com/AIPMAndy/how-to-get-offer/commit/fa41c6f702c8cc30cae53d279de09dc4ece9b506)，main读回一致。决定优先交付防丢数据局部补丁，不让既有暗色适配欠账阻断P0修复；暗色门禁继续待修，不降低整站完成条件。 | 最新精确主线[CI #49066586109](https://github.com/AIPMAndy/how-to-get-offer/actions/runs/49066586109)、[Pages #49066586080](https://github.com/AIPMAndy/how-to-get-offer/actions/runs/49066586080)、[Browser #49066586151](https://github.com/AIPMAndy/how-to-get-offer/actions/runs/49066586151) 实读均in_progress；不宣称新版本上线。独立网页读取[现网](https://aipmandy.github.io/how-to-get-offer/)成功，既有微信及双官网/服务入口仍在解析文本，非新SHA公网验证。 |
 
 本轮1个PR实际合并，无强推、无新增付费资源、未改PDF，历史PDF存在性33/33（未逐个复验），Stage 6仍0/33。系统暗色样式、完整Apple视觉、跨标签页竞争、真机、辅助技术、人工高倍率PDF、FPS/INP/CLS、全集仓库文档仍未签收；无Gemini可用独立审查。下一步只验精确主线CI、Pages、线上资源字节及交互，随后修明确暗色缺陷或推进其他P0，避免重复改已验部分。不暂停循环。
+
+
+### 2026-12-13 · Offer P0 正式发布复核与系统暗色候选（v2.33）
+
+本轮唯一计划初始 blob `a96fd7fec60a47005ea35af25e007db386c64607`，主表33站无逐站Stage 6 DONE或Andy明确排除。分批实时读取33/33 main SHA，按主表顺序：fa41c6f7、371983cf、316b83ee、150a1a4c、d6bd8538、8e6e427c、71ab4bf0、ddc929f7、743402ae、ab8d85b5、d610e7e4、ca51bad6、6ad7aa28、a35d246a、05d7f6ba、1865b7be、96ce5bf2、6fbe3ac7、8cb006f3、0ee26f00、d237757c、7a44887c、fc3de3ee、068c292f、b4d947f9、4c7aa769、b5b1208f、9b1494c3、84c2d786、b3a90b5c、5eb137ec、fdd3db37、fc03aeab。仓库分页100/68/0，168个唯一可访问仓库，152个公开非归档候选；集合接口缺fork/完整About字段，全集门禁未签收；公开用户仓库REST枚举端点被连接器拒绝。FreeNAS、FreeKit一次性交接已在v2.27–2.30结清，不重复修改。
+
+| 对象 | 本轮真实增量与证据 | 状态和阻塞 |
+|---|---|---|
+| Offer PR #5 主线发布 | 精确main `fa41c6f702c8cc30cae53d279de09dc4ece9b506`，[静态 CI #49066586109](https://github.com/AIPMAndy/how-to-get-offer/actions/runs/49066586109)、[Pages #49066586080](https://github.com/AIPMAndy/how-to-get-offer/actions/runs/49066586080)、[Browser #49066586151](https://github.com/AIPMAndy/how-to-get-offer/actions/runs/49066586151) 均 completed/success。实读 Pages job150930229688 日志：04:27:21 UTC 首页HTTP与构建字节相同、robots/sitemap HTTP 200、4个独立正文页及sitemap字节匹配、app.css SHA-256 `a32e84009555e16ffc4f13eca8df66ee3439eda58d4a11464986f4bf7a929007`、app.js `a50ecfd686cea3a842b35ed295107d2057869085f673f5485288b62c1af56b89`、原82页PDF `f8ca008f24d469205635535c7be8f1d8db977081a5c877b3d30145193bf9aa33` 匹配。Browser job150930229489 实读3视口100任务/持久化/岗位/CSV/XSS/布局、2组损坏记录恢复、6组初始读取失败保护与草稿导出 PASS。 | Pages/公网字节及主线本地构建浏览器门禁已通过。[实际公网](https://aipmandy.github.io/how-to-get-offer/) 独立网页文本读取成功，微信/双官网及服务入口存在；容器DNS无法解析公网域名，未在真实公网URL完成独立浏览器交互，不冒充完全上线验收。原候选截图复审见v2.32；本轮未下载新主线截图。 |
+| Offer 系统暗色候选 | 实读公开自有非fork非归档仓库REST元数据，push=true，homepage与现网一致、11个topics、描述存在。轮初无开放PR，main核对一致后创建安全独立分支与原子提交 [2d16cf7](https://github.com/AIPMAndy/how-to-get-offer/commit/2d16cf7c20994cacfb69179ffda0a7ad7134d6f8)，[PR #6](https://github.com/AIPMAndy/how-to-get-offer/pull/6) 开放，3文件82增0删。改权威 assets/app.css：以系统prefers-color-scheme为触发，为主互动工作台、任务、表单、警告、焦点及品牌联系区提供深色表面与可读色，打印仍使用浅色；同步内嵌同一CSS的生成index.html。测试 tests/browser_smoke.py 在原6组读取失败场景加入实际计算色值断言，避免仅模拟主题就通过。候选CSS、HTML、测试逐一读回，HTML包含完整同源CSS；GPT检查差异与数据边界，无JS/数据/正文/PDF/许可变更。 | [候选静态CI #49098019709](https://github.com/AIPMAndy/how-to-get-offer/actions/runs/49098019709) completed/success，实际构建、unittest和生成物git diff门禁通过；[候选浏览器 #49098019660](https://github.com/AIPMAndy/how-to-get-offer/actions/runs/49098019660) job151029419743 in_progress，尚未取得截图与实际计算色值断言结果。未合并/未部署，不签收暗色视觉；独立阅读页暗色及所有状态对比度仍待验。 |
+
+本轮新增1个候选提交和1个PR，未强推、未改PDF、未新增付费资源。历史PDF存在性33/33（非本轮逐个重验），Stage 6仍0/33。完整Apple级视觉、阅读页深色、跨标签页竞争、真机、辅助技术、人工高倍率PDF、FPS/INP/CLS、全集仓库文档及真实公网浏览器交互仍待验；无Gemini可用独立审查。下一步优先精确候选浏览器CI、下载并复审深浅色截图、必要返工后安全合并并确认公网字节与交互；不重跑已验收的PR #5部署或门户旧交接。不暂停循环。
+
 
 ## 七、迭代管理原则
 
