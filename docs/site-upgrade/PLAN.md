@@ -1,6 +1,6 @@
 # 星觉科技 · GitHub 知识网站升级作战计划
 
-> 版本 v2.34 · 2026-12-14（Asia/Shanghai）· 负责人：AI 酋长 Andy · 本计划即执行进度账本。
+> 版本 v2.35 · 2026-12-14（Asia/Shanghai）· 负责人：AI 酋长 Andy · 本计划即执行进度账本。
 
 ## 一、唯一目标
 
@@ -2141,6 +2141,19 @@ GPT二审实际patch、原CSP与测试日志、候选截图，未执行Gemini独
 | Offer 安全合并 | GPT复核PR CSS与计算色值测试；无JS/数据/PDF变更。合并前再次读取main/base均 `fa41c6f702c8cc30cae53d279de09dc4ece9b506`，PR head不变、mergeable=true、无review threads、两项CI精确SHA成功。按expected head squash合并[PR #6](https://github.com/AIPMAndy/how-to-get-offer/pull/6)，实际main [331601fc](https://github.com/AIPMAndy/how-to-get-offer/commit/331601fcf407cccbc6ae874a05ca466aa819faeb)，PR merged与main SHA读回一致。[main CI](https://github.com/AIPMAndy/how-to-get-offer/actions/runs/49133865241)、[main Browser](https://github.com/AIPMAndy/how-to-get-offer/actions/runs/49133865154)、[Pages](https://github.com/AIPMAndy/how-to-get-offer/actions/runs/49133865160)实读均in_progress。独立读取[公网首页](https://aipmandy.github.io/how-to-get-offer/)成功，微信及双官网和服务入口存在于解析内容。 | 不将公网文本可读等同新版本真实渲染；新SHA部署、线上HTTP/资源字节和真实公网交互尚未验收。未强推、不重复部署PR #5。 |
 
 本轮实际合并1个PR，未修改PDF、未新增付费资源。历史PDF存在性33/33（未逐个重验）；Stage 6仍0/33。跨标签页数据竞争、阅读页暗色、完整Apple视觉、真机、辅助技术、人工高倍率PDF、FPS/INP/CLS、全集文档与独立公网浏览器仍未签收；Gemini无可用独立审查连接。下一步先核对精确main的CI/Pages与线上字节及交互，不重复修改已验工作台暗色；然后转向明确缺陷。循环不暂停。
+
+
+
+### 2026-12-14 · Offer 暗色主线发布复核与公网浏览器门禁候选（v2.35）
+
+本轮实读计划 blob `f8fed285922e0bf54bf4ddb8f00cfeadb697f31d`，33重点主表未见逐站Stage 6 DONE或Andy明确排除；逐仓实读33/33 main SHA（主表顺序）：331601fc、371983cf、316b83ee、150a1a4c、d6bd8538、8e6e427c、71ab4bf0、ddc929f7、743402ae、ab8d85b5、d610e7e4、ca51bad6、6ad7aa28、a35d246a、05d7f6ba、1865b7be、96ce5bf2、6fbe3ac7、8cb006f3、0ee26f00、d237757c、7a44887c、fc3de3ee、068c292f、b4d947f9、4c7aa769、b5b1208f、9b1494c3、84c2d786、b3a90b5c、5eb137ec、fdd3db37、fc03aeab。仓库分页100/69/0，169可访问，公开非归档候选153（87+66；集合缺fork和完整About字段，不能作最终网站或适用仓库计数）。FreeNAS/FreeKit既有交接不重做。
+
+| 对象 | 本轮真实增量及证据 | 状态与阻塞 |
+|---|---|---|
+| Offer PR #6 主线暗色发布 | main `331601fcf407cccbc6ae874a05ca466aa819faeb` 实读一致；[静态CI](https://github.com/AIPMAndy/how-to-get-offer/actions/runs/49133865241)、[Browser](https://github.com/AIPMAndy/how-to-get-offer/actions/runs/49133865154)、[Pages](https://github.com/AIPMAndy/how-to-get-offer/actions/runs/49133865160) 均success。Pages精确head与main一致，实读job151143027238日志：北京时间12-14 00:25:32，首页/robots/sitemap HTTP 200，首页及4阅读页/sitemap与构建字节一致；app.css SHA-256 `0a035216a70a0fabf278fb27fe60c63b388b3024e60e3c943b14ab3de427993c`、app.js `a50ecfd686cea3a842b35ed295107d2057869085f673f5485288b62c1af56b89`、原82页PDF `f8ca008f24d469205635535c7be8f1d8db977081a5c877b3d30145193bf9aa33` 通过。Browser job151143026424 实读3视口任务/持久化/岗位/CSV/XSS/布局、2组损坏记录恢复、6组读取失败保护与草稿导出均PASS。 | [匿名公网首页](https://aipmandy.github.io/how-to-get-offer/) 独立网页解析成功，微信/双官网/服务入口存在。原主线Browser实际访问127.0.0.1，不是公网；容器DNS仍失败，公网浏览器交互尚未验收。不重复改已验收工作台暗色或重跑旧部署。 |
+| Offer 公网浏览器验证缺口 | 实读仓库REST元数据公开自有非归档非fork、push=true、About/主页及11个topics存在；轮初无开放PR，再核对main SHA后创建独立分支，实际提交 [e23e455](https://github.com/AIPMAndy/how-to-get-offer/commit/e23e455da4ed90774c1d4364e89d62dee5033d48) 与 [168c0da](https://github.com/AIPMAndy/how-to-get-offer/commit/168c0da5694de40345a0579c157d62dccac96898)，[PR #7](https://github.com/AIPMAndy/how-to-get-offer/pull/7) 开放，head/base读回一致、mergeable=true。只改权威 .github/workflows/deploy.yml（新增28行），在已有Pages部署和公网字节检查成功后追加独立最小权限contents:read的公网Chromium job；复用现有Playwright 1.56.0、Ubuntu 24.04、browser_smoke.py的三个视口、深浅色/键盘/减少动态/数据安全回归，使用独立浏览器上下文和教学测试数据，直接访问真实公开HTTPS；保留PNG产物、失败不吞掉。GPT复核新增工作流和已有测试的base-url逻辑，不改业务代码、用户数据、PDF。 | [候选静态CI](https://github.com/AIPMAndy/how-to-get-offer/actions/runs/49172413482)、[候选Browser](https://github.com/AIPMAndy/how-to-get-offer/actions/runs/49172413578) 本轮最后实读in_progress。新job仅在Pages工作流发布后执行，尚无真实公网Chromium结果或新截图，不签收上线；候选CI成功、工作流复核及安全合并后须取得首轮实际公网job日志和截图。现有复制测试仅检查反馈含微信号，尚需单独成功/失败分支严格断言。 |
+
+本轮两个实际提交、一个PR，未强推、未修改PDF、未新增付费资源。历史PDF存在性33/33（本轮非逐个验），Stage 6仍0/33。未新做视觉修改或截图复审、真机、辅助技术、人工高倍率PDF、FPS/INP/CLS、阅读页暗色、跨标签页竞争及全集文档门禁；无Gemini可用独立审查。下一步核对PR #7精确候选CI并验证真实公网交互，避免重复部署旧版本；之后推进其他P0或数据竞争缺陷。循环不暂停。
 
 
 ## 七、迭代管理原则
