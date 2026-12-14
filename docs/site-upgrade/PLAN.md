@@ -1,6 +1,6 @@
 # 星觉科技 · GitHub 知识网站升级作战计划
 
-> 版本 v2.36 · 2026-12-14（Asia/Shanghai）· 负责人：AI 酋长 Andy · 本计划即执行进度账本。
+> 版本 v2.37 · 2026-12-14（Asia/Shanghai）· 负责人：AI 酋长 Andy · 本计划即执行进度账本。
 
 ## 一、唯一目标
 
@@ -2167,6 +2167,18 @@ GPT二审实际patch、原CSP与测试日志、候选截图，未执行Gemini独
 | Offer 安全合并 | 实读仓库元数据自有公开、非归档非fork、push=true、真实主页及11 topics；开放PR仅 #7，无review threads，mergeable=true，base/main均 `331601fcf407cccbc6ae874a05ca466aa819faeb`、head不变。使用expected head squash合并 [PR #7](https://github.com/AIPMAndy/how-to-get-offer/pull/7)，主线 [75ed422](https://github.com/AIPMAndy/how-to-get-offer/commit/75ed422d6efd23156b352d481ba48fd473ab3853)，PR merged、main SHA及完整工作流读回一致。精确主线 [Pages及新增公网门禁 #49212477661](https://github.com/AIPMAndy/how-to-get-offer/actions/runs/49212477661) 实读pages job151395165283 in_progress，尚未运行至公网浏览器job。 | [现有公网首页](https://aipmandy.github.io/how-to-get-offer/) 独立网页读取成功，解析到微信、双官网、咨询入口和原工具；不是新SHA的部署/真实交互证据。本轮未直接修改网站业务源或PDF，现有发布工作流包含PDF自动生成及校验，待其真实结果；未新增视觉截图。 |
 
 本轮实际安全合并1个PR，无强推、未主动重跑旧部署、未新增付费资源。历史PDF存在性33/33（未逐个重验），Stage 6仍0/33；未取得新主线公网HTTP/SHA、真实公网浏览器及截图，未做真机、辅助技术、人工高倍率PDF、FPS/INP/CLS、Gemini独立审查及全集文档门禁，不签收。下一步核对精确主线 Pages/live-browser 及日志和截图产物，若已成功则只结清验收；之后推进其他明确P0缺陷，不重复改工作台暗色或旧门户索引。循环不暂停。
+
+
+### 2026-12-14 · Offer 首次公网浏览器闭环与留学生指南公网门禁候选（v2.37）
+
+本轮唯一计划初始 blob `d4d4d8424c52a8eae1f5587f87e44edc707310d8`，实读重点主表33行，无逐站Stage 6 DONE或Andy明确排除。33/33 main SHA 实查（主表顺序）：75ed422d、371983cf、316b83ee、150a1a4c、d6bd8538、8e6e427c、71ab4bf0、ddc929f7、743402ae、ab8d85b5、d610e7e4、ca51bad6、6ad7aa28、a35d246a、05d7f6ba、1865b7be、96ce5bf2、6fbe3ac7、8cb006f3、0ee26f00、d237757c、7a44887c、fc3de3ee、068c292f、b4d947f9、4c7aa769、b5b1208f、9b1494c3、84c2d786、b3a90b5c、5eb137ec、fdd3db37、fc03aeab。仓库分页100/70/0，170个唯一可访问仓库、154自有公开非归档候选；集合缺fork/完整About字段，非实际站点数。FreeNAS与FreeKit交接已结清，不重复部署。
+
+| 对象 | 本轮真实增量及证据 | 状态与阻塞 |
+|---|---|---|
+| Offer PR #7 首次实际公网Chromium | 精确main `75ed422d6efd23156b352d481ba48fd473ab3853`，[正式Pages及公网验收 #49212477661](https://github.com/AIPMAndy/how-to-get-offer/actions/runs/49212477661) 两个job均completed/success。实读pages job151395165283：北京时间12-14 12:28:53 首页/robots/sitemap HTTP 200，4阅读页和sitemap字节匹配；CSS SHA-256 `0a035216a70a0fabf278fb27fe60c63b388b3024e60e3c943b14ab3de427993c`、JS `a50ecfd686cea3a842b35ed295107d2057869085f673f5485288b62c1af56b89`、82页PDF `f8ca008f24d469205635535c7be8f1d8db977081a5c877b3d30145193bf9aa33`。实读public-browser job151395533134：明确以 --base-url https://aipmandy.github.io/how-to-get-offer/ 运行，12:30:33三视口核心任务/持久化/岗位/CSV/XSS/布局3/3、异常数据恢复2/2、初始读取失败与草稿导出六组深浅色6/6 PASS。[公网截图artifact16718060383](https://github.com/AIPMAndy/how-to-get-offer/actions/runs/49212477661/artifacts/16718060383) 已实际下载解包18张PNG，16392711字节，SHA-256 `0b0830e2de8bcaea22223d22fc2ea4f9c55fbb66ddb668e4cfd830ee2a1e492f` 与元数据一致；复审360/390/1280六张公网首屏警告深浅色截图，警告及导出按钮可见、暗色生效。 | PR #7 公网自动化局部验收结清，不重新部署。PDF自动报告标注manual_visual_review_pending，不能签收人工PDF。Offer微信复制严格分支、阅读页深色、真机/辅助技术/完整Apple视觉/性能及跨标签页仍待验；Stage 5。 |
+| 中国留学生求职全局指南 | 自有公开非归档非fork、push=true，About、homepage、6 topics、MIT LICENSE及README现有构建/贡献说明均实读。现网 https://aipmandy.github.io/chinese-international-student-career-guide/ 网页解析有微信、双官网与咨询；实际服务页 https://metaver.vip/services 和公司官网 https://www.a6no1.cn/ 可读取。现有测试仅对本地构建运行；现有README联系段缺直接服务链接。核对main `371983cf93755b8597a5e2782097745c88b8a149`、无开放PR后建立独立分支；实际提交 [2cc75ac](https://github.com/AIPMAndy/chinese-international-student-career-guide/commit/2cc75ac85a651ab6d393ebaeab56eac429837211) 在现有12文件HTTP/SHA发布门禁之后新增最小权限公网Chromium job，复用Playwright 1.56.1；[e2db6b7](https://github.com/AIPMAndy/chinese-international-student-career-guide/commit/e2db6b76ffab125ab6a00d0a74c4d23c98937d78) 增加三视口可见个人/公司/服务链接断言，保留原微信成功/失败模拟、地区筛选、证据导出、键盘及PDF下载测试；[cac7292](https://github.com/AIPMAndy/chinese-international-student-career-guide/commit/cac72921df9ebe681e78de825db4083399bf6441) README新增经核实服务入口及不承诺录用边界。3文件33增0删，[PR #6](https://github.com/AIPMAndy/chinese-international-student-career-guide/pull/6) 已创建，三文件精确head读回，静态确认dist包含三个准确href；GPT复核依赖关系、最小权限及测试逻辑。 | 精确候选[Browser CI #49265263479](https://github.com/AIPMAndy/chinese-international-student-career-guide/actions/runs/49265263479) 最后实读in_progress；PR初始mergeable=false（尚未确认可合并），不合并、不宣称上线。未改网站业务源、原81页PDF、来源政策或许可。未新做视觉/暗色/触控，已有页面解析不等同真实浏览器可见性。 |
+
+本轮实际3个候选提交、1个PR，新现金支出0，未强推；历史PDF存在性33/33（非本轮逐个复验），Stage 6仍0/33。全集文档、真机、辅助技术、人工高倍率PDF、FPS/INP/CLS仍未签收，未调用Gemini独立审查（本轮无可用连接）。下一步仅核对留学生指南精确候选CI、可合并性、截图与实际公网交付；Offer公网门禁已验，不重跑。未达停止条件，不暂停循环。
 
 
 ## 七、迭代管理原则
