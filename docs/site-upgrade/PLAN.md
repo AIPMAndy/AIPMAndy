@@ -1,6 +1,6 @@
 # 星觉科技 · GitHub 知识网站升级作战计划
 
-> 版本 v2.38 · 2026-12-15（Asia/Shanghai）· 负责人：AI 酋长 Andy · 本计划即执行进度账本。
+> 版本 v2.39 · 2026-12-15（Asia/Shanghai）· 负责人：AI 酋长 Andy · 本计划即执行进度账本。
 
 ## 一、唯一目标
 
@@ -2192,6 +2192,20 @@ GPT二审实际patch、原CSP与测试日志、候选截图，未执行Gemini独
 
 本轮实际4个候选提交、1个开放PR；无强推、无新增现金支出、无主动重复部署已结清站点。历史PDF存在性33/33（本轮非逐个复验），Stage 6仍0/33。全集仓库文档、真机、辅助技术、人工高倍率PDF、FPS/INP/CLS、触控、完整Apple视觉、系统深浅色及Gemini独立审查均未签收。下一步核对AI岗位指南精确候选CI及截图、可合并性，必要返工，安全发布后确认真实公网HTTP/SHA和浏览器交互。未达停止条件，不暂停循环。
 
+
+
+
+### 2026-12-15 · AI 岗位指南真实复制交互返工（v2.39）
+
+本轮唯一计划初始 blob `f373a85c0d747e8ccc6143e6e025bd5ca958e9c0`，实读重点主表33站，未发现逐站Stage 6 DONE或Andy明确排除。按主表顺序33/33实时main SHA：75ed422d、e137ff5a、316b83ee、150a1a4c、d6bd8538、8e6e427c、71ab4bf0、ddc929f7、743402ae、ab8d85b5、d610e7e4、ca51bad6、6ad7aa28、a35d246a、05d7f6ba、1865b7be、96ce5bf2、6fbe3ac7、8cb006f3、0ee26f00、d237757c、7a44887c、fc3de3ee、068c292f、b4d947f9、4c7aa769、b5b1208f、9b1494c3、84c2d786、b3a90b5c、5eb137ec、204def66、fc03aeab。分页100/71/0（页索引0/1/2），171条可访问记录、155个公开非归档候选（87+68）；列表不提供fork/完整About，不能当作实际站点数，全集文档门禁未完成。FreeNAS/FreeKit交接原记录已结清；Offer及全局指南不重跑。
+
+| 对象 | 本轮真实增量及证据 | 状态与阻塞 |
+|---|---|---|
+| AI岗位指南 PR #6 失败复核 | 初始head `531bda6b59183c8c430578286a5ee939b3964208`、main `316b83ee59d2882a3f7fd7d34683726b89a22021`。实读[候选Browser #49408378704](https://github.com/AIPMAndy/chinese-international-student-ai-jobs/actions/runs/49408378704) job152076617599：北京时间12-15 06:26:28在tests/browser_smoke.cjs:29等待按钮文字“已复制”30秒超时；截图目录无文件，artifact上传也失败。此前生成52 HTML/52 sitemap，4640本地引用0错误，541外部引用未检查；[教学CI #49408378502](https://github.com/AIPMAndy/chinese-international-student-ai-jobs/actions/runs/49408378502) success。追到权威 scripts/build_site.py：新首页加载field.js而非阅读页app.js；真实成功反馈是#notice-line，失败是#manual对话框，旧dist文件不能代表新生成物。 | 不能误判为剪贴板调用失败；旧断言不适用真实首页。另静态发现field.js失败分支未清除前一次成功提示，快速重试时可出现误导。未合并失败候选。 |
+| 实际源代码和测试返工 | 核对自有公开非归档非fork、push=true、6 topics、准确About及主页。采用现有PR分支、原head父提交、非force及expected SHA，原子提交 [42744446](https://github.com/AIPMAndy/chinese-international-student-ai-jobs/commit/42744446ee73fc7429a40cfaf3068a71e050e1ee)，2文件。site-assets/field.js 在新复制时清除旧成功及计时器，序号拦截过期异步结果；tests/browser_smoke.cjs 按真实aria-live状态、手动对话框、ID值、焦点/完整文本选中、Escape关闭及中英文失败文案验证；先截首页再做测试，失败时截对话框，保留原岗位/资格/导出等用例。源码blob `77f0a3ea5a9b935da88d7e2a26d4cc24e9980be3`、测试blob `11d155c38beb9319c90843ff32276cb19a2ee3c6` 均读回；PR #6 head精确匹配，mergeable=true但未合并。GPT复核了生成链路、事件和测试的差异。 | 新[教学CI #49462686687](https://github.com/AIPMAndy/chinese-international-student-ai-jobs/actions/runs/49462686687) job152263393788 completed/success（教学案例、重建、下载包、SEO和链接检查）；新[Browser #49462686723](https://github.com/AIPMAndy/chinese-international-student-ai-jobs/actions/runs/49462686723) job152263393905 最后实读in_progress，尚未获得交互结果/截图，未合并、未部署。生成产物由CI重建，本轮未提交旧dist副本；需验收实际公网资源及截图。 |
+| 现网与PDF边界 | 独立网页读取 [现有公网首页](https://aipmandy.github.io/chinese-international-student-ai-jobs/) 成功，解析到新版实验室首页、教学标注、微信、双官网和服务链接；不等同真实浏览器交互。旧候选构建日志显示109页原PDF 961066字节、SHA-256 `f4717501e7e22b56a7ebacee607d7bfd46be0acc7213a68dc2b078dabd08fe56`；本轮未改PDF、政策日期、许可、业务规则或真实用户数据。 | 容器DNS仍不能解析github.com；独立门户XML工具读取失败，既有FreeNAS/FreeKit结清证据不撤销、不重复改。无Gemini独立审查、真机、辅助技术、真实OS剪贴板、完整深浅色/触控/Apple视觉、FPS/INP/CLS及人工高倍率PDF验收。 |
+
+本轮真实提交1次（2文件）、更新既有PR，新增现金支出0；未强推、未合并失败候选、未主动重跑已结清网站。历史PDF存在性33/33（非本轮逐个复验），Stage 6仍0/33。下一步仅核对精确候选浏览器结果和实际截图；有缺陷先返工，安全合并后核对正式Pages、HTTP/SHA与公网Chromium。未达停止条件，不暂停循环。
 
 ## 七、迭代管理原则
 
